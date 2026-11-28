@@ -80,6 +80,11 @@ function ProjectCard({ project, featured = false, delay = 0 }: { project: Projec
           variant={project.visual}
           // The wide featured card swaps in the wide version of the cover when there is one
           covers={featured && project.coverWide && project.covers ? [project.coverWide, ...project.covers.slice(1)] : project.covers}
+          coversLightTheme={
+            featured && project.coverWideLightTheme && project.coversLightTheme
+              ? [project.coverWideLightTheme, ...project.coversLightTheme.slice(1)]
+              : project.coversLightTheme
+          }
           poster={project.poster}
           className={styles.visual}
         />

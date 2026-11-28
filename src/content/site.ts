@@ -8,7 +8,7 @@ export const site = {
   website: "https://www.amrouss.com",
   github: "https://github.com/adnane-amrs",
   githubHandle: "adnane-amrs",
-  location: "Afourer, Azilal — Morocco",
+  location: "Tangier, Morocco",
   photo: "/portfolio-picture.jpg",
   /** Small round avatars next to the name. */
   avatar: "/portfolio-picture-green.jpg",

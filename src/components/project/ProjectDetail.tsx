@@ -73,7 +73,7 @@ export function ProjectDetail({ slug }: { slug: string }) {
       </motion.section>
 
       <motion.div className={`card ${styles.visualCard}`} {...enter(0.12)}>
-        <ProjectVisual variant={project.visual} covers={project.covers} poster={project.poster} priority />
+        <ProjectVisual variant={project.visual} covers={project.covers} coversLightTheme={project.coversLightTheme} poster={project.poster} priority />
       </motion.div>
 
       <div className={styles.meta}>
@@ -161,7 +161,7 @@ export function ProjectDetail({ slug }: { slug: string }) {
           <Reveal>
             <Link href={`/projects/${next.slug}`} className={`card ${styles.next}`}>
               <div className={styles.nextVisual}>
-                <ProjectVisual variant={next.visual} covers={next.covers} poster={next.poster} />
+                <ProjectVisual variant={next.visual} covers={next.covers} coversLightTheme={next.coversLightTheme} poster={next.poster} />
               </div>
               <div className={styles.nextText}>
                 <span className="label">

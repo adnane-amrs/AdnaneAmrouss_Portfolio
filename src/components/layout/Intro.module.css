@@ -1,7 +1,7 @@
 /* Cream panel over the dark site (the reverse of the page, so the slide-away reads clearly) */
 .intro {
   --panel: var(--cream);
-  --ink: #0a0a0a;
+  --ink: var(--cream-ink); /* flips with the theme, like the panel */
 
   position: fixed;
   inset: 0;

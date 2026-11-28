@@ -68,6 +68,10 @@ export interface Project {
   covers?: string[];
   /** Wide (2.35:1) version of the cover, used instead of the first image in the homepage's featured card. */
   coverWide?: string;
+  /** The same slides for the light theme (the dark-background versions), in the same order. */
+  coversLightTheme?: string[];
+  /** Light-theme version of `coverWide`. */
+  coverWideLightTheme?: string;
   /** True when the images are finished designs (their own titles, diagrams...): shown alone, without the mockup. */
   poster?: boolean;
   period: string;
@@ -119,13 +123,19 @@ export interface Dictionary {
     menu: string;
     close: string;
     language: string;
+    /** Labels of the theme switch. */
+    theme: { toLight: string; toDark: string };
     prev: string;
     next: string;
   };
   hero: {
+    /** Small uppercase line above the name. */
+    eyebrow: string;
     role: string;
     available: string;
-    title: string;
+    /** Shown on the status line after "available". */
+    remote: string;
+    /** One short line on what I do. */
     bio: string;
     cta: string;
     secondary: string;
@@ -150,18 +160,17 @@ export interface Dictionary {
     work: string;
     workIntro: string;
     about: string;
-    aboutIntro: string;
     experience: string;
     skills: string;
     skillsIntro: string;
     contact: string;
   };
   about: {
-    statement: string;
-    statementMuted: string;
+    eyebrow: string;
+    heading: string;
+    /** The detailed story: studies, internships, how I work. */
     paragraphs: string[];
     facts: { label: string; value: string }[];
-    pipeline: { title: string; steps: { label: string; tool: string }[]; caption: string };
     principles: { title: string; text: string }[];
   };
   experience: {

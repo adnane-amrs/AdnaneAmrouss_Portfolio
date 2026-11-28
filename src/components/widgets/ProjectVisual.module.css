@@ -31,6 +31,24 @@
   background: #ffffff;
 }
 
+/* Each image can have a light-theme twin; only the one matching the current theme is shown */
+.lightThemeOnly {
+  display: none;
+}
+
+:global(html[data-theme="light"]) .lightThemeOnly {
+  display: block;
+}
+
+:global(html[data-theme="light"]) .darkThemeOnly {
+  display: none;
+}
+
+/* The light-theme slides are on a dark background: match it behind them */
+:global(html[data-theme="light"]) .poster.hasLightTheme {
+  background: #0a0a0a;
+}
+
 /* Designed slides are always shown whole (never cropped), so no text is cut off */
 .poster .cover,
 .poster .slideImage {

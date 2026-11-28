@@ -70,7 +70,7 @@
   border-radius: 999px;
   background: rgba(18, 18, 18, 0.82);
   backdrop-filter: blur(8px);
-  color: var(--text);
+  color: #f3f2ee; /* on the slide: fixed, like its dark background */
   font-size: 11px;
   font-weight: 500;
 }
@@ -83,6 +83,12 @@
   bottom: 0;
   /* Above the card link so "View code" stays clickable; the rest lets clicks through */
   z-index: 2;
+  /* A dark overlay in both themes: its text, chips and button keep the dark-theme colours */
+  --text: #f3f2ee;
+  --text-2: #c9c8c2;
+  --tint-2: rgba(255, 255, 255, 0.08);
+  --accent-bg: rgba(198, 243, 106, 0.12);
+  --accent-text: #d5f594;
   display: flex;
   flex-direction: column;
   gap: 12px;
@@ -189,7 +195,7 @@
   width: 30px;
   height: 30px;
   border-radius: 50%;
-  background: rgba(255, 255, 255, 0.06);
+  background: var(--tint-2);
   color: var(--text-2);
   transition:
     background 0.3s var(--ease),

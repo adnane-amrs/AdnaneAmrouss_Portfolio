@@ -34,6 +34,8 @@ const TOOLS = [
 export function Hero() {
   const { t } = useLanguage();
   const { hero, stats } = t;
+  const [first, ...rest] = site.name.split(" ");
+  const last = rest.join(" ");
   const scrollTo = useScrollTo();
   // Hold the entrance until the intro loader starts revealing the page.
   const ready = useIntroDone();
@@ -47,37 +49,27 @@ export function Hero() {
     <section id="top" className={`container ${styles.hero}`}>
       <div className={styles.top}>
         <motion.div className={`card ${styles.intro}`} {...enter(0)}>
-          <div className={styles.introHead}>
-            <div className={styles.person}>
-              <span className={styles.avatar}>
-                <Image src={site.avatar} alt="" fill sizes="40px" className={styles.cover} />
-              </span>
-              <span className={styles.personText}>
-                <strong>{site.name}</strong>
-                <span>{hero.role}</span>
-              </span>
-            </div>
-            <span className="badge">
-              <span className="badge-dot" aria-hidden />
-              {hero.available}
-            </span>
-          </div>
+          <p className={styles.eyebrow}>{hero.eyebrow}</p>
 
           <div>
-            {/* 3D flip: already on screen at load, so it plays once instead of following the scroll */}
-            <h1 className={styles.title}>
-              <FlipText
-                segments={[{ text: hero.title }]}
-                trigger="load"
-                play={ready}
-                delay={0.25 + INTRO_OFFSET}
-                duration={1.6}
-              />
+            {/* The name, very large; 3D flip plays once on load (it is already on screen) */}
+            <h1 className={styles.name}>
+              <span className={styles.nameLine}>
+                <FlipText segments={[{ text: first }]} trigger="load" play={ready} delay={0.2 + INTRO_OFFSET} duration={1.2} />
+              </span>
+              <span className={styles.nameLine}>
+                <FlipText segments={[{ text: last }]} trigger="load" play={ready} delay={0.4 + INTRO_OFFSET} duration={1.3} />
+              </span>
             </h1>
-            <motion.p className={styles.bio} {...enter(0.45)}>
+            <motion.p className={styles.status} {...enter(0.4)}>
+              <span className={styles.dot} aria-hidden />
+              <strong>{hero.available}</strong>
+              <span>· {hero.remote}</span>
+            </motion.p>
+            <motion.p className={styles.bio} {...enter(0.48)}>
               {hero.bio}
             </motion.p>
-            <motion.div className={styles.actions} {...enter(0.55)}>
+            <motion.div className={styles.actions} {...enter(0.56)}>
               <TransitionLink href="/contact" className="btn btn-light">
                 {hero.cta} <ArrowUpRight />
               </TransitionLink>

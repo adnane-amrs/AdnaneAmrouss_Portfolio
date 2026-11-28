@@ -8,62 +8,34 @@ import styles from "./About.module.css";
 
 const principleIcons = [<Workflow key="w" />, <Target key="t" />, <Rocket key="r" />];
 
+/** The longer story: the hero introduces me in one line, this section gives the details. */
 export function About() {
   const { t } = useLanguage();
   const { about } = t;
 
   return (
     <section id="about" className="container section">
-      <Reveal className="section-head">
-        <h2>{t.sections.about}</h2>
-        <p>{t.sections.aboutIntro}</p>
-      </Reveal>
+      <div className={styles.layout}>
+        <Reveal className={styles.side}>
+          <p className={styles.eyebrow}>{about.eyebrow}</p>
+          <h2 className={styles.heading}>
+            <FlipText segments={[{ text: about.heading }]} />
+          </h2>
+        </Reveal>
 
-      <div className={styles.grid}>
-        <Reveal className={`card ${styles.main}`}>
-          {/* 3D flip reveal tied to scroll; the second half keeps its muted colour */}
-          <h3 className={styles.statement}>
-            <FlipText
-              segments={[
-                { text: `${about.statement} ` },
-                { text: about.statementMuted, className: styles.statementMuted },
-              ]}
-            />
-          </h3>
-          <div className={styles.paragraphs}>
-            {about.paragraphs.map((p) => (
-              <p key={p}>{p}</p>
-            ))}
-          </div>
+        <Reveal delay={0.06} className={styles.body}>
+          {about.paragraphs.map((p) => (
+            <p key={p}>{p}</p>
+          ))}
+
           <dl className={styles.facts}>
             {about.facts.map((fact) => (
               <div key={fact.label}>
-                <dt className="label">{fact.label}</dt>
+                <dt>{fact.label}</dt>
                 <dd>{fact.value}</dd>
               </div>
             ))}
           </dl>
-        </Reveal>
-
-        <Reveal delay={0.08} className={`card card-cream ${styles.pipeline}`}>
-          <span className="label">{about.pipeline.title}</span>
-          <div className={styles.nodesWrap}>
-            <div className={styles.nodes}>
-              <span className={styles.rail} aria-hidden>
-                <i />
-              </span>
-              <ol>
-                {about.pipeline.steps.map((step, i) => (
-                  <li key={step.label}>
-                    <span className={styles.nodeIndex}>{String(i + 1).padStart(2, "0")}</span>
-                    <span className={styles.nodeLabel}>{step.label}</span>
-                    <span className={styles.nodeTool}>{step.tool}</span>
-                  </li>
-                ))}
-              </ol>
-            </div>
-          </div>
-          <span className={`chip ${styles.caption}`}>{about.pipeline.caption}</span>
         </Reveal>
       </div>
 

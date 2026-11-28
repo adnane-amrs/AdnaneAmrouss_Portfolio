@@ -1,0 +1,49 @@
+/* Top-right, level with the centre of the top menu (menu: top 14px, 46px tall) */
+.toggle {
+  position: fixed;
+  top: 19px;
+  right: max(14px, env(safe-area-inset-right, 0px));
+  z-index: 100;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 1px solid var(--line-strong);
+  border-radius: 50%;
+  background: var(--dock-bg);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  color: var(--text);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    border-color 0.25s ease,
+    background 0.25s ease;
+}
+
+.toggle:hover {
+  border-color: var(--accent-line);
+}
+
+.toggle:focus-visible {
+  outline: 2px solid var(--lime);
+  outline-offset: 2px;
+}
+
+.icon {
+  transition: rotate 0.3s ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .icon {
+    transition: none;
+  }
+}
+
+@media print {
+  .toggle {
+    display: none;
+  }
+}

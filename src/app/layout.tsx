@@ -4,6 +4,8 @@ import { LanguageProvider } from "@/providers/LanguageProvider";
 import { SmoothScroll } from "@/providers/SmoothScroll";
 import { PageTransitionProvider } from "@/providers/PageTransition";
 import { IntroProvider } from "@/components/layout/Intro";
+import { Cursor } from "@/components/layout/Cursor";
+import { ThemeToggle } from "@/components/layout/ThemeToggle";
 import { en } from "@/content/en";
 import { site } from "@/content/site";
 import "./globals.css";
@@ -70,6 +72,10 @@ export const metadata: Metadata = {
   },
 };
 
+const THEME_SCRIPT = `(function(){
+  try { if (localStorage.getItem("theme") === "light") document.documentElement.setAttribute("data-theme", "light"); } catch (e) {}
+})();`;
+
 const FONTS_READY_SCRIPT = `(function(){
   var d = document.documentElement, done = false;
   function ready(){
@@ -98,6 +104,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <head>
         {/* Marks <html> with `fonts-ready` once the headline font has loaded (2.5 s at most), so the
             intro loader never shows the name in a fallback font. Runs before React hydrates. */}
+        {/* Saved light/dark choice, applied before the page paints */}
+        <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
         <script dangerouslySetInnerHTML={{ __html: FONTS_READY_SCRIPT }} />
       </head>
       <body>
@@ -108,10 +116,15 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <LanguageProvider>
           <SmoothScroll>
             <PageTransitionProvider>
-              <IntroProvider>{children}</IntroProvider>
+              <IntroProvider>
+                {children}
+                <ThemeToggle />
+              </IntroProvider>
             </PageTransitionProvider>
           </SmoothScroll>
         </LanguageProvider>
+        {/* Small dot following the mouse (mouse/trackpad only) */}
+        <Cursor />
       </body>
     </html>
   );

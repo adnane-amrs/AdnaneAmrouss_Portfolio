@@ -22,6 +22,7 @@ const stageTone: Record<ProjectVisualKind, string> = {
 export function ProjectVisual({
   variant,
   covers,
+  coversLightTheme,
   poster = false,
   priority = false,
   className = "",
@@ -29,6 +30,8 @@ export function ProjectVisual({
   variant: ProjectVisualKind;
   /** Images, cover first: a background behind the mockup; several play as a timed carousel. */
   covers?: string[];
+  /** The same images for the light theme (shown instead when it is on). */
+  coversLightTheme?: string[];
   /** The images are finished designs: show them alone, without the mockup. */
   poster?: boolean;
   /** Load the cover first: for a visual that is above the fold (the project page's main visual). */
@@ -37,18 +40,31 @@ export function ProjectVisual({
 }) {
   const images = covers?.filter(Boolean) ?? [];
   const hasCover = images.length > 0;
+  const lightImages = coversLightTheme?.length ? coversLightTheme : undefined;
   // The project page's main visual (priority) is wide; cards are about half the page
   const sizes = priority ? "(max-width: 1240px) 100vw, 1000px" : "(max-width: 720px) 100vw, (max-width: 1200px) 60vw, 720px";
 
   return (
     <div
-      className={`${styles.stage} ${hasCover ? styles.withCover : stageTone[variant]} ${hasCover && poster ? styles.poster : ""} ${className}`}
+      className={`${styles.stage} ${hasCover ? styles.withCover : stageTone[variant]} ${hasCover && poster ? styles.poster : ""} ${lightImages ? styles.hasLightTheme : ""} ${className}`}
       aria-hidden
     >
       {images.length > 1 ? (
-        <CoverCarousel images={images} priority={priority} sizes={sizes} />
+        <CoverCarousel images={images} imagesLight={lightImages} priority={priority} sizes={sizes} />
       ) : (
-        hasCover && <Image src={images[0]} alt="" fill priority={priority} sizes={sizes} className={styles.cover} />
+        hasCover && (
+          <>
+            <Image
+              src={images[0]}
+              alt=""
+              fill
+              priority={priority}
+              sizes={sizes}
+              className={`${styles.cover} ${lightImages ? styles.darkThemeOnly : ""}`}
+            />
+            {lightImages && <Image src={lightImages[0]} alt="" fill sizes={sizes} className={`${styles.cover} ${styles.lightThemeOnly}`} />}
+          </>
+        )
       )}
       {/* Finished cover designs replace the mockup */}
       {!(hasCover && poster) && (

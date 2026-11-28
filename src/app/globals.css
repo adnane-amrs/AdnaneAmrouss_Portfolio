@@ -29,6 +29,22 @@
   --accent-line: rgba(198, 243, 106, 0.28);
   --accent-text: #d5f594;
 
+  /* Faint overlays on cards (white on the dark theme, black on the light one) */
+  --tint-1: rgba(255, 255, 255, 0.035);
+  --tint-2: rgba(255, 255, 255, 0.06);
+  --tint-3: rgba(255, 255, 255, 0.1);
+  --tint-4: rgba(255, 255, 255, 0.14);
+  --shadow: rgba(0, 0, 0, 0.45);
+  --shadow-soft: rgba(0, 0, 0, 0.3);
+  --hover-surface: #ffffff; /* light button hover */
+
+  /* Top menu (glass bar) */
+  --dock-bg: rgba(26, 26, 28, 0.86);
+  --dock-text: #8f8f95;
+  --dock-text-hover: #f3f2ee;
+  --dock-text-active: #ffffff;
+  --dock-pill: rgba(255, 255, 255, 0.13);
+
   --container: 1000px;
   --gutter: 16px;
   --gap: 10px;
@@ -46,6 +62,50 @@
   :root {
     --gutter: 24px;
   }
+}
+
+/* ---------- Light theme (html[data-theme="light"], set by the theme switch) ---------- */
+/* Warm off-white page, white cards, near-black text. The "cream" accent cards flip to dark,
+   the way the light project slides use a dark card for their key number. */
+:root[data-theme="light"] {
+  color-scheme: light;
+
+  --bg: #f3f2ed;
+  --card: #ffffff;
+  --card-2: #f6f5f1;
+  --card-hover: #fbfaf7;
+  --line: rgba(18, 18, 18, 0.08);
+  --line-strong: rgba(18, 18, 18, 0.14);
+  --text: #121212;
+  --text-2: #3e3d3a;
+  --muted: #73716b;
+  --faint: #a19f99;
+
+  --cream: #151515;
+  --cream-2: #1f1f1f;
+  --cream-ink: #f3f2ee;
+  --cream-muted: #a6a49e;
+  --cream-line: rgba(255, 255, 255, 0.12);
+
+  /* Lime stays for dots and fills; text and tints use a deeper green that reads on white */
+  --accent-bg: rgba(122, 156, 31, 0.12);
+  --accent-bg-strong: rgba(122, 156, 31, 0.18);
+  --accent-line: rgba(122, 156, 31, 0.35);
+  --accent-text: #4d6b10;
+
+  --tint-1: rgba(0, 0, 0, 0.03);
+  --tint-2: rgba(0, 0, 0, 0.05);
+  --tint-3: rgba(0, 0, 0, 0.08);
+  --tint-4: rgba(0, 0, 0, 0.12);
+  --shadow: rgba(30, 28, 20, 0.12);
+  --shadow-soft: rgba(30, 28, 20, 0.08);
+  --hover-surface: #000000;
+
+  --dock-bg: rgba(255, 255, 255, 0.82);
+  --dock-text: #77767a;
+  --dock-text-hover: #121212;
+  --dock-text-active: #121212;
+  --dock-pill: rgba(0, 0, 0, 0.07);
 }
 
 /* ---------- Reset ---------- */
@@ -184,7 +244,7 @@ ol {
   border-radius: var(--radius);
   box-shadow:
     inset 0 0 0 1px var(--line),
-    inset 0 1px 0 rgba(255, 255, 255, 0.03);
+    inset 0 1px 0 var(--tint-1);
 }
 
 .card-cream {
@@ -250,11 +310,11 @@ ol {
 }
 
 .btn-light:hover {
-  background: #fff;
+  background: var(--hover-surface);
 }
 
 .btn-ghost {
-  background: rgba(255, 255, 255, 0.06);
+  background: var(--tint-2);
   color: var(--text);
 }
 
@@ -269,7 +329,8 @@ ol {
 }
 
 .btn-dark:hover {
-  background: #2a2a2a;
+  /* a touch lighter/darker than the button itself, in either theme */
+  background: color-mix(in srgb, var(--cream-ink) 86%, var(--cream));
 }
 
 .btn-outline {
@@ -296,7 +357,7 @@ ol {
   height: 24px;
   padding: 0 10px;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.06);
+  background: var(--tint-2);
   color: var(--text-2);
   font-size: 11px;
   font-weight: 500;
@@ -353,6 +414,17 @@ ol {
   background: #7a9c1f;
 }
 
+/* In the light theme the accent card is dark, so the bright lime reads again */
+:root[data-theme="light"] .card-cream .badge-dot,
+:root[data-theme="light"] .card-cream .badge-dot::after {
+  background: var(--lime);
+}
+
+:root[data-theme="light"] ::selection {
+  background: rgba(198, 243, 106, 0.6);
+  color: #121212;
+}
+
 @keyframes ping {
   0% {
     transform: scale(1);
@@ -372,7 +444,7 @@ ol {
   width: 32px;
   height: 32px;
   border-radius: 50%;
-  background: rgba(255, 255, 255, 0.06);
+  background: var(--tint-2);
   color: var(--text-2);
 }
 
