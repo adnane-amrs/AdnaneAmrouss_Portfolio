@@ -13,7 +13,7 @@
 
 .languages ul {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(3, 1fr);
   gap: 18px;
   flex: 1;
 }
@@ -63,17 +63,7 @@
     gap: 14px;
   }
 
-  .languages ul {
-    grid-template-columns: repeat(2, 1fr);
-  }
-
-  .languages li:nth-child(odd) {
-    padding-left: 0;
-    border-left: 0;
-  }
-}
-
-@media (max-width: 420px) {
+  /* One language per row, so none is left alone on a row */
   .languages ul {
     grid-template-columns: 1fr;
   }

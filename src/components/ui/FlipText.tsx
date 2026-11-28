@@ -25,9 +25,12 @@ export function FlipText({
   duration = 1.5,
   from,
   range,
+  play = true,
 }: {
   segments: Segment[];
   trigger?: "scroll" | "load";
+  /** For `trigger="load"`: the reveal waits until this becomes true (e.g. after the intro loader). */
+  play?: boolean;
   delay?: number;
   duration?: number;
   /** Colour letters start from before flipping (defaults to a dim grey for dark backgrounds). */
@@ -53,7 +56,7 @@ export function FlipText({
   return (
     <>
       <span className={styles.srOnly}>{fullText}</span>
-      <Flip key={fullText} segments={segments} trigger={trigger} delay={delay} duration={duration} from={from} range={range} />
+      <Flip key={fullText} segments={segments} trigger={trigger} delay={delay} duration={duration} from={from} range={range} play={play} />
     </>
   );
 }
@@ -65,6 +68,7 @@ function Flip({
   duration,
   from,
   range = [0.9, 0.4],
+  play,
 }: {
   segments: Segment[];
   trigger: "scroll" | "load";
@@ -72,6 +76,7 @@ function Flip({
   duration: number;
   from?: string;
   range?: [number, number];
+  play: boolean;
 }) {
   const rootRef = useRef<HTMLSpanElement>(null);
   const chars = useRef<HTMLSpanElement[]>([]);
@@ -113,12 +118,12 @@ function Flip({
 
   useEffect(() => {
     apply(source.get());
-    if (trigger !== "load") return;
+    if (trigger !== "load" || !play) return;
     loadProgress.set(0);
     const controls = animate(loadProgress, 1, { duration, delay, ease: [0.25, 0.1, 0.25, 1] });
     return () => controls.stop();
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [trigger, duration, delay]);
+  }, [trigger, duration, delay, play]);
 
   return (
     <span

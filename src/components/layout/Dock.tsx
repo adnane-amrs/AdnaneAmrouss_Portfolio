@@ -6,6 +6,7 @@ import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { site } from "@/content";
 import { useLanguage } from "@/providers/LanguageProvider";
 import { useScrollTo } from "@/hooks/useScrollTo";
+import { useIntroDone } from "./Intro";
 import { Briefcase, Download, Grid, Home, Layers, Mail, User } from "@/components/ui/Icons";
 import styles from "./layout.module.css";
 
@@ -32,6 +33,7 @@ export function Dock({ current }: { current?: string }) {
   const { t, locale, toggleLocale } = useLanguage();
   const scrollTo = useScrollTo();
   const pathname = usePathname();
+  const introDone = useIntroDone();
   const [active, setActive] = useState(current ?? "top");
   const [open, setOpen] = useState(false);
   const [narrow, setNarrow] = useState(false);
@@ -125,8 +127,9 @@ export function Dock({ current }: { current?: string }) {
       className={`${styles.dock} ${open ? styles.dockOpen : ""}`}
       aria-label="Primary"
       initial={{ y: -70, x: "-50%", opacity: 0 }}
-      animate={{ y: 0, x: "-50%", opacity: 1 }}
-      transition={{ duration: 0.9, delay: 0.3, ease: [0.22, 1, 0.36, 1] }}
+      // Slides down only once the intro loader starts revealing the page
+      animate={introDone ? { y: 0, x: "-50%", opacity: 1 } : { y: -70, x: "-50%", opacity: 0 }}
+      transition={{ duration: 0.9, delay: 0.55, ease: [0.22, 1, 0.36, 1] }}
       onMouseEnter={() => open && openMenu()}
       onMouseLeave={() => open && closeSoon()}
     >

@@ -8,6 +8,114 @@
   color: #121212;
 }
 
+/* Stage with a background image (e.g. the grid-glow covers of the data engineering projects).
+   `isolation` + negative z-index keeps the image behind every part of the mockup. */
+.withCover {
+  isolation: isolate;
+  background: #0c0c0c;
+}
+
+.cover {
+  z-index: -1;
+  object-fit: cover;
+  /* The glow sits at the bottom of the image; keep it in view in wide and short cards */
+  object-position: 50% 100%;
+}
+
+/* A finished cover design (with its own text): shown at its own 3:2 shape so nothing is cut off.
+   Cards that set their own shape (the homepage grid, 1.42:1) only trim a sliver off the sides. */
+.poster {
+  aspect-ratio: 3 / 2;
+  /* The designed slides are on white; matching it lets a slide sit inside a card of another
+     shape (the wide featured card, the squarer grid cards) without visible bars */
+  background: #ffffff;
+}
+
+/* Designed slides are always shown whole (never cropped), so no text is cut off */
+.poster .cover,
+.poster .slideImage {
+  object-fit: contain;
+  object-position: 50% 50%;
+}
+
+/* ---------- Carousel of a project's images (cover first), switching on a timer ---------- */
+.slides {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  display: block;
+  overflow: hidden;
+}
+
+.slide {
+  position: absolute;
+  inset: 0;
+  display: block;
+  will-change: transform;
+}
+
+.slideImage {
+  object-fit: cover;
+  object-position: 50% 50%;
+}
+
+/* Thin progress bars along the bottom: one per image, the current one fills up */
+.progress {
+  position: absolute;
+  left: 50%;
+  bottom: clamp(8px, 2.2cqw, 16px);
+  z-index: 3;
+  display: flex;
+  gap: 5px;
+  /* Small dark pill behind the bars, so they read on light and dark images alike */
+  padding: 6px 8px;
+  border-radius: 999px;
+  background: rgba(10, 10, 10, 0.62);
+  backdrop-filter: blur(6px);
+  translate: -50% 0;
+}
+
+.bar {
+  position: relative;
+  display: block;
+  width: clamp(16px, 4.5cqw, 34px);
+  height: 3px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.25);
+}
+
+.fill {
+  position: absolute;
+  inset: 0;
+  display: block;
+  border-radius: inherit;
+  background: var(--lime);
+  transform: scaleX(0);
+  transform-origin: 0% 50%;
+}
+
+.done {
+  transform: scaleX(1);
+}
+
+.current {
+  animation: barFill linear forwards;
+}
+
+@keyframes barFill {
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .current {
+    animation: none;
+    transform: scaleX(1);
+  }
+}
+
 .lavender {
   background:
     radial-gradient(120% 90% at 25% 10%, #ebe6ff 0%, transparent 60%),

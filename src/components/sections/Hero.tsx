@@ -9,14 +9,12 @@ import { useScrollTo } from "@/hooks/useScrollTo";
 import { ArrowUpRight, MapPin } from "@/components/ui/Icons";
 import { TransitionLink } from "@/components/ui/TransitionLink";
 import { FlipText } from "@/components/ui/FlipText";
+import { useIntroDone } from "@/components/layout/Intro";
 import styles from "./Hero.module.css";
 
 const ease = [0.22, 1, 0.36, 1] as const;
-const enter = (delay: number) => ({
-  initial: { opacity: 0, y: 24 },
-  animate: { opacity: 1, y: 0 },
-  transition: { duration: 0.9, delay, ease },
-});
+// Entrance offset so the cards build in while the intro curtains slide away.
+const INTRO_OFFSET = 0.35;
 
 const TOOLS = [
   "Python",
@@ -37,6 +35,13 @@ export function Hero() {
   const { t } = useLanguage();
   const { hero, stats } = t;
   const scrollTo = useScrollTo();
+  // Hold the entrance until the intro loader starts revealing the page.
+  const ready = useIntroDone();
+  const enter = (delay: number) => ({
+    initial: { opacity: 0, y: 24 },
+    animate: ready ? { opacity: 1, y: 0 } : { opacity: 0, y: 24 },
+    transition: { duration: 0.9, delay: delay + INTRO_OFFSET, ease },
+  });
 
   return (
     <section id="top" className={`container ${styles.hero}`}>
@@ -61,7 +66,13 @@ export function Hero() {
           <div>
             {/* 3D flip: already on screen at load, so it plays once instead of following the scroll */}
             <h1 className={styles.title}>
-              <FlipText segments={[{ text: hero.title }]} trigger="load" delay={0.25} duration={1.6} />
+              <FlipText
+                segments={[{ text: hero.title }]}
+                trigger="load"
+                play={ready}
+                delay={0.25 + INTRO_OFFSET}
+                duration={1.6}
+              />
             </h1>
             <motion.p className={styles.bio} {...enter(0.45)}>
               {hero.bio}

@@ -3,6 +3,7 @@ import { Bricolage_Grotesque, Geist_Mono, Instrument_Serif, Inter } from "next/f
 import { LanguageProvider } from "@/providers/LanguageProvider";
 import { SmoothScroll } from "@/providers/SmoothScroll";
 import { PageTransitionProvider } from "@/providers/PageTransition";
+import { IntroProvider } from "@/components/layout/Intro";
 import { en } from "@/content/en";
 import { site } from "@/content/site";
 import "./globals.css";
@@ -69,6 +70,18 @@ export const metadata: Metadata = {
   },
 };
 
+const FONTS_READY_SCRIPT = `(function(){
+  var d = document.documentElement, done = false;
+  function ready(){
+    if (done) return; done = true;
+    window.__fontsReadyAt = performance.now();
+    d.classList.add("fonts-ready");
+    window.dispatchEvent(new Event("fonts-ready"));
+  }
+  setTimeout(ready, 2500);
+  try { document.fonts.load('400 100px "Bricolage Grotesque"').then(ready, ready); } catch (e) { ready(); }
+})();`;
+
 export const viewport: Viewport = {
   themeColor: "#0a0a0a",
   colorScheme: "dark",
@@ -76,11 +89,27 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${bricolage.variable} ${inter.variable} ${geistMono.variable} ${instrument.variable}`}>
+    // suppressHydrationWarning: the inline script adds `fonts-ready` to <html> before React hydrates
+    <html
+      lang="en"
+      className={`${bricolage.variable} ${inter.variable} ${geistMono.variable} ${instrument.variable}`}
+      suppressHydrationWarning
+    >
+      <head>
+        {/* Marks <html> with `fonts-ready` once the headline font has loaded (2.5 s at most), so the
+            intro loader never shows the name in a fallback font. Runs before React hydrates. */}
+        <script dangerouslySetInnerHTML={{ __html: FONTS_READY_SCRIPT }} />
+      </head>
       <body>
+        {/* Without JavaScript the intro could never finish, so hide it */}
+        <noscript>
+          <style>{"[data-intro]{display:none!important}"}</style>
+        </noscript>
         <LanguageProvider>
           <SmoothScroll>
-            <PageTransitionProvider>{children}</PageTransitionProvider>
+            <PageTransitionProvider>
+              <IntroProvider>{children}</IntroProvider>
+            </PageTransitionProvider>
           </SmoothScroll>
         </LanguageProvider>
       </body>

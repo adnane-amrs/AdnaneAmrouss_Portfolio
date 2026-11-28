@@ -67,7 +67,7 @@ export const en: Dictionary = {
     ],
     facts: [
       { label: "Based in", value: "Afourer, Morocco" },
-      { label: "Speaks", value: "Arabic, Tamazight, French, English" },
+      { label: "Speaks", value: "English, French, Arabic" },
       { label: "Availability", value: "Immediately" },
     ],
     pipeline: {
@@ -107,7 +107,7 @@ export const en: Dictionary = {
         summary: "Pipelines, ETL and data models",
         category: "Data",
         icon: "pipeline",
-        project: "olist-ecommerce-data-platform",
+        project: "dbt-snowflake-airflow-pipeline",
         intro: "I build automated pipelines that turn raw data into clean, tested, analysis-ready tables.",
         does: [
           "Batch and streaming ingestion with Python and Kafka",
@@ -123,7 +123,7 @@ export const en: Dictionary = {
         summary: "Exploration, statistics and forecasting",
         category: "Data",
         icon: "chart",
-        project: "moroccan-ecommerce-analysis",
+        project: "document-classification-nlp",
         intro: "I explore data to answer concrete business questions, then turn the findings into models and forecasts.",
         does: [
           "Cleaning and merging messy, relational datasets",
@@ -316,10 +316,9 @@ export const en: Dictionary = {
       },
     ],
     languages: [
-      { name: "Arabic", level: "Native", score: 5 },
-      { name: "Tamazight", level: "Native", score: 5 },
-      { name: "French", level: "Intermediate", score: 3 },
       { name: "English", level: "Upper intermediate", score: 4 },
+      { name: "French", level: "Intermediate", score: 3 },
+      { name: "Arabic", level: "Native", score: 5 },
     ],
   },
   contact: {

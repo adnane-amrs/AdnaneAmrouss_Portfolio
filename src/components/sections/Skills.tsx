@@ -186,7 +186,7 @@ export function Skills() {
                           >
                             <p className={styles.panelLabel}>{skills.related}</p>
                             <Link href={`/projects/${project.slug}`} className={styles.projectCard}>
-                              <ProjectVisual variant={project.visual} className={styles.projectVisual} />
+                              <ProjectVisual variant={project.visual} covers={project.covers} poster={project.poster} className={styles.projectVisual} />
                               <span className={styles.projectTitle}>{project.title}</span>
                               <span className={styles.projectLink}>
                                 {skills.labels.viewProject} <ArrowUpRight size={12} />

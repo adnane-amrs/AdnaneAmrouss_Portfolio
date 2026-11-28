@@ -76,7 +76,13 @@ function ProjectCard({ project, featured = false, delay = 0 }: { project: Projec
       />
 
       <div className={styles.media}>
-        <ProjectVisual variant={project.visual} className={styles.visual} />
+        <ProjectVisual
+          variant={project.visual}
+          // The wide featured card swaps in the wide version of the cover when there is one
+          covers={featured && project.coverWide && project.covers ? [project.coverWide, ...project.covers.slice(1)] : project.covers}
+          poster={project.poster}
+          className={styles.visual}
+        />
         {featured && <span className={styles.flag}>{projects.featured}</span>}
 
         {/* Hidden details: slide up over the mockup on hover / focus / first tap */}

@@ -5,6 +5,14 @@ export const projectsEn: Project[] = [
   {
     slug: "revzone-car-rental-app",
     visual: "mobile",
+    covers: [
+      "/projects/revzone-car-rental-app/1.png",
+      "/projects/revzone-car-rental-app/2.png",
+      "/projects/revzone-car-rental-app/3.png",
+      "/projects/revzone-car-rental-app/4.png",
+    ],
+    coverWide: "/projects/revzone-car-rental-app/wide.png",
+    poster: true,
     period: "2025 – 2026",
     title: "RevZone — Peer-to-Peer Car Rental App",
     category: "Mobile App · Security",
@@ -49,6 +57,13 @@ export const projectsEn: Project[] = [
   {
     slug: "document-extraction-tms",
     visual: "detection",
+    covers: [
+      "/projects/document-extraction-tms/1.png",
+      "/projects/document-extraction-tms/2.png",
+      "/projects/document-extraction-tms/3.png",
+      "/projects/document-extraction-tms/4.png",
+    ],
+    poster: true,
     period: "2025 – 2026",
     title: "Automated Data Extraction & Structuring (TMS)",
     category: "Computer Vision",
@@ -92,6 +107,13 @@ export const projectsEn: Project[] = [
   {
     slug: "document-classification-nlp",
     visual: "classification",
+    covers: [
+      "/projects/document-classification-nlp/1.png",
+      "/projects/document-classification-nlp/2.png",
+      "/projects/document-classification-nlp/3.png",
+      "/projects/document-classification-nlp/4.png",
+    ],
+    poster: true,
     period: "2025 – 2026",
     title: "Intelligent Document Classification",
     category: "NLP",
@@ -133,52 +155,15 @@ export const projectsEn: Project[] = [
     },
   },
   {
-    slug: "olist-ecommerce-data-platform",
-    visual: "lineage",
-    period: "2026",
-    title: "Olist E-commerce Data Platform",
-    category: "Data Engineering",
-    description:
-      "An end-to-end data platform that turns about 100k real marketplace orders into tested analytics tables and dashboards.",
-    stack: ["Python", "PostgreSQL", "dbt", "Metabase", "Docker"],
-    link: "https://github.com/adnane-amrs/olist-ecom-dataplatform",
-    details: {
-      type: "Personal project",
-      context:
-        "Olist connects small Brazilian merchants to large online marketplaces, and its public dataset covers the whole life of an order: customer, seller, items, payment, delivery and review. This project takes the raw CSV exports and builds the kind of layered platform a modern data team runs, scaled down to a laptop with Docker, so questions about revenue, late deliveries and review scores can be answered reliably.",
-      objectives: [
-        "Load every source file reproducibly, with load metadata on each row.",
-        "Model the data in layers, from raw copies to business-ready fact and dimension tables.",
-        "Test the data and trace every metric back to its source rows.",
-      ],
-      steps: [
-        {
-          title: "Ingestion",
-          text: "A Python script bulk-loads the 9 Olist CSV files, about 1.5M rows, into a raw PostgreSQL schema with COPY, adding ingestion time and source file columns.",
-        },
-        {
-          title: "Raw layer",
-          text: "Every column is stored as text, so the raw layer matches the files exactly and type fixes happen later in dbt, without reloading anything.",
-        },
-        {
-          title: "Transformation",
-          text: "dbt builds cleaned staging views and star-schema marts, with tests such as unique, not-null keys and accepted order statuses.",
-        },
-        {
-          title: "Dashboards",
-          text: "Metabase, also running in Docker, sits on top of the marts to explore sales, delivery performance and customer satisfaction.",
-        },
-      ],
-      highlights: [
-        "Raw → staging → marts architecture on PostgreSQL 16.",
-        "Data quality tests built into the dbt models.",
-        "Dockerised and reproducible, with uv, ruff, sqlfluff and pre-commit.",
-      ],
-    },
-  },
-  {
     slug: "dbt-snowflake-airflow-pipeline",
     visual: "airflow",
+    covers: [
+      "/projects/dbt-snowflake-airflow-pipeline/1.png",
+      "/projects/dbt-snowflake-airflow-pipeline/2.png",
+      "/projects/dbt-snowflake-airflow-pipeline/3.png",
+      "/projects/dbt-snowflake-airflow-pipeline/4.png",
+    ],
+    poster: true,
     period: "2026",
     title: "dbt + Snowflake Pipeline Orchestrated with Airflow",
     category: "Data Engineering",
@@ -220,52 +205,15 @@ export const projectsEn: Project[] = [
     },
   },
   {
-    slug: "moroccan-ecommerce-analysis",
-    visual: "chart",
-    period: "2026",
-    title: "Moroccan E-commerce Sales & Profitability",
-    category: "Data Analysis · ML",
-    description:
-      "End-to-end analysis of Moroccan e-commerce sales, from data cleaning to a model that predicts whether an order is profitable.",
-    stack: ["Python", "pandas", "Seaborn", "Scikit-learn"],
-    link: "https://github.com/adnane-amrs/Moroccan-E-Commerce-Analysis",
-    details: {
-      type: "Personal project",
-      context:
-        "Two relational datasets describe Moroccan e-commerce orders: one with customers, cities and dates, the other with products, amounts, profit and payment method. This project merges them, explores which regions, cities and payment methods drive sales, and trains a model that predicts whether an order will be profitable.",
-      objectives: [
-        "Merge and clean orders and order details into one master dataset.",
-        "Find which regions, cities and payment methods perform best.",
-        "Predict order profitability and see which features drive it.",
-      ],
-      steps: [
-        {
-          title: "Preparation",
-          text: "The two files are joined on Order ID, dates are converted to datetimes, and month and year are extracted for seasonal analysis.",
-        },
-        {
-          title: "Exploration",
-          text: "Sales are broken down by region and city, and the hypothesis that installment payments come with larger orders than cash is tested.",
-        },
-        {
-          title: "Modelling",
-          text: "Orders are labelled profitable or not, categorical features are one-hot encoded and a Random Forest classifier is trained.",
-        },
-        {
-          title: "Evaluation",
-          text: "The model is evaluated with a classification report and a confusion matrix, and feature importance shows what drives profitability.",
-        },
-      ],
-      highlights: [
-        "Three notebooks: preparation, exploratory analysis and modelling.",
-        "Business questions tied to Moroccan cities and payment habits.",
-        "Feature importance to explain what makes an order profitable.",
-      ],
-    },
-  },
-  {
     slug: "dbt-duckdb-job-postings",
     visual: "sql",
+    covers: [
+      "/projects/dbt-duckdb-job-postings/1.png",
+      "/projects/dbt-duckdb-job-postings/2.png",
+      "/projects/dbt-duckdb-job-postings/3.png",
+      "/projects/dbt-duckdb-job-postings/4.png",
+    ],
+    poster: true,
     period: "2026",
     title: "Job Postings Analytics with dbt & DuckDB",
     category: "Analytics Engineering",
@@ -304,49 +252,6 @@ export const projectsEn: Project[] = [
         "Zero-infrastructure stack: dbt reads Parquet through DuckDB.",
         "Built on dbt's Fusion engine (v2).",
         "Clear roadmap toward staging models, tests and marts.",
-      ],
-    },
-  },
-  {
-    slug: "house-price-prediction",
-    visual: "predictor",
-    period: "2026",
-    title: "House Price Prediction App",
-    category: "Machine Learning",
-    description: "A Streamlit app that estimates a property's sale price in real time from a trained Random Forest model.",
-    stack: ["Python", "Scikit-learn", "Streamlit", "Plotly"],
-    link: "https://github.com/adnane-amrs/House-Price-Prediction",
-    details: {
-      type: "Personal project",
-      context:
-        "Estimating a fair price for a house usually takes an expert. This project trains a Random Forest regressor on historical house sales and wraps it in an interactive Streamlit app: set the property's features and get a price estimate instantly, shown against comparable homes.",
-      objectives: [
-        "Train a regression model on historical house sales.",
-        "Serve it in a simple, interactive web app.",
-        "Make the estimate easy to read next to market data.",
-      ],
-      steps: [
-        {
-          title: "Data",
-          text: "Historical sales with features such as living area, bedrooms, bathrooms, overall quality and year sold.",
-        },
-        {
-          title: "Model",
-          text: "A Random Forest regressor is trained on these features and saved with joblib.",
-        },
-        {
-          title: "App",
-          text: "Streamlit loads the model once with caching; sidebar sliders set the property's features and the predicted price updates live.",
-        },
-        {
-          title: "Visualisation",
-          text: "A Plotly scatter chart places the estimate among comparable homes by living area and quality.",
-        },
-      ],
-      highlights: [
-        "Real-time predictions from a saved model.",
-        "Interactive Streamlit interface.",
-        "Plotly chart for market comparison.",
       ],
     },
   },

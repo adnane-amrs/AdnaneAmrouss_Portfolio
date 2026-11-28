@@ -1,4 +1,6 @@
+import Image from "next/image";
 import type { ProjectVisualKind } from "@/content";
+import { CoverCarousel } from "./CoverCarousel";
 import styles from "./ProjectVisual.module.css";
 
 const stageTone: Record<ProjectVisualKind, string> = {
@@ -17,17 +19,50 @@ const stageTone: Record<ProjectVisualKind, string> = {
  * units, so a mockup scales with its card. By convention the first child is the main
  * window and the last child the floating dark card (the card hover animates both).
  */
-export function ProjectVisual({ variant, className = "" }: { variant: ProjectVisualKind; className?: string }) {
+export function ProjectVisual({
+  variant,
+  covers,
+  poster = false,
+  priority = false,
+  className = "",
+}: {
+  variant: ProjectVisualKind;
+  /** Images, cover first: a background behind the mockup; several play as a timed carousel. */
+  covers?: string[];
+  /** The images are finished designs: show them alone, without the mockup. */
+  poster?: boolean;
+  /** Load the cover first: for a visual that is above the fold (the project page's main visual). */
+  priority?: boolean;
+  className?: string;
+}) {
+  const images = covers?.filter(Boolean) ?? [];
+  const hasCover = images.length > 0;
+  // The project page's main visual (priority) is wide; cards are about half the page
+  const sizes = priority ? "(max-width: 1240px) 100vw, 1000px" : "(max-width: 720px) 100vw, (max-width: 1200px) 60vw, 720px";
+
   return (
-    <div className={`${styles.stage} ${stageTone[variant]} ${className}`} aria-hidden>
-      {variant === "mobile" && <Mobile />}
-      {variant === "detection" && <Detection />}
-      {variant === "classification" && <Classification />}
-      {variant === "lineage" && <Lineage />}
-      {variant === "airflow" && <Airflow />}
-      {variant === "sql" && <Sql />}
-      {variant === "chart" && <Chart />}
-      {variant === "predictor" && <Predictor />}
+    <div
+      className={`${styles.stage} ${hasCover ? styles.withCover : stageTone[variant]} ${hasCover && poster ? styles.poster : ""} ${className}`}
+      aria-hidden
+    >
+      {images.length > 1 ? (
+        <CoverCarousel images={images} priority={priority} sizes={sizes} />
+      ) : (
+        hasCover && <Image src={images[0]} alt="" fill priority={priority} sizes={sizes} className={styles.cover} />
+      )}
+      {/* Finished cover designs replace the mockup */}
+      {!(hasCover && poster) && (
+        <>
+          {variant === "mobile" && <Mobile />}
+          {variant === "detection" && <Detection />}
+          {variant === "classification" && <Classification />}
+          {variant === "lineage" && <Lineage />}
+          {variant === "airflow" && <Airflow />}
+          {variant === "sql" && <Sql />}
+          {variant === "chart" && <Chart />}
+          {variant === "predictor" && <Predictor />}
+        </>
+      )}
     </div>
   );
 }

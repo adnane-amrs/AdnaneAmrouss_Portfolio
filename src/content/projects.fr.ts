@@ -5,6 +5,14 @@ export const projectsFr: Project[] = [
   {
     slug: "revzone-car-rental-app",
     visual: "mobile",
+    covers: [
+      "/projects/revzone-car-rental-app/1.png",
+      "/projects/revzone-car-rental-app/2.png",
+      "/projects/revzone-car-rental-app/3.png",
+      "/projects/revzone-car-rental-app/4.png",
+    ],
+    coverWide: "/projects/revzone-car-rental-app/wide.png",
+    poster: true,
     period: "2025 – 2026",
     title: "RevZone — Location de voitures entre particuliers",
     category: "Application mobile · Sécurité",
@@ -49,6 +57,13 @@ export const projectsFr: Project[] = [
   {
     slug: "document-extraction-tms",
     visual: "detection",
+    covers: [
+      "/projects/document-extraction-tms/1.png",
+      "/projects/document-extraction-tms/2.png",
+      "/projects/document-extraction-tms/3.png",
+      "/projects/document-extraction-tms/4.png",
+    ],
+    poster: true,
     period: "2025 – 2026",
     title: "Extraction & structuration de données administratives (TMS)",
     category: "Vision par ordinateur",
@@ -92,6 +107,13 @@ export const projectsFr: Project[] = [
   {
     slug: "document-classification-nlp",
     visual: "classification",
+    covers: [
+      "/projects/document-classification-nlp/1.png",
+      "/projects/document-classification-nlp/2.png",
+      "/projects/document-classification-nlp/3.png",
+      "/projects/document-classification-nlp/4.png",
+    ],
+    poster: true,
     period: "2025 – 2026",
     title: "Classification intelligente de documents",
     category: "NLP",
@@ -133,52 +155,15 @@ export const projectsFr: Project[] = [
     },
   },
   {
-    slug: "olist-ecommerce-data-platform",
-    visual: "lineage",
-    period: "2026",
-    title: "Plateforme data e-commerce Olist",
-    category: "Ingénierie data",
-    description:
-      "Une plateforme data de bout en bout qui transforme environ 100 000 vraies commandes en tables analytiques testées et en tableaux de bord.",
-    stack: ["Python", "PostgreSQL", "dbt", "Metabase", "Docker"],
-    link: "https://github.com/adnane-amrs/olist-ecom-dataplatform",
-    details: {
-      type: "Projet personnel",
-      context:
-        "Olist met en relation de petits commerçants brésiliens avec de grandes places de marché en ligne, et son jeu de données public couvre toute la vie d'une commande : client, vendeur, articles, paiement, livraison et avis. Ce projet part des exports CSV bruts pour construire le type de plateforme en couches d'une équipe data moderne, réduite à un ordinateur portable avec Docker, afin de répondre de façon fiable aux questions sur le chiffre d'affaires, les retards de livraison et les avis.",
-      objectives: [
-        "Charger chaque fichier source de façon reproductible, avec des métadonnées de chargement sur chaque ligne.",
-        "Modéliser les données en couches, des copies brutes aux tables de faits et de dimensions métier.",
-        "Tester les données et relier chaque indicateur à ses lignes sources.",
-      ],
-      steps: [
-        {
-          title: "Ingestion",
-          text: "Un script Python charge en masse les 9 fichiers CSV d'Olist, environ 1,5 million de lignes, dans un schéma PostgreSQL brut avec COPY, en ajoutant l'heure d'ingestion et le fichier source.",
-        },
-        {
-          title: "Couche brute",
-          text: "Toutes les colonnes sont stockées en texte : la couche brute reste identique aux fichiers et les corrections de types se font ensuite dans dbt, sans rien recharger.",
-        },
-        {
-          title: "Transformation",
-          text: "dbt construit des vues de staging nettoyées et des marts en schéma en étoile, avec des tests comme l'unicité, les clés non nulles et les statuts de commande autorisés.",
-        },
-        {
-          title: "Tableaux de bord",
-          text: "Metabase, lui aussi sous Docker, s'appuie sur les marts pour explorer les ventes, les délais de livraison et la satisfaction client.",
-        },
-      ],
-      highlights: [
-        "Architecture brut → staging → marts sur PostgreSQL 16.",
-        "Tests de qualité des données intégrés aux modèles dbt.",
-        "Entièrement dockerisé et reproductible, avec uv, ruff, sqlfluff et pre-commit.",
-      ],
-    },
-  },
-  {
     slug: "dbt-snowflake-airflow-pipeline",
     visual: "airflow",
+    covers: [
+      "/projects/dbt-snowflake-airflow-pipeline/1.png",
+      "/projects/dbt-snowflake-airflow-pipeline/2.png",
+      "/projects/dbt-snowflake-airflow-pipeline/3.png",
+      "/projects/dbt-snowflake-airflow-pipeline/4.png",
+    ],
+    poster: true,
     period: "2026",
     title: "Pipeline dbt + Snowflake orchestré avec Airflow",
     category: "Ingénierie data",
@@ -220,52 +205,15 @@ export const projectsFr: Project[] = [
     },
   },
   {
-    slug: "moroccan-ecommerce-analysis",
-    visual: "chart",
-    period: "2026",
-    title: "E-commerce marocain : ventes & rentabilité",
-    category: "Analyse de données · ML",
-    description:
-      "Analyse de bout en bout des ventes e-commerce au Maroc, du nettoyage des données à un modèle qui prédit si une commande est rentable.",
-    stack: ["Python", "pandas", "Seaborn", "Scikit-learn"],
-    link: "https://github.com/adnane-amrs/Moroccan-E-Commerce-Analysis",
-    details: {
-      type: "Projet personnel",
-      context:
-        "Deux jeux de données relationnels décrivent des commandes e-commerce marocaines : l'un avec les clients, les villes et les dates, l'autre avec les produits, les montants, le bénéfice et le mode de paiement. Ce projet les fusionne, explore les régions, villes et modes de paiement qui portent les ventes, et entraîne un modèle qui prédit si une commande sera rentable.",
-      objectives: [
-        "Fusionner et nettoyer commandes et détails en un seul jeu de données de référence.",
-        "Identifier les régions, villes et modes de paiement les plus performants.",
-        "Prédire la rentabilité des commandes et comprendre ce qui la détermine.",
-      ],
-      steps: [
-        {
-          title: "Préparation",
-          text: "Les deux fichiers sont joints sur l'Order ID, les dates converties en datetime, puis le mois et l'année extraits pour l'analyse saisonnière.",
-        },
-        {
-          title: "Exploration",
-          text: "Les ventes sont analysées par région et par ville, et l'hypothèse selon laquelle le paiement en plusieurs fois accompagne des commandes plus importantes que le paiement en espèces est testée.",
-        },
-        {
-          title: "Modélisation",
-          text: "Les commandes sont étiquetées rentables ou non, les variables catégorielles encodées en one-hot et un classifieur Random Forest est entraîné.",
-        },
-        {
-          title: "Évaluation",
-          text: "Le modèle est évalué avec un rapport de classification et une matrice de confusion, et l'importance des variables montre ce qui fait la rentabilité.",
-        },
-      ],
-      highlights: [
-        "Trois notebooks : préparation, analyse exploratoire et modélisation.",
-        "Questions métier liées aux villes marocaines et aux habitudes de paiement.",
-        "Importance des variables pour expliquer la rentabilité d'une commande.",
-      ],
-    },
-  },
-  {
     slug: "dbt-duckdb-job-postings",
     visual: "sql",
+    covers: [
+      "/projects/dbt-duckdb-job-postings/1.png",
+      "/projects/dbt-duckdb-job-postings/2.png",
+      "/projects/dbt-duckdb-job-postings/3.png",
+      "/projects/dbt-duckdb-job-postings/4.png",
+    ],
+    poster: true,
     period: "2026",
     title: "Analyse d'offres d'emploi avec dbt & DuckDB",
     category: "Analytics engineering",
@@ -304,49 +252,6 @@ export const projectsFr: Project[] = [
         "Stack sans infrastructure : dbt lit le Parquet via DuckDB.",
         "Construit sur le moteur Fusion de dbt (v2).",
         "Feuille de route claire vers le staging, les tests et les marts.",
-      ],
-    },
-  },
-  {
-    slug: "house-price-prediction",
-    visual: "predictor",
-    period: "2026",
-    title: "Application de prédiction du prix des maisons",
-    category: "Machine learning",
-    description: "Une application Streamlit qui estime en temps réel le prix de vente d'un bien grâce à un modèle Random Forest entraîné.",
-    stack: ["Python", "Scikit-learn", "Streamlit", "Plotly"],
-    link: "https://github.com/adnane-amrs/House-Price-Prediction",
-    details: {
-      type: "Projet personnel",
-      context:
-        "Estimer le juste prix d'une maison demande généralement un expert. Ce projet entraîne un modèle de régression Random Forest sur des ventes passées et l'intègre dans une application Streamlit interactive : on règle les caractéristiques du bien et l'on obtient aussitôt une estimation, comparée à des biens similaires.",
-      objectives: [
-        "Entraîner un modèle de régression sur des ventes immobilières passées.",
-        "Le servir dans une application web simple et interactive.",
-        "Rendre l'estimation facile à lire face aux données du marché.",
-      ],
-      steps: [
-        {
-          title: "Données",
-          text: "Des ventes passées avec des caractéristiques comme la surface habitable, les chambres, les salles de bain, la qualité globale et l'année de vente.",
-        },
-        {
-          title: "Modèle",
-          text: "Un régresseur Random Forest est entraîné sur ces caractéristiques puis sauvegardé avec joblib.",
-        },
-        {
-          title: "Application",
-          text: "Streamlit charge le modèle une seule fois grâce au cache ; des curseurs dans la barre latérale règlent le bien et le prix prédit se met à jour en direct.",
-        },
-        {
-          title: "Visualisation",
-          text: "Un nuage de points Plotly situe l'estimation parmi des biens comparables selon la surface et la qualité.",
-        },
-      ],
-      highlights: [
-        "Prédictions en temps réel à partir d'un modèle sauvegardé.",
-        "Interface Streamlit interactive.",
-        "Graphique Plotly pour comparer au marché.",
       ],
     },
   },

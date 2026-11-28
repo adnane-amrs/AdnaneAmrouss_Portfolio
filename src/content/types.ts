@@ -61,6 +61,15 @@ export interface Project {
   /** URL segment of the detail page: /projects/<slug>. Must be identical in every language. */
   slug: string;
   visual: ProjectVisualKind;
+  /**
+   * Images in /public/projects/<slug>/, cover first. One image: a background behind the mockup
+   * (or the whole visual when `poster`). Several: they play as a timed carousel on the card.
+   */
+  covers?: string[];
+  /** Wide (2.35:1) version of the cover, used instead of the first image in the homepage's featured card. */
+  coverWide?: string;
+  /** True when the images are finished designs (their own titles, diagrams...): shown alone, without the mockup. */
+  poster?: boolean;
   period: string;
   title: string;
   category: string;

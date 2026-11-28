@@ -67,7 +67,7 @@ export const fr: Dictionary = {
     ],
     facts: [
       { label: "Basé à", value: "Afourer, Maroc" },
-      { label: "Langues", value: "Arabe, tamazight, français, anglais" },
+      { label: "Langues", value: "Anglais, français, arabe" },
       { label: "Disponibilité", value: "Immédiate" },
     ],
     pipeline: {
@@ -107,7 +107,7 @@ export const fr: Dictionary = {
         summary: "Pipelines, ETL et modèles de données",
         category: "Data",
         icon: "pipeline",
-        project: "olist-ecommerce-data-platform",
+        project: "dbt-snowflake-airflow-pipeline",
         intro: "Je construis des pipelines automatisés qui transforment les données brutes en tables propres, testées et prêtes à l'analyse.",
         does: [
           "Ingestion batch et streaming avec Python et Kafka",
@@ -123,7 +123,7 @@ export const fr: Dictionary = {
         summary: "Exploration, statistiques et prévision",
         category: "Data",
         icon: "chart",
-        project: "moroccan-ecommerce-analysis",
+        project: "document-classification-nlp",
         intro: "J'explore les données pour répondre à des questions métier concrètes, puis je transforme les résultats en modèles et en prévisions.",
         does: [
           "Nettoyage et fusion de jeux de données relationnels désordonnés",
@@ -316,10 +316,9 @@ export const fr: Dictionary = {
       },
     ],
     languages: [
-      { name: "Arabe", level: "Langue maternelle", score: 5 },
-      { name: "Tamazight", level: "Langue maternelle", score: 5 },
-      { name: "Français", level: "Intermédiaire", score: 3 },
       { name: "Anglais", level: "Intermédiaire avancé", score: 4 },
+      { name: "Français", level: "Intermédiaire", score: 3 },
+      { name: "Arabe", level: "Langue maternelle", score: 5 },
     ],
   },
   contact: {

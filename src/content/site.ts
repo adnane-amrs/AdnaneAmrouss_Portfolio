@@ -19,9 +19,9 @@ export const site = {
    */
   logos: {
     d3soft: { src: "/D3Soft_logo.png", initials: "D3" },
-    // Round GM emblem cropped from public/gmsoft.png (the full mark is a thin wide band)
+    // Round GM emblem (the full mark is a thin wide band)
     gmsoft: { src: "/logos/gmsoft-emblem.png", initials: "GM" },
-    // Emblem cropped from public/fsalogo.png (the full logo's text is unreadable at this size)
+    // Emblem only (the full logo's text is unreadable at this size)
     fsa: { src: "/logos/fsa-emblem.png", initials: "FSA" },
     // Round seal: fills the circle
     est: { src: "/logo_est.webp", initials: "EST", fit: "cover" as const },

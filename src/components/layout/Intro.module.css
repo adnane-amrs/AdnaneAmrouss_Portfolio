@@ -1,0 +1,94 @@
+/* Cream panel over the dark site (the reverse of the page, so the slide-away reads clearly) */
+.intro {
+  --panel: var(--cream);
+  --ink: #0a0a0a;
+
+  position: fixed;
+  inset: 0;
+  z-index: 400;
+  background: var(--panel);
+  color: var(--ink);
+  pointer-events: all;
+  will-change: transform;
+
+  /* Same type as the hero title ("Turning raw data into strategic assets."): Bricolage Grotesque,
+     regular weight, tight tracking, and its ~50px optical size pinned so large sizes keep that shape */
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-optical-sizing: none;
+  font-variation-settings: "opsz" 48;
+  letter-spacing: -0.04em;
+}
+
+/* Hidden until the site font has loaded, so the counter never shows in a fallback font;
+   `html.fonts-ready` is set by an inline script in the root layout. */
+.content {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+:global(html.fonts-ready) .content {
+  opacity: 1;
+}
+
+/* ---------- Name, top left ---------- */
+.brand {
+  position: absolute;
+  top: clamp(16px, 2.2vw, 28px);
+  left: clamp(16px, 2.2vw, 28px);
+  font-size: clamp(16px, 1.35vw, 20px);
+  letter-spacing: -0.03em;
+}
+
+/* ---------- Progress bar ---------- */
+.track {
+  position: absolute;
+  top: 38%;
+  left: clamp(16px, 2.2vw, 28px);
+  right: clamp(16px, 2.2vw, 28px);
+  height: clamp(3px, 0.32vw, 5px);
+}
+
+.bar {
+  display: block;
+  height: 100%;
+  background: var(--ink);
+  transform-origin: 0% 50%;
+  transform: scaleX(0);
+}
+
+/* ---------- Counter, bottom right ---------- */
+.counter {
+  position: absolute;
+  right: clamp(16px, 2.2vw, 28px);
+  bottom: clamp(4px, 1vw, 16px);
+  display: flex;
+  align-items: flex-end;
+  line-height: 0.8;
+}
+
+.number {
+  font-size: clamp(110px, 17vw, 270px);
+}
+
+.unit {
+  margin-left: 0.15em;
+  padding-bottom: 0.1em;
+  font-size: clamp(18px, 2vw, 30px);
+  letter-spacing: 0;
+}
+
+/* ---------- Curved bottom edge while the panel slides away ---------- */
+.curve {
+  position: absolute;
+  top: calc(100% - 1px);
+  left: -15%;
+  right: -15%;
+  height: 22vh;
+  background: var(--panel);
+  border-radius: 0 0 50% 50% / 0 0 100% 100%;
+  transform-origin: 50% 0%;
+  transform: scaleY(0);
+}
