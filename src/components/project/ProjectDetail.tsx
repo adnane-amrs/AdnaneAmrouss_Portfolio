@@ -28,7 +28,7 @@ export function ProjectDetail({ slug }: { slug: string }) {
   const next = items[nextIndex];
 
   useEffect(() => {
-    if (project) document.title = `${project.title} — ${site.name}`;
+    if (project) document.title = `${project.title} | ${site.name}`;
   }, [project]);
 
   if (!project) return null;

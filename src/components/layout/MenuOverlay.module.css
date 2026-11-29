@@ -1,0 +1,149 @@
+/* Inverted colours (cream on the dark site, dark on the light one), under the top bar (z 100) */
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 99;
+  background: var(--cream);
+  color: var(--cream-ink);
+  will-change: clip-path;
+}
+
+.inner {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  max-width: calc(var(--container) + 2 * var(--gutter));
+  margin: 0 auto;
+  padding: 120px max(var(--gutter), env(safe-area-inset-right, 0px)) max(26px, env(safe-area-inset-bottom, 0px))
+    max(var(--gutter), env(safe-area-inset-left, 0px));
+}
+
+/* ---------- Numbered sections ---------- */
+.list {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 2px;
+}
+
+.item {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 18px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    opacity 0.35s ease,
+    translate 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.index {
+  min-width: 1.6em;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  color: var(--cream-muted);
+}
+
+.label {
+  font-family: var(--font-display);
+  font-size: clamp(42px, 7.4vw, 88px);
+  font-weight: 400;
+  letter-spacing: -0.04em;
+  line-height: 1.04;
+}
+
+/* The section you are on */
+.here {
+  align-self: center;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--lime);
+  box-shadow: 0 0 0 4px rgba(198, 243, 106, 0.25);
+}
+
+/* Hovering one section dims the others (mouse only) */
+@media (hover: hover) {
+  .list:hover .item:not(:hover) {
+    opacity: 0.32;
+  }
+
+  .item:hover {
+    translate: 10px 0;
+  }
+}
+
+.item:focus-visible {
+  outline: 2px solid var(--lime);
+  outline-offset: 6px;
+  border-radius: 6px;
+}
+
+/* ---------- Footer row ---------- */
+.footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 24px;
+  padding-top: 16px;
+  border-top: 1px solid var(--cream-line);
+  font-size: 13px;
+}
+
+.copy {
+  color: var(--cream-muted);
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+}
+
+.links a,
+.links button {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--cream-ink);
+  font: inherit;
+  font-weight: 500;
+  cursor: pointer;
+  text-decoration: none;
+  background-image: linear-gradient(currentColor, currentColor);
+  background-size: 0% 1px;
+  background-position: 0 100%;
+  background-repeat: no-repeat;
+  transition: background-size 0.3s ease;
+}
+
+.links a:hover,
+.links button:hover {
+  background-size: 100% 1px;
+}
+
+.links a:focus-visible,
+.links button:focus-visible {
+  outline: 2px solid var(--lime);
+  outline-offset: 3px;
+  border-radius: 3px;
+}
+
+@media (max-width: 560px) {
+  .inner {
+    padding-top: 96px;
+  }
+
+  .item {
+    gap: 12px;
+  }
+}

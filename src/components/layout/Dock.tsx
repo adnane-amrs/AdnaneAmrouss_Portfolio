@@ -2,12 +2,12 @@
 
 import { AnimatePresence, motion } from "framer-motion";
 import { usePathname } from "next/navigation";
-import { useEffect, useLayoutEffect, useRef, useState } from "react";
-import { site } from "@/content";
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { useLanguage } from "@/providers/LanguageProvider";
 import { useScrollTo } from "@/hooks/useScrollTo";
 import { useIntroDone } from "./Intro";
-import { Briefcase, Download, Grid, Home, Layers, Mail, User } from "@/components/ui/Icons";
+import { Briefcase, Close, Grid, Home, Layers, Mail, User } from "@/components/ui/Icons";
+import { MenuOverlay } from "./MenuOverlay";
 import styles from "./layout.module.css";
 
 const icons: Record<string, React.ReactNode> = {
@@ -20,25 +20,24 @@ const icons: Record<string, React.ReactNode> = {
 };
 
 const spring = { type: "spring", bounce: 0.16, duration: 0.5 } as const;
-// Width of an icon-only tab once the menu is open (narrower on phones so the open bar fits).
-const SLOT = 36;
-const SLOT_NARROW = 29;
+// Time for the menu overlay to close before the page scrolls to the chosen section
+const CLOSE_MS = 650;
 
 /**
- * Top tab bar. Collapsed, it shows only the current section in a pill sized to its label plus a
- * "···" button; hovering (or tapping) the dots unfolds every tab around it. The current
+ * Top bar: the current section in a pill sized to its label, plus a "···" button that opens the
+ * full-screen menu (MenuOverlay) and turns into a close button while it is open. The current
  * section follows the scroll position on the home page; elsewhere `current` sets it.
  */
 export function Dock({ current }: { current?: string }) {
-  const { t, locale, toggleLocale } = useLanguage();
+  const { t } = useLanguage();
   const scrollTo = useScrollTo();
   const pathname = usePathname();
   const introDone = useIntroDone();
   const [active, setActive] = useState(current ?? "top");
   const [open, setOpen] = useState(false);
-  const [narrow, setNarrow] = useState(false);
-  const navRef = useRef<HTMLElement>(null);
-  const closeTimer = useRef<number | undefined>(undefined);
+  const [origin, setOrigin] = useState({ x: 0, y: 0 });
+  const moreRef = useRef<HTMLButtonElement>(null);
+  const navTimer = useRef<number | undefined>(undefined);
 
   const items = [{ id: "top", label: t.nav.home }, ...t.nav.links];
   const activeId = items.some((i) => i.id === active) ? active : "top";
@@ -79,59 +78,40 @@ export function Dock({ current }: { current?: string }) {
     };
   }, [pathname, current, t]);
 
-  // Close on a tap outside the bar and on Escape (touch and keyboard users).
-  useEffect(() => {
-    if (!open) return;
-    const onPointer = (e: PointerEvent) => {
-      if (navRef.current && !navRef.current.contains(e.target as Node)) setOpen(false);
-    };
-    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
-    document.addEventListener("pointerdown", onPointer);
-    document.addEventListener("keydown", onKey);
-    return () => {
-      document.removeEventListener("pointerdown", onPointer);
-      document.removeEventListener("keydown", onKey);
-    };
-  }, [open]);
-
-  useEffect(() => () => window.clearTimeout(closeTimer.current), []);
-
-  useEffect(() => {
-    const mq = window.matchMedia("(max-width: 440px)");
-    const sync = () => setNarrow(mq.matches);
-    sync();
-    mq.addEventListener("change", sync);
-    return () => mq.removeEventListener("change", sync);
-  }, []);
-  const slot = narrow ? SLOT_NARROW : SLOT;
+  useEffect(() => () => window.clearTimeout(navTimer.current), []);
 
   const openMenu = () => {
-    window.clearTimeout(closeTimer.current);
+    const r = moreRef.current?.getBoundingClientRect();
+    if (r) setOrigin({ x: r.left + r.width / 2, y: r.top + r.height / 2 });
     setOpen(true);
   };
-  const closeSoon = () => {
-    window.clearTimeout(closeTimer.current);
-    closeTimer.current = window.setTimeout(() => setOpen(false), 220);
-  };
-
-  const go = (id: string) => {
+  const closeMenu = useCallback(() => {
     setOpen(false);
+    moreRef.current?.focus({ preventScroll: true }); // back to the button that opened it
+  }, []);
+
+  const scrollToSection = (id: string) => {
     // The contact page *is* the contact item: scroll up instead of leaving for the home page.
     if (pathname === "/contact" && id === "contact") scrollTo("top");
     else scrollTo(id === "top" ? "home" : id);
   };
 
+  // From the overlay: close it first, then scroll once the page can move again
+  const navigate = (id: string) => {
+    setOpen(false);
+    window.clearTimeout(navTimer.current);
+    navTimer.current = window.setTimeout(() => scrollToSection(id), CLOSE_MS);
+  };
+
   return (
+    <>
     <motion.nav
-      ref={navRef}
-      className={`${styles.dock} ${open ? styles.dockOpen : ""}`}
+      className={styles.dock}
       aria-label="Primary"
       initial={{ y: -70, x: "-50%", opacity: 0 }}
       // Slides down only once the intro loader starts revealing the page
       animate={introDone ? { y: 0, x: "-50%", opacity: 1 } : { y: -70, x: "-50%", opacity: 0 }}
       transition={{ duration: 0.9, delay: 0.55, ease: [0.22, 1, 0.36, 1] }}
-      onMouseEnter={() => open && openMenu()}
-      onMouseLeave={() => open && closeSoon()}
     >
       {items.map((item) => {
         const isActive = item.id === activeId;
@@ -144,7 +124,7 @@ export function Dock({ current }: { current?: string }) {
               key="active"
               type="button"
               className={`${styles.dockItem} ${styles.dockActive}`}
-              onClick={() => go(item.id)}
+              onClick={() => scrollToSection(item.id)}
               aria-label={item.label}
               aria-current="true"
             >
@@ -189,81 +169,50 @@ export function Dock({ current }: { current?: string }) {
           );
         }
 
-        return (
-          <motion.div
-            key={item.id}
-            className={styles.dockSlot}
-            initial={false}
-            animate={{ width: open ? slot : 0, opacity: open ? 1 : 0 }}
-            transition={spring}
-          >
-            <button
-              type="button"
-              className={styles.dockItem}
-              onClick={() => go(item.id)}
-              aria-label={item.label}
-              title={item.label}
-              tabIndex={open ? 0 : -1}
-            >
-              <span className={styles.dockIcon}>{icons[item.id]}</span>
-            </button>
-          </motion.div>
-        );
+        return null; // the other sections live in the menu overlay
       })}
 
-      {/* "···" trigger: hover on desktop, tap on touch, Enter on keyboard */}
-      <motion.div
-        className={styles.dockSlot}
-        initial={false}
-        animate={{ width: open ? 0 : narrow ? 36 : 40, opacity: open ? 0 : 1 }}
-        transition={spring}
+      {/* "···" opens the full-screen menu; it turns into a close button while the menu is open */}
+      <button
+        ref={moreRef}
+        type="button"
+        className={`${styles.dockItem} ${styles.dockMore}`}
+        onClick={() => (open ? closeMenu() : openMenu())}
+        aria-expanded={open}
+        aria-controls="site-menu"
+        aria-label={open ? t.nav.close : t.nav.menu}
       >
-        <button
-          type="button"
-          className={`${styles.dockItem} ${styles.dockMore}`}
-          onMouseEnter={openMenu}
-          onClick={() => (open ? setOpen(false) : openMenu())}
-          aria-expanded={open}
-          aria-label={open ? t.nav.close : t.nav.menu}
-          tabIndex={open ? -1 : 0}
-        >
-          <span />
-          <span />
-          <span />
-        </button>
-      </motion.div>
-
-      {/* Extras that only appear with the full menu */}
-      <motion.div
-        className={styles.dockSlot}
-        initial={false}
-        animate={{ width: open ? "auto" : 0, opacity: open ? 1 : 0 }}
-        transition={spring}
-      >
-        <span className={styles.dockDivider} aria-hidden />
-        <button
-          type="button"
-          className={styles.dockItem}
-          onClick={toggleLocale}
-          aria-label={t.nav.language}
-          title={locale === "en" ? "Français" : "English"}
-          tabIndex={open ? 0 : -1}
-        >
-          <span className={styles.dockLang}>{locale.toUpperCase()}</span>
-        </button>
-        <a
-          href={site.cv[locale]}
-          download
-          className={styles.dockItem}
-          aria-label={t.nav.cta}
-          title={t.nav.cta}
-          tabIndex={open ? 0 : -1}
-        >
-          <span className={styles.dockIcon}>
-            <Download size={16} />
-          </span>
-        </a>
-      </motion.div>
+        <AnimatePresence mode="wait" initial={false}>
+          {open ? (
+            <motion.span
+              key="close"
+              className={styles.dockMoreIcon}
+              initial={{ rotate: -90, opacity: 0 }}
+              animate={{ rotate: 0, opacity: 1 }}
+              exit={{ rotate: 90, opacity: 0 }}
+              transition={{ duration: 0.25 }}
+            >
+              <Close size={16} />
+            </motion.span>
+          ) : (
+            <motion.span
+              key="dots"
+              className={styles.dockMoreIcon}
+              initial={{ scale: 0.6, opacity: 0 }}
+              animate={{ scale: 1, opacity: 1 }}
+              exit={{ scale: 0.6, opacity: 0 }}
+              transition={{ duration: 0.2 }}
+            >
+              <span />
+              <span />
+              <span />
+            </motion.span>
+          )}
+        </AnimatePresence>
+      </button>
     </motion.nav>
+
+    <MenuOverlay open={open} origin={origin} items={items} activeId={activeId} onNavigate={navigate} onClose={closeMenu} />
+    </>
   );
 }

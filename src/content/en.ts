@@ -4,7 +4,7 @@ import { site } from "./site";
 
 export const en: Dictionary = {
   meta: {
-    title: "Adnane Amrouss — Data Scientist & Engineer",
+    title: "Adnane Amrouss | Data Scientist & Engineer",
     description:
       "Portfolio of Adnane Amrouss, Data Scientist & Engineer. Automated data pipelines, computer vision, NLP and analytical models that turn raw data into strategic assets.",
   },
@@ -322,7 +322,7 @@ export const en: Dictionary = {
     channels: { email: "Email", phone: "Phone", github: "GitHub", cv: "Resume" },
   },
   contactPage: {
-    metaTitle: "Contact — Adnane Amrouss",
+    metaTitle: "Contact | Adnane Amrouss",
     title: "Let's talk.",
     intro: "Open to Data Scientist, Data Engineer and Machine Learning Engineer roles, in Tangier or remote. Available immediately.",
     direct: "Or reach me directly",
@@ -333,7 +333,7 @@ export const en: Dictionary = {
     },
     submit: "Send message",
     sending: "Sending…",
-    sent: "Thank you — your message has been sent. I'll get back to you soon.",
+    sent: "Thank you, your message has been sent. I'll get back to you soon.",
     mailOpened: "Your email app should now open with the message ready to send.",
     failed: "Something went wrong. Please email me directly at mradnane.amrouss@gmail.com.",
     subject: "Portfolio contact",

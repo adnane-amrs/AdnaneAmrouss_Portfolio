@@ -27,6 +27,7 @@ import {
   Target as PhTarget,
   TreeStructure,
   User as PhUser,
+  X,
 } from "@phosphor-icons/react/ssr";
 import type { IconProps as PhIconProps } from "@phosphor-icons/react";
 import type { ComponentType } from "react";
@@ -47,6 +48,7 @@ export const ArrowRight = icon(PhArrowRight, 14);
 export const ArrowLeft = icon(PhArrowLeft, 14);
 export const ChevronDown = icon(CaretDown, 16);
 export const Check = icon(PhCheck, 12, "bold");
+export const Close = icon(X, 16);
 
 /* ---------- Top menu ---------- */
 export const Home = icon(House, 17);

@@ -21,7 +21,7 @@ export const projectsEn: Project[] = [
     coverWideLightTheme: "/projects/revzone-car-rental-app/dark/wide.png",
     poster: true,
     period: "2025 – 2026",
-    title: "RevZone — Peer-to-Peer Car Rental App",
+    title: "RevZone: Peer-to-Peer Car Rental App",
     category: "Mobile App · Security",
     description:
       "A React Native app where people in Morocco rent cars from local owners, backed by a Node.js API with security designed in from the start.",
@@ -95,7 +95,7 @@ export const projectsEn: Project[] = [
       steps: [
         {
           title: "Pre-processing",
-          text: "Scans are cleaned with OpenCV — resizing, denoising, deskewing and thresholding — so every document reaches the model in a consistent shape.",
+          text: "Scans are cleaned with OpenCV (resizing, denoising, deskewing and thresholding), so every document reaches the model in a consistent shape.",
         },
         {
           title: "Zone detection",

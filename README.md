@@ -1,4 +1,4 @@
-# Adnane Amrouss — Portfolio
+# Adnane Amrouss · Portfolio
 
 Personal portfolio of **Adnane Amrouss**, Data Scientist & Engineer based in Morocco.
 It presents my projects (data platforms, machine learning, a full-stack mobile app), my experience, education and skills, in English and French.

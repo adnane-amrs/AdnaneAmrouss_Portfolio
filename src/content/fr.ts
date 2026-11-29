@@ -4,7 +4,7 @@ import { site } from "./site";
 
 export const fr: Dictionary = {
   meta: {
-    title: "Adnane Amrouss — Data Scientist & Ingénieur",
+    title: "Adnane Amrouss | Data Scientist & Ingénieur",
     description:
       "Portfolio d'Adnane Amrouss, Data Scientist & Ingénieur. Pipelines de données automatisés, vision par ordinateur, NLP et modèles analytiques pour transformer les données brutes en leviers stratégiques.",
   },
@@ -322,7 +322,7 @@ export const fr: Dictionary = {
     channels: { email: "Email", phone: "Téléphone", github: "GitHub", cv: "CV" },
   },
   contactPage: {
-    metaTitle: "Contact — Adnane Amrouss",
+    metaTitle: "Contact | Adnane Amrouss",
     title: "Parlons-en.",
     intro: "Ouvert aux postes de Data Scientist, Data Engineer et Machine Learning Engineer, à Tanger ou à distance. Immédiatement disponible.",
     direct: "Ou contactez-moi directement",
@@ -333,7 +333,7 @@ export const fr: Dictionary = {
     },
     submit: "Envoyer le message",
     sending: "Envoi…",
-    sent: "Merci — votre message a bien été envoyé. Je vous réponds rapidement.",
+    sent: "Merci, votre message a bien été envoyé. Je vous réponds rapidement.",
     mailOpened: "Votre application mail devrait s'ouvrir avec le message prêt à être envoyé.",
     failed: "Une erreur est survenue. Écrivez-moi directement à mradnane.amrouss@gmail.com.",
     subject: "Contact depuis le portfolio",

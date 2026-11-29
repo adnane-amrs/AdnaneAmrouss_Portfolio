@@ -21,7 +21,7 @@ export const projectsFr: Project[] = [
     coverWideLightTheme: "/projects/revzone-car-rental-app/dark/wide.png",
     poster: true,
     period: "2025 – 2026",
-    title: "RevZone — Location de voitures entre particuliers",
+    title: "RevZone : location de voitures entre particuliers",
     category: "Application mobile · Sécurité",
     description:
       "Une application React Native pour louer la voiture d'un particulier au Maroc, avec une API Node.js sécurisée dès la conception.",
@@ -95,7 +95,7 @@ export const projectsFr: Project[] = [
       steps: [
         {
           title: "Pré-traitement",
-          text: "Les scans sont nettoyés avec OpenCV — redimensionnement, débruitage, redressement et seuillage — pour que chaque document arrive au modèle dans un format homogène.",
+          text: "Les scans sont nettoyés avec OpenCV (redimensionnement, débruitage, redressement et seuillage), pour que chaque document arrive au modèle dans un format homogène.",
         },
         {
           title: "Détection des zones",

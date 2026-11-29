@@ -1,219 +1,325 @@
-.section {
-  padding-bottom: 90px;
-}
+/* ---------- Education timeline card ---------- */
+.timeline {
+  /* Needle and progress: lime on the dark theme, a deeper green that shows on white in the light one */
+  --needle: var(--lime);
 
-.head {
-  padding: 24px 18px 30px;
-}
-
-.title {
-  max-width: 560px;
-  font-size: clamp(30px, 3.4vw, 44px);
-  font-weight: 500;
-  line-height: 0.98;
-}
-
-.degrees {
-  display: grid;
-  grid-template-columns: repeat(6, 1fr);
-  gap: 11px;
-  padding-inline: 6px;
-}
-
-.card {
-  grid-column: span 2;
   display: flex;
   flex-direction: column;
-  padding: 18px 18px 20px;
-  background: var(--bg-3);
-  border: 1px solid var(--line);
-  transition: background 0.35s var(--ease), transform 0.35s var(--ease);
+  gap: 28px;
+  padding: 22px 26px 18px;
+  outline: none;
 }
 
-.card:hover {
-  transform: translateY(-4px);
+:global(html[data-theme="light"]) .timeline {
+  --needle: var(--accent-text);
 }
 
-.cardFeatured {
-  grid-column: span 3;
-  background: var(--dark);
-  color: #fff;
-  border-color: var(--dark);
-}
-
-.cardFeatured:first-child {
-  background: var(--lime);
-  color: var(--ink);
-  border-color: var(--lime);
-}
-
-.cardTop {
+/* Header: label on the left, counter and arrows on the right */
+.head {
   display: flex;
-  justify-content: space-between;
   align-items: center;
+  justify-content: space-between;
+  gap: 16px;
 }
 
-.level {
+.eyebrow {
   display: inline-flex;
   align-items: center;
-  height: 24px;
-  padding: 0 10px;
-  border: 1px solid currentColor;
-  font-size: 11px;
-  font-weight: 600;
+  gap: 10px;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
+  color: var(--text-2);
 }
 
-.index {
-  font-family: var(--font-pixel);
-  font-size: 22px;
+.dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--needle);
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.count {
+  margin-right: 6px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.arrow {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 1px solid var(--line-strong);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--text);
+  cursor: pointer;
+  transition:
+    background 0.25s ease,
+    border-color 0.25s ease,
+    opacity 0.25s ease;
+}
+
+.arrow:hover:not(:disabled) {
+  background: var(--tint-2);
+  border-color: var(--accent-line);
+}
+
+.arrow:disabled {
   opacity: 0.35;
+  cursor: default;
 }
 
-.degreeTitle {
-  margin-top: 26px;
-  font-size: 19px;
-  font-weight: 500;
-  letter-spacing: -0.025em;
-  line-height: 1.2;
+.arrow:focus-visible,
+.markYear:focus-visible {
+  outline: 2px solid var(--lime);
+  outline-offset: 2px;
 }
 
-.cardFeatured .degreeTitle {
-  font-size: 22px;
+/* Body: big year + degree on the left, the school panel on the right */
+.body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.95fr);
+  gap: 28px;
+  align-items: stretch;
 }
 
-.period {
-  margin-top: auto;
-  padding-top: 40px;
-  font-size: 40px;
-  font-weight: 500;
-  letter-spacing: -0.05em;
+.text {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 28px;
+  min-width: 0;
+}
+
+/* Clips the rolling year */
+.yearBox {
+  position: relative;
+  overflow: hidden;
+  height: 1em;
+  font-family: var(--font-display);
+  font-size: clamp(72px, 10vw, 128px);
+  font-weight: 300;
+  letter-spacing: -0.045em;
   line-height: 1;
 }
 
-.cardFeatured .period {
-  font-size: 54px;
+.year {
+  position: absolute;
+  inset: 0 auto auto 0;
+  display: block;
+  font-variant-numeric: tabular-nums;
 }
 
-.cardFoot {
+.chapter {
   display: flex;
-  justify-content: space-between;
-  gap: 12px;
-  margin-top: 18px;
-  padding-top: 14px;
-  border-top: 1px solid currentColor;
-  font-size: 12.5px;
-}
-
-.cardFoot,
-.loc {
-  opacity: 0.85;
-}
-
-.loc {
-  text-transform: uppercase;
-  white-space: nowrap;
-}
-
-.languages {
-  display: grid;
-  grid-template-columns: 206px 1fr;
   align-items: center;
-  margin: 40px 6px 0;
-  border-top: 1px solid var(--line-strong);
-  border-bottom: 1px solid var(--line);
-}
-
-.languagesTitle {
-  padding: 18px 12px;
-  font-size: 13px;
-  font-weight: 600;
+  gap: 10px;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
+  color: var(--text-2);
 }
 
-.languages ul {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
+.chapter > span:first-child {
+  color: var(--needle);
 }
 
-.languages li {
+.rule {
+  width: 22px;
+  height: 1px;
+  background: var(--line-strong);
+}
+
+.title {
+  max-width: 30ch;
+  margin-top: 12px;
+  font-family: var(--font-display);
+  font-size: clamp(21px, 2.4vw, 27px);
+  font-weight: 400;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+  text-wrap: balance;
+}
+
+/* Accent panel (cream on the dark theme, dark on the light one) */
+.panel {
+  position: relative;
+  min-height: 240px;
+  border-radius: 18px;
+}
+
+.panelInner {
+  position: absolute;
+  inset: 0;
   display: flex;
   flex-direction: column;
-  gap: 4px;
-  padding: 18px;
-  border-left: 1px solid var(--line);
-  font-size: 13px;
-  color: var(--muted);
+  justify-content: space-between;
+  padding: 22px 24px;
 }
 
-.languages li strong {
-  font-size: 20px;
-  font-weight: 500;
+.school {
+  font-family: var(--font-display);
+  font-size: clamp(19px, 2vw, 23px);
   letter-spacing: -0.03em;
-  color: var(--ink);
+  line-height: 1.2;
 }
 
-/* 10-step level bar: full for native languages */
-.meter {
+.facts {
   display: flex;
-  gap: 3px;
-  margin-top: 8px;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  margin: 10px 0 0;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.02em;
+  color: var(--cream-muted);
 }
 
-.meter span {
-  flex: 1;
-  height: 8px;
-  background: var(--ink);
-  opacity: 0.12;
+.facts div {
+  display: flex;
+  gap: 8px;
 }
 
-.meter .meterOn {
-  opacity: 1;
+.facts dd {
+  margin: 0;
 }
 
-@media (max-width: 900px) {
-  .head {
-    padding-inline: 8px;
+/* ---------- Ruler ---------- */
+.ruler {
+  position: relative;
+  height: 64px;
+  overflow: hidden;
+  /* fade out at both ends */
+  mask-image: linear-gradient(to right, transparent, #000 14%, #000 86%, transparent);
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 14%, #000 86%, transparent);
+}
+
+.track {
+  position: absolute;
+  left: 0;
+  bottom: 14px;
+  width: 0;
+  height: 1px;
+}
+
+/* the base line, long enough on both sides */
+.track::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -2000px;
+  right: -2000px;
+  height: 1px;
+  background: var(--line-strong);
+}
+
+.progress {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 1px;
+  background: var(--needle);
+}
+
+.mark {
+  position: absolute;
+  bottom: 0;
+}
+
+.markYear {
+  position: absolute;
+  bottom: 22px;
+  left: 0;
+  translate: -50% 0;
+  padding: 2px 4px;
+  border: 0;
+  border-radius: 4px;
+  background: none;
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  cursor: pointer;
+  transition: color 0.3s ease;
+}
+
+.markYear:hover {
+  color: var(--text);
+}
+
+.markActive {
+  color: var(--text);
+  font-weight: 500;
+}
+
+.majorTick {
+  position: absolute;
+  bottom: 0;
+  left: -0.5px;
+  width: 1px;
+  height: 14px;
+  background: var(--muted);
+}
+
+.minorTick {
+  position: absolute;
+  bottom: 0;
+  width: 1px;
+  height: 7px;
+  background: var(--line-strong);
+}
+
+/* Fixed needle in the middle, with a dot on the line */
+.needle {
+  position: absolute;
+  left: 50%;
+  bottom: 14px;
+  width: 1.5px;
+  height: 24px;
+  margin-left: -0.75px;
+  background: var(--needle);
+}
+
+.needle::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -3.5px;
+  width: 7px;
+  height: 7px;
+  margin-left: -3.5px;
+  border-radius: 50%;
+  background: var(--needle);
+}
+
+@media (max-width: 760px) {
+  .timeline {
+    gap: 22px;
+    padding: 18px 18px 14px;
   }
 
-  .card,
-  .cardFeatured {
-    grid-column: span 3;
-  }
-
-  .languages {
+  .body {
     grid-template-columns: 1fr;
+    gap: 20px;
   }
 
-  .languages ul {
-    grid-template-columns: 1fr 1fr;
+  .panel {
+    min-height: 200px;
   }
 
-  .languages li:nth-child(odd) {
-    border-left: 0;
-  }
-
-  .languages li:nth-child(n + 3) {
-    border-top: 1px solid var(--line);
-  }
-}
-
-@media (max-width: 600px) {
-  .degrees {
-    grid-template-columns: 1fr;
-    padding-inline: 0;
-  }
-
-  .card,
-  .cardFeatured {
-    grid-column: auto;
-  }
-
-  .languages {
-    margin-inline: 0;
-  }
-
-  .cardFeatured .period {
-    font-size: 42px;
+  .eyebrow {
+    font-size: 10.5px;
   }
 }

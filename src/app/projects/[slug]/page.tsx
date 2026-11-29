@@ -19,7 +19,7 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
   const { slug } = await params;
   const project = en.projects.items.find((p) => p.slug === slug);
   if (!project) return {};
-  const title = `${project.title} — ${site.name}`;
+  const title = `${project.title} | ${site.name}`;
   return {
     title,
     description: project.description,

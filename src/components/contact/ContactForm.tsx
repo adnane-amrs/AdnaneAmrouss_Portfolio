@@ -47,8 +47,8 @@ export function ContactForm() {
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!ENDPOINT) {
-      const body = `${message}\n\n— ${name} (${email})`;
-      window.location.href = `mailto:${site.email}?subject=${encodeURIComponent(`${c.subject} — ${name}`)}&body=${encodeURIComponent(body)}`;
+      const body = `${message}\n\n${name} (${email})`;
+      window.location.href = `mailto:${site.email}?subject=${encodeURIComponent(`${c.subject}: ${name}`)}&body=${encodeURIComponent(body)}`;
       setStatus("mail");
       return;
     }
@@ -57,7 +57,7 @@ export function ContactForm() {
       const res = await fetch(ENDPOINT, {
         method: "POST",
         headers: { "Content-Type": "application/json", Accept: "application/json" },
-        body: JSON.stringify({ name, email, message, _subject: `${c.subject} — ${name}` }),
+        body: JSON.stringify({ name, email, message, _subject: `${c.subject}: ${name}` }),
       });
       if (!res.ok) throw new Error(String(res.status));
       setStatus("sent");

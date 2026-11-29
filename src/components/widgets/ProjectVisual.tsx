@@ -293,7 +293,7 @@ function Classification() {
   return (
     <>
       <div className={`${styles.window} ${styles.clsWindow}`}>
-        <TitleBar title="doc-classifier — gradio" />
+        <TitleBar title="doc-classifier · gradio" />
         <div className={styles.clsBody}>
           <div>
             <p className={styles.fieldLabel}>Upload</p>
@@ -369,7 +369,7 @@ function Lineage() {
   return (
     <>
       <div className={`${styles.window} ${styles.linWindow}`}>
-        <TitleBar title="dbt docs — lineage" />
+        <TitleBar title="dbt docs · lineage" />
         <div className={styles.linBody}>
           <div className={styles.linCols}>
             <span>raw</span>
@@ -444,7 +444,7 @@ function Airflow() {
   return (
     <>
       <div className={`${styles.window} ${styles.airWindow}`}>
-        <TitleBar title="airflow — DAGs" />
+        <TitleBar title="airflow · DAGs" />
         <div className={styles.airBody}>
           <div className={styles.airHead}>
             <p>dbt_snowflake_pipeline</p>
@@ -513,7 +513,7 @@ function Sql() {
   return (
     <>
       <div className={`${styles.window} ${styles.sqlWindow}`}>
-        <TitleBar title="duckdb — dev.duckdb" />
+        <TitleBar title="duckdb · dev.duckdb" />
         <div className={styles.sqlBody}>
           <pre className={styles.code}>
             <span className={styles.kw}>SELECT</span> search_term, <span className={styles.fn}>COUNT</span>(*){" "}
@@ -642,7 +642,7 @@ function Predictor() {
   return (
     <>
       <div className={`${styles.window} ${styles.predWindow}`}>
-        <TitleBar title="streamlit — House Price Predictor" />
+        <TitleBar title="streamlit · House Price Predictor" />
         <div className={styles.predBody}>
           <aside className={styles.predSide}>
             <p className={styles.sideHead}>Property attributes</p>
