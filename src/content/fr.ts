@@ -63,7 +63,7 @@ export const fr: Dictionary = {
     eyebrow: "À propos",
     heading: "Du génie logiciel au machine learning.",
     paragraphs: [
-      "J'ai commencé par un baccalauréat Sciences Mathématiques, puis je suis passé à l'informatique avec un DUT en Génie Informatique à l'EST de Beni Mellal. J'ai ensuite obtenu une Licence puis un Master d'excellence en Data Science et Sécurité des Systèmes d'Information à la Faculté des Sciences Appliquées de Beni Mellal, terminé en 2026.",
+      "J'ai commencé par un baccalauréat Sciences Mathématiques, puis je suis passé à l'informatique à l'Université Sultan Moulay Slimane (USMS) de Beni Mellal, avec un DUT en Génie Informatique à son EST. J'ai ensuite obtenu une Licence puis un Master d'excellence en Data Science et Sécurité des Systèmes d'Information à sa Faculté des Sciences Appliquées, terminé en 2026.",
       "Je viens du génie logiciel. Mes premiers stages, chez GM-Soft, étaient des projets de développement : un site e-commerce sous WordPress, puis une application mobile Flutter d'optimisation d'itinéraires, et j'ai ensuite développé RevZone, une application full-stack de location de voitures. Chez D3 Soft à Tanger, je suis passé au machine learning. J'ai entraîné et ajusté des modèles YOLO, connecté des pipelines OCR et OpenCV pour l'extraction de documents, mesuré leurs résultats (précision, mAP), puis accéléré l'inférence.",
       "Aujourd'hui, je travaille là où l'ingénierie des données rencontre le machine learning. Je construis d'abord le pipeline, puis le modèle qui tourne dessus, et je veux des chiffres qui montrent ce qu'il vaut. Je cherche un poste de Data Scientist, Data Engineer ou ML Engineer, à Tanger ou à distance.",
     ],
@@ -269,6 +269,7 @@ export const fr: Dictionary = {
       {
         title: "Master d'excellence en Data Science et Sécurité des Systèmes d'Information",
         school: "Faculté des Sciences Appliquées",
+        university: "Université Sultan Moulay Slimane (USMS)",
         period: "2024 – 2026",
         location: "Beni Mellal",
         level: "Master",
@@ -277,6 +278,7 @@ export const fr: Dictionary = {
       {
         title: "Licence d'excellence en Data Science et Sécurité des Systèmes d'Information",
         school: "Faculté des Sciences Appliquées",
+        university: "Université Sultan Moulay Slimane (USMS)",
         period: "2023 – 2024",
         location: "Beni Mellal",
         level: "Licence",
@@ -285,6 +287,7 @@ export const fr: Dictionary = {
       {
         title: "DUT en Génie Informatique",
         school: "École Supérieure de Technologie",
+        university: "Université Sultan Moulay Slimane (USMS)",
         period: "2021 – 2023",
         location: "Beni Mellal",
         level: "DUT",
@@ -293,6 +296,7 @@ export const fr: Dictionary = {
       {
         title: "Tronc commun MIPC (Mathématiques, Informatique, Physique et Chimie)",
         school: "Faculté des Sciences et Techniques",
+        university: "Université Sultan Moulay Slimane (USMS)",
         period: "2020 – 2021",
         location: "Beni Mellal",
         level: "MIPC",

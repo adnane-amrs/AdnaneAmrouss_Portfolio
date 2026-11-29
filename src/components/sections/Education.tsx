@@ -149,6 +149,7 @@ export function Education() {
                 <OrgLogo logo={degree.logo} fallback={degree.school} size={64} />
                 <div>
                   <p className={styles.school}>{degree.school}</p>
+                  {degree.university && <p className={styles.university}>{degree.university}</p>}
                   <dl className={styles.facts}>
                     <div>
                       <dt>{degree.level}</dt>

@@ -63,7 +63,7 @@ export const en: Dictionary = {
     eyebrow: "About",
     heading: "From software engineering to machine learning.",
     paragraphs: [
-      "I started with a Baccalaureate in Mathematical Sciences, then moved into computing with a DUT in Computer Engineering at EST Beni Mellal. I went on to a Bachelor's and a Master of Excellence in Data Science and Information Systems Security at the Faculty of Applied Sciences in Beni Mellal, which I completed in 2026.",
+      "I started with a Baccalaureate in Mathematical Sciences, then moved into computing at Sultan Moulay Slimane University (USMS) in Beni Mellal, with a DUT in Computer Engineering at its EST. I went on to a Bachelor's and a Master of Excellence in Data Science and Information Systems Security at its Faculty of Applied Sciences, which I completed in 2026.",
       "My background is in software engineering. My first internships, at GM-Soft, were software projects: a WordPress e-commerce site, then a Flutter mobile app for travel route optimisation, and I later built RevZone, a full-stack car rental app. At D3 Soft in Tangier I moved to machine learning. I trained and fine-tuned YOLO models, connected OCR and OpenCV pipelines for document extraction, measured them with precision and mAP, and then made inference faster.",
       "Today I work where data engineering meets machine learning. I build the pipeline first, then the model on top of it, and I want numbers that show how well it works. I'm looking for a Data Scientist, Data Engineer or ML Engineer role, in Tangier or remote.",
     ],
@@ -269,6 +269,7 @@ export const en: Dictionary = {
       {
         title: "Master of Excellence in Data Science and Information Systems Security",
         school: "Faculty of Applied Sciences",
+        university: "Sultan Moulay Slimane University (USMS)",
         period: "2024 – 2026",
         location: "Beni Mellal",
         level: "Master",
@@ -277,6 +278,7 @@ export const en: Dictionary = {
       {
         title: "Bachelor of Excellence in Data Science and Information Systems Security",
         school: "Faculty of Applied Sciences",
+        university: "Sultan Moulay Slimane University (USMS)",
         period: "2023 – 2024",
         location: "Beni Mellal",
         level: "Bachelor",
@@ -285,6 +287,7 @@ export const en: Dictionary = {
       {
         title: "DUT in Computer Engineering",
         school: "Higher School of Technology (EST)",
+        university: "Sultan Moulay Slimane University (USMS)",
         period: "2021 – 2023",
         location: "Beni Mellal",
         level: "DUT",
@@ -293,6 +296,7 @@ export const en: Dictionary = {
       {
         title: "Undergraduate Studies in MIPC (Math, CS, Physics & Chemistry)",
         school: "Faculty of Sciences and Techniques (FST)",
+        university: "Sultan Moulay Slimane University (USMS)",
         period: "2020 – 2021",
         location: "Beni Mellal",
         level: "MIPC",

@@ -109,6 +109,8 @@ export interface Degree {
   title: string;
   logo?: Logo;
   school: string;
+  /** University the school belongs to, if any. */
+  university?: string;
   period: string;
   location: string;
   level: string;

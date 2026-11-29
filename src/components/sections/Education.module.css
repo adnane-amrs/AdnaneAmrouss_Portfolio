@@ -177,6 +177,13 @@
   line-height: 1.2;
 }
 
+.university {
+  margin-top: 6px;
+  font-size: 13.5px;
+  color: var(--cream-ink);
+  opacity: 0.8;
+}
+
 .facts {
   display: flex;
   flex-wrap: wrap;
