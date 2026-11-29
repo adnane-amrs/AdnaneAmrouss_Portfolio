@@ -25,7 +25,7 @@ export const site = {
     fsa: { src: "/logos/fsa-emblem.png", initials: "FSA" },
     // Round seal: fills the circle
     est: { src: "/logo_est.webp", initials: "EST", fit: "cover" as const },
-    fst: { src: "", initials: "FST" },
+    fst: { src: "/logos/fstlogo.png", initials: "FST" },
     lycee: { src: "", initials: "SBO" },
   },
   cv: {
