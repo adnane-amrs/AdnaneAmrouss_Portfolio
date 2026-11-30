@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Bricolage_Grotesque, Geist_Mono, Instrument_Serif, Inter } from "next/font/google";
+import { Analytics } from "@vercel/analytics/next";
 import { LanguageProvider } from "@/providers/LanguageProvider";
 import { SmoothScroll } from "@/providers/SmoothScroll";
 import { PageTransitionProvider } from "@/providers/PageTransition";
@@ -121,6 +122,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         </LanguageProvider>
         {/* Small dot following the mouse (mouse/trackpad only) */}
         <Cursor />
+        <Analytics />
       </body>
     </html>
   );
