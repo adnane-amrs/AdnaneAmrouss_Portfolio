@@ -17,13 +17,18 @@ export const fr: Dictionary = {
       { id: "skills", label: "Compétences" },
       { id: "contact", label: "Contact" },
     ],
-    cta: "Télécharger CV",
+    cta: "CV",
     menu: "Menu",
     close: "Fermer",
     language: "Switch to English",
     theme: { toLight: "Passer au thème clair", toDark: "Passer au thème sombre" },
     prev: "Précédent",
     next: "Suivant",
+  },
+  loader: {
+    rights: "Tous droits réservés.",
+    hello: "Bonjour, je suis Adnane Amrouss, Data Scientist & Ingénieur basé à Tanger. Je construis des pipelines de données et les modèles de machine learning qui tournent dessus.",
+    loading: "Chargement",
   },
   hero: {
     eyebrow: "Data Scientist & Ingénieur · Tanger, Maroc",
@@ -194,7 +199,6 @@ export const fr: Dictionary = {
   },
   experience: {
     label: "Mon parcours professionnel",
-    cta: "Télécharger CV",
     columns: ["Période", "Poste", "Réalisations"],
     latest: "Récent",
     items: [

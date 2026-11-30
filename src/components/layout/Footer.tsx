@@ -7,7 +7,7 @@ import { useHoverGroup } from "@/components/ui/useHoverGroup";
 import styles from "./layout.module.css";
 
 export function Footer() {
-  const { t } = useLanguage();
+  const { t, locale } = useLanguage();
   const hover = useHoverGroup();
   const scrollTo = useScrollTo();
   const year = new Date().getFullYear();
@@ -22,7 +22,7 @@ export function Footer() {
     <footer className={styles.footer}>
       <div className={`container ${styles.footerRow}`}>
         <p>
-          © {year} {site.name}
+          © {year} {site.name}. {t.footer.rights}.
         </p>
         <p className={styles.footerTagline}>{t.footer.tagline}</p>
         <nav className={styles.footerLinks} aria-label="Footer" {...hover.group}>
@@ -32,6 +32,10 @@ export function Footer() {
               {link.label}
             </button>
           ))}
+          <a href={site.cv[locale]} download className="hover-item" {...hover.item("resume")}>
+            {hover.highlight("resume", styles.footerHighlight)}
+            {t.nav.cta}
+          </a>
         </nav>
       </div>
     </footer>

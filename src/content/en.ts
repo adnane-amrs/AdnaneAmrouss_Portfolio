@@ -17,13 +17,18 @@ export const en: Dictionary = {
       { id: "skills", label: "Skills" },
       { id: "contact", label: "Contact" },
     ],
-    cta: "Download CV",
+    cta: "Resume",
     menu: "Menu",
     close: "Close",
     language: "Passer en français",
     theme: { toLight: "Switch to light theme", toDark: "Switch to dark theme" },
     prev: "Previous",
     next: "Next",
+  },
+  loader: {
+    rights: "All rights reserved.",
+    hello: "Hi, I'm Adnane Amrouss, a Tangier-based Data Scientist & Engineer building data pipelines and the machine learning models that run on top of them.",
+    loading: "Loading",
   },
   hero: {
     eyebrow: "Data Scientist & Engineer · Tangier, Morocco",
@@ -194,7 +199,6 @@ export const en: Dictionary = {
   },
   experience: {
     label: "Where I have worked",
-    cta: "Download CV",
     columns: ["Period", "Role", "What I did"],
     latest: "Latest",
     items: [

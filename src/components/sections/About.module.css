@@ -89,44 +89,72 @@
   }
 }
 
-/* ---------- Principles ---------- */
+/* ---------- Principles: numbered columns under a thin rule ---------- */
 .principles {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: var(--gap);
-  margin-top: 56px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 32px;
+  margin-top: 64px;
 }
 
 .principle {
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: 40px;
-  min-height: 186px;
-  padding: 18px 20px 20px;
+  padding: 16px 0 6px;
+  border-top: 1px solid var(--line-strong);
 }
 
-.principle h4 {
+.principleNumber {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  letter-spacing: 0.04em;
+  color: var(--faint);
+  transition: color 0.3s ease;
+}
+
+.principleTitle {
+  margin-top: 26px;
+  font-family: var(--font-display);
+  font-size: clamp(22px, 2.2vw, 27px);
+  font-weight: 400;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+}
+
+.principleText {
+  max-width: 34ch;
+  margin-top: 14px;
   font-size: 14px;
-  font-weight: 500;
-  letter-spacing: -0.015em;
-}
-
-.principle p {
-  margin-top: 6px;
-  font-size: 12.5px;
   line-height: 1.6;
   color: var(--muted);
+  transition: color 0.3s ease;
+}
+
+/* The hovered column: its number turns lime and its text a little brighter */
+@media (hover: hover) {
+  .principle:hover .principleNumber {
+    color: var(--accent-text);
+  }
+
+  .principle:hover .principleText {
+    color: var(--text-2);
+  }
+}
+
+/* Gliding card behind the hovered column (useHoverGroup); covers the rule like in Experience */
+.principleHighlight {
+  inset: -1px -16px -14px;
+  border-radius: 14px;
 }
 
 @media (max-width: 860px) {
   .principles {
     grid-template-columns: 1fr;
+    gap: 28px;
+    margin-top: 48px;
   }
 
-  .principle {
-    min-height: 0;
-    gap: 28px;
+  .principleTitle {
+    margin-top: 18px;
   }
 }
 

@@ -71,6 +71,7 @@ function ProjectCard({ project, featured = false, delay = 0 }: { project: Projec
       <Link
         href={`/projects/${project.slug}`}
         className={styles.cardLink}
+        data-cursor="view"
         aria-label={`${projects.viewProject}: ${project.title}`}
         onClick={onClick}
       />
@@ -136,6 +137,7 @@ function MoreCard({ delay }: { delay: number }) {
         target="_blank"
         rel="noreferrer"
         className={styles.cardLink}
+        data-cursor="view"
         aria-label={more.title}
         onClick={onClick}
       />

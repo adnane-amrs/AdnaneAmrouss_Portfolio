@@ -3,16 +3,16 @@
 import { useLanguage } from "@/providers/LanguageProvider";
 import { Reveal } from "@/components/ui/Reveal";
 import { FlipText } from "@/components/ui/FlipText";
-import { Rocket, Target, Workflow } from "@/components/ui/Icons";
 import { useHoverGroup } from "@/components/ui/useHoverGroup";
 import styles from "./About.module.css";
 
-const principleIcons = [<Workflow key="w" />, <Target key="t" />, <Rocket key="r" />];
+const pad = (n: number) => String(n).padStart(2, "0");
 
 /** The longer story: the hero introduces me in one line, this section gives the details. */
 export function About() {
   const { t } = useLanguage();
   const hover = useHoverGroup();
+  const principleHover = useHoverGroup();
   const { about } = t;
 
   return (
@@ -42,14 +42,19 @@ export function About() {
         </Reveal>
       </div>
 
-      <div className={styles.principles}>
+      {/* How I work: numbered columns under a thin rule; one card glides to the hovered column */}
+      <div className={styles.principles} {...principleHover.group}>
         {about.principles.map((p, i) => (
-          <Reveal key={p.title} delay={i * 0.08} className={`card ${styles.principle}`}>
-            <span className="icon-dot">{principleIcons[i]}</span>
-            <div>
-              <h4>{p.title}</h4>
-              <p>{p.text}</p>
-            </div>
+          <Reveal
+            key={p.title}
+            delay={i * 0.08}
+            className={`hover-item ${styles.principle}`}
+            {...principleHover.item(p.title)}
+          >
+            {principleHover.highlight(p.title, styles.principleHighlight)}
+            <span className={styles.principleNumber}>{pad(i + 1)}</span>
+            <h3 className={styles.principleTitle}>{p.title}</h3>
+            <p className={styles.principleText}>{p.text}</p>
           </Reveal>
         ))}
       </div>

@@ -130,6 +130,8 @@ export interface Dictionary {
     prev: string;
     next: string;
   };
+  /** Intro loader shown while the site opens */
+  loader: { rights: string; hello: string; loading: string };
   hero: {
     /** Small uppercase line above the name. */
     eyebrow: string;
@@ -176,7 +178,6 @@ export interface Dictionary {
     principles: { title: string; text: string }[];
   };
   experience: {
-    cta: string;
     label: string;
     columns: [string, string, string];
     latest: string;

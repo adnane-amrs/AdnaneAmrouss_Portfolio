@@ -5,7 +5,7 @@ export const site = {
   email: "mradnane.amrouss@gmail.com",
   phone: "+212 766210264",
   phoneHref: "tel:+212766210264",
-  website: "https://www.amrouss.com",
+  website: "https://amrouss.com",
   github: "https://github.com/adnane-amrs",
   githubHandle: "adnane-amrs",
   location: "Tangier, Morocco",
@@ -29,7 +29,7 @@ export const site = {
     lycee: { src: "", initials: "SBO" },
   },
   cv: {
-    en: "/cv/Amrouss_Adnane_en.pdf",
-    fr: "/cv/Amrouss_Adnane_fr.pdf",
+    en: "/cv/Amrouss_Adnane_resume_en.pdf",
+    fr: "/cv/Amrouss_Adnane_resume_fr.pdf",
   },
 };

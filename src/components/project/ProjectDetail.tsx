@@ -162,7 +162,7 @@ export function ProjectDetail({ slug }: { slug: string }) {
       {next && next.slug !== project.slug && (
         <section className="section">
           <Reveal>
-            <Link href={`/projects/${next.slug}`} className={`card ${styles.next}`}>
+            <Link href={`/projects/${next.slug}`} className={`card ${styles.next}`} data-cursor="view">
               <div className={styles.nextVisual}>
                 <ProjectVisual variant={next.visual} covers={next.covers} coversLightTheme={next.coversLightTheme} poster={next.poster} />
               </div>

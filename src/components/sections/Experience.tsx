@@ -4,9 +4,7 @@ import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { useState } from "react";
 import { useHoverGroup } from "@/components/ui/useHoverGroup";
 import { contentMotion, panelMotion } from "@/components/ui/panelMotion";
-import { site } from "@/content";
 import { useLanguage } from "@/providers/LanguageProvider";
-import { ArrowUpRight } from "@/components/ui/Icons";
 import { Reveal } from "@/components/ui/Reveal";
 import { Education } from "./Education";
 import { OrgLogo } from "./OrgLogo";
@@ -18,7 +16,7 @@ import styles from "./Experience.module.css";
  * the latest one starts open.
  */
 export function Experience() {
-  const { t, locale } = useLanguage();
+  const { t } = useLanguage();
   const { experience } = t;
   const reduce = useReducedMotion();
   const hover = useHoverGroup();
@@ -32,9 +30,6 @@ export function Experience() {
             <h2>{t.sections.experience}</h2>
             <p>{experience.label}</p>
           </div>
-          <a href={site.cv[locale]} download className="btn btn-ghost">
-            {experience.cta} <ArrowUpRight />
-          </a>
         </Reveal>
 
         <Reveal>
@@ -51,6 +46,7 @@ export function Experience() {
                   <button
                     type="button"
                     className={styles.row}
+                    data-cursor={isOpen ? "close" : "open"}
                     aria-expanded={isOpen}
                     aria-controls={panelId}
                     onClick={() => setOpen(isOpen ? null : i)}

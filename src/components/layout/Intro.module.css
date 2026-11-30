@@ -1,26 +1,25 @@
-/* Cream panel over the dark site (the reverse of the page, so the slide-away reads clearly) */
+/* ---------- Intro loader: in the page's own colours (dark or light theme) ---------- */
 .intro {
-  --panel: var(--cream);
-  --ink: var(--cream-ink); /* flips with the theme, like the panel */
+  --pad: clamp(16px, 3.6vw, 56px);
 
   position: fixed;
   inset: 0;
   z-index: 400;
-  background: var(--panel);
-  color: var(--ink);
+  color: var(--text);
   pointer-events: all;
-  will-change: transform;
-
-  /* Same type as the hero title ("Turning raw data into strategic assets."): Bricolage Grotesque,
-     regular weight, tight tracking, and its ~50px optical size pinned so large sizes keep that shape */
-  font-family: var(--font-display);
-  font-weight: 400;
-  font-optical-sizing: none;
-  font-variation-settings: "opsz" 48;
-  letter-spacing: -0.04em;
 }
 
-/* Hidden until the site font has loaded, so the counter never shows in a fallback font;
+.intro[data-exiting] {
+  pointer-events: none;
+}
+
+.backdrop {
+  position: absolute;
+  inset: 0;
+  background: var(--bg);
+}
+
+/* Hidden until the site fonts have loaded, so nothing shows in a fallback font;
    `html.fonts-ready` is set by an inline script in the root layout. */
 .content {
   position: absolute;
@@ -33,62 +32,174 @@
   opacity: 1;
 }
 
-/* ---------- Name, top left ---------- */
-.brand {
+/* ---------- Corners ---------- */
+.corners {
   position: absolute;
-  top: clamp(16px, 2.2vw, 28px);
-  left: clamp(16px, 2.2vw, 28px);
-  font-size: clamp(16px, 1.35vw, 20px);
-  letter-spacing: -0.03em;
+  inset: 0;
+  font-family: var(--font-sans);
+  font-size: 12.5px;
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: -0.01em;
 }
 
-/* ---------- Progress bar ---------- */
-.track {
+.tl,
+.tr,
+.bl,
+.br {
   position: absolute;
-  top: 38%;
-  left: clamp(16px, 2.2vw, 28px);
-  right: clamp(16px, 2.2vw, 28px);
-  height: clamp(3px, 0.32vw, 5px);
 }
 
-.bar {
-  display: block;
-  height: 100%;
-  background: var(--ink);
-  transform-origin: 0% 50%;
-  transform: scaleX(0);
+.tl {
+  top: var(--pad);
+  left: var(--pad);
 }
 
-/* ---------- Counter, bottom right ---------- */
-.counter {
-  position: absolute;
-  right: clamp(16px, 2.2vw, 28px);
-  bottom: clamp(4px, 1vw, 16px);
+/* Lines that start uneven and settle into an even block as loading finishes */
+.lines {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  width: 200px;
+  margin-top: 12px;
+}
+
+.lines span {
+  height: 1px;
+  background: var(--line-strong);
+  transform-origin: 0 50%;
+}
+
+.tr {
+  top: var(--pad);
+  right: var(--pad);
+  max-width: 250px;
+  text-indent: 4.5em; /* first line starts further in, like a paragraph opener */
+}
+
+.bl {
+  bottom: var(--pad);
+  left: var(--pad);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.br {
+  right: var(--pad);
+  bottom: var(--pad);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Bar meter on a dotted baseline; bars rise as the front passes them */
+.bars {
   display: flex;
   align-items: flex-end;
-  line-height: 0.8;
+  gap: 2px;
+  height: 26px;
+  border-bottom: 1px dotted var(--line-strong);
 }
 
-.number {
-  font-size: clamp(110px, 17vw, 270px);
-}
-
-.unit {
-  margin-left: 0.15em;
-  padding-bottom: 0.1em;
-  font-size: clamp(18px, 2vw, 30px);
-  letter-spacing: 0;
-}
-
-/* ---------- Curved bottom edge while the panel slides away ---------- */
-.curve {
-  position: absolute;
-  top: calc(100% - 1px);
-  left: -15%;
-  right: -15%;
-  height: 22vh;
-  background: var(--panel);
-  border-radius: 0 0 50% 50% / 0 0 100% 100%;
-  transform-origin: 50% 0%;
+.bars span {
+  width: 2px;
+  height: 100%;
+  background: var(--muted);
+  transform-origin: 50% 100%;
   transform: scaleY(0);
+}
+
+/* ---------- Middle grid ---------- */
+.grid {
+  --cell: clamp(50px, 4.2vw, 62px);
+
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: grid;
+  grid-template-columns: repeat(2, var(--cell));
+  grid-template-rows: repeat(2, var(--cell));
+  translate: -50% -50%;
+}
+
+/* Two filled squares in a checkerboard; the numbers hug the centre of the grid */
+.cell {
+  display: flex;
+  padding: 7px;
+  font-family: var(--font-display);
+  font-size: calc(var(--cell) * 0.44);
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  font-variant-numeric: tabular-nums;
+}
+
+.cellTl,
+.cellBr {
+  background: var(--tint-2);
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+
+.cellTl {
+  align-items: flex-end;
+  justify-content: flex-end;
+}
+
+.cellTr {
+  align-items: flex-end;
+  justify-content: flex-start;
+}
+
+.cellBl {
+  align-items: flex-start;
+  justify-content: flex-end;
+}
+
+.cellBr {
+  align-items: flex-start;
+  justify-content: flex-start;
+}
+
+/* The bottom-right square carries the site's lime accent */
+.cellBr .digit {
+  color: var(--accent-text);
+}
+
+/* Clips the rolling number */
+.digit {
+  position: relative; /* the outgoing number is positioned here while it rolls away, so it stays clipped */
+  display: inline-flex;
+  overflow: hidden;
+  height: 1em;
+}
+
+.digit > span {
+  display: block;
+}
+
+/* ---------- Phones ---------- */
+@media (max-width: 640px) {
+  .corners {
+    font-size: 11.5px;
+  }
+
+  .tr {
+    max-width: 190px;
+    text-indent: 3em;
+  }
+
+  .lines {
+    width: 130px;
+  }
+
+  .bars {
+    height: 22px;
+  }
+
+  .bars span:nth-child(n + 33) {
+    display: none; /* a shorter meter on narrow screens */
+  }
 }

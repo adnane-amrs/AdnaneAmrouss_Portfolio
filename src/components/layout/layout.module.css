@@ -270,12 +270,14 @@
   padding-right: 8px;
 }
 
-.footerLinks button {
+.footerLinks button,
+.footerLinks a {
   color: var(--faint);
   transition: color 0.2s ease;
 }
 
-.footerLinks button:hover {
+.footerLinks button:hover,
+.footerLinks a:hover {
   color: var(--accent-text);
 }
 

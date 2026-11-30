@@ -110,7 +110,7 @@ export function MenuOverlay({
               transition={{ duration: 0.6, delay: reduce ? 0 : 0.7, ease }}
             >
               <span className={styles.copy}>
-                © {new Date().getFullYear()} {site.name}
+                © {new Date().getFullYear()} {site.name}. {t.footer.rights}.
               </span>
               <div className={styles.links}>
                 <a href={site.cv[locale]} download>

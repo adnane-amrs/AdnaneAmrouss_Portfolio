@@ -111,6 +111,7 @@ export function Skills() {
                 <button
                   type="button"
                   className={styles.row}
+                  data-cursor={isOpen ? "close" : "open"}
                   aria-expanded={isOpen}
                   aria-controls={panelId}
                   onClick={() => setOpen(isOpen ? null : item.name)}
@@ -176,7 +177,7 @@ export function Skills() {
                         {project && (
                           <motion.div {...contentMotion(reduce, 2)}>
                             <p className={styles.panelLabel}>{skills.related}</p>
-                            <Link href={`/projects/${project.slug}`} className={styles.projectCard}>
+                            <Link href={`/projects/${project.slug}`} className={styles.projectCard} data-cursor="view">
                               <ProjectVisual variant={project.visual} covers={project.covers} coversLightTheme={project.coversLightTheme} poster={project.poster} className={styles.projectVisual} />
                               <span className={styles.projectTitle}>{project.title}</span>
                               <span className={styles.projectLink}>
