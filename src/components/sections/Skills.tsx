@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { useMemo, useState } from "react";
 import type { SkillIcon } from "@/content";
 import { useLanguage } from "@/providers/LanguageProvider";
@@ -9,6 +9,7 @@ import { ArrowUpRight, ChevronDown, Cloud, Code, Dashboard, LineChart, Sparkle, 
 import { Reveal } from "@/components/ui/Reveal";
 import { ProjectVisual } from "@/components/widgets/ProjectVisual";
 import { useHoverGroup } from "@/components/ui/useHoverGroup";
+import { contentMotion, OPEN_S, panelMotion, SMOOTH } from "@/components/ui/panelMotion";
 import styles from "./Skills.module.css";
 
 const pad = (n: number) => String(n).padStart(2, "0");
@@ -30,6 +31,7 @@ const icons: Record<SkillIcon, React.ReactNode> = {
 export function Skills() {
   const { t } = useLanguage();
   const hover = useHoverGroup();
+  const reduce = useReducedMotion();
   const { skills, projects } = t;
   const [filter, setFilter] = useState<string | null>(null);
   // Name of the open row (first one open by default so the feature is discoverable).
@@ -101,7 +103,7 @@ export function Skills() {
                 initial={{ opacity: 0, y: 14 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -10 }}
-                transition={{ duration: 0.45, ease }}
+                transition={{ duration: 0.45, ease, layout: { duration: reduce ? 0 : OPEN_S, ease: SMOOTH } }}
               >
                 {/* The open skill keeps its card; the gliding highlight moves between rows */}
                 {hover.pinned(isOpen, styles.highlight)}
@@ -133,18 +135,10 @@ export function Skills() {
                       role="region"
                       aria-label={item.name}
                       className={styles.panelWrap}
-                      initial={{ height: 0, opacity: 0 }}
-                      animate={{ height: "auto", opacity: 1 }}
-                      exit={{ height: 0, opacity: 0 }}
-                      transition={{ duration: 0.5, ease }}
+                      {...panelMotion(reduce)}
                     >
                       <div className={styles.panel}>
-                        <motion.div
-                          className={styles.does}
-                          initial={{ opacity: 0, y: 10 }}
-                          animate={{ opacity: 1, y: 0 }}
-                          transition={{ duration: 0.45, delay: 0.1, ease }}
-                        >
+                        <motion.div className={styles.does} {...contentMotion(reduce, 0)}>
                           <p className={styles.panelLabel}>{skills.labels.does}</p>
                           <p className={styles.panelIntro}>{item.intro}</p>
                           <ul className={styles.doesList}>
@@ -154,12 +148,7 @@ export function Skills() {
                           </ul>
                         </motion.div>
 
-                        <motion.div
-                          className={styles.tech}
-                          initial={{ opacity: 0, y: 10 }}
-                          animate={{ opacity: 1, y: 0 }}
-                          transition={{ duration: 0.45, delay: 0.18, ease }}
-                        >
+                        <motion.div className={styles.tech} {...contentMotion(reduce, 1)}>
                           <p className={styles.panelLabel}>{skills.labels.focus}</p>
                           <div className={styles.focus}>
                             {item.focus.map((f) => (
@@ -174,9 +163,9 @@ export function Skills() {
                               <motion.span
                                 key={tool}
                                 className={styles.tool}
-                                initial={{ opacity: 0, scale: 0.85 }}
+                                initial={{ opacity: 0, scale: reduce ? 1 : 0.85 }}
                                 animate={{ opacity: 1, scale: 1 }}
-                                transition={{ duration: 0.3, delay: 0.22 + i * 0.025 }}
+                                transition={{ duration: reduce ? 0 : 0.4, delay: reduce ? 0 : 0.36 + i * 0.03 }}
                               >
                                 {tool}
                               </motion.span>
@@ -185,11 +174,7 @@ export function Skills() {
                         </motion.div>
 
                         {project && (
-                          <motion.div
-                            initial={{ opacity: 0, y: 10 }}
-                            animate={{ opacity: 1, y: 0 }}
-                            transition={{ duration: 0.45, delay: 0.26, ease }}
-                          >
+                          <motion.div {...contentMotion(reduce, 2)}>
                             <p className={styles.panelLabel}>{skills.related}</p>
                             <Link href={`/projects/${project.slug}`} className={styles.projectCard}>
                               <ProjectVisual variant={project.visual} covers={project.covers} coversLightTheme={project.coversLightTheme} poster={project.poster} className={styles.projectVisual} />

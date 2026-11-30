@@ -64,7 +64,11 @@ export function Hero() {
             <motion.p className={styles.status} {...enter(0.4)}>
               <span className={styles.dot} aria-hidden />
               <strong>{hero.available}</strong>
-              <span>· {hero.remote}</span>
+              {/* On phones the location takes its own line, so the separator dot hides there */}
+              <span className={styles.statusSep} aria-hidden>
+                ·
+              </span>
+              <span className={styles.statusWhere}>{hero.remote}</span>
             </motion.p>
             <motion.p className={styles.bio} {...enter(0.48)}>
               {hero.bio}

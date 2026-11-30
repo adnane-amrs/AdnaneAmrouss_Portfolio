@@ -29,7 +29,7 @@ export const fr: Dictionary = {
     eyebrow: "Data Scientist & Ingénieur · Tanger, Maroc",
     role: "Data Scientist & Ingénieur, Maroc",
     available: "Disponible",
-    remote: "Ouvert au travail à distance",
+    remote: "Sur site partout au Maroc ou à distance",
     bio: "Je construis des pipelines de données et les modèles de machine learning qui tournent dessus, avec un parcours en génie logiciel.",
     cta: "Me contacter",
     secondary: "Voir les projets",
@@ -44,7 +44,7 @@ export const fr: Dictionary = {
     experienceValue: "3",
     experienceUnit: "réalisés",
     currently: "Actuellement",
-    currentlyValue: "Ouvert aux postes de Data Scientist, Data Engineer et ML Engineer, sur site ou à distance",
+    currentlyValue: "Ouvert aux postes de Data Scientist, Data Engineer et ML Engineer, sur site partout au Maroc ou à distance dans le monde entier",
     graduated: "Diplômé",
     graduatedValue: "2026",
     graduatedUnit: "Master",
@@ -65,12 +65,12 @@ export const fr: Dictionary = {
     paragraphs: [
       "J'ai commencé par un baccalauréat Sciences Mathématiques, puis je suis passé à l'informatique à l'Université Sultan Moulay Slimane (USMS) de Beni Mellal, avec un DUT en Génie Informatique à son EST. J'ai ensuite obtenu une Licence puis un Master d'excellence en Data Science et Sécurité des Systèmes d'Information à sa Faculté des Sciences Appliquées, terminé en 2026.",
       "Je viens du génie logiciel. Mes premiers stages, chez GM-Soft, étaient des projets de développement : un site e-commerce sous WordPress, puis une application mobile Flutter d'optimisation d'itinéraires, et j'ai ensuite développé RevZone, une application full-stack de location de voitures. Chez D3 Soft à Tanger, je suis passé au machine learning. J'ai entraîné et ajusté des modèles YOLO, connecté des pipelines OCR et OpenCV pour l'extraction de documents, mesuré leurs résultats (précision, mAP), puis accéléré l'inférence.",
-      "Aujourd'hui, je travaille là où l'ingénierie des données rencontre le machine learning. Je construis d'abord le pipeline, puis le modèle qui tourne dessus, et je veux des chiffres qui montrent ce qu'il vaut. Je cherche un poste de Data Scientist, Data Engineer ou ML Engineer, à Tanger ou à distance.",
+      "Aujourd'hui, je travaille là où l'ingénierie des données rencontre le machine learning. Je construis d'abord le pipeline, puis le modèle qui tourne dessus, et je veux des chiffres qui montrent ce qu'il vaut. Basé à Tanger, je cherche un poste de Data Scientist, Data Engineer ou ML Engineer, sur site partout au Maroc ou à distance dans le monde entier.",
     ],
     facts: [
       { label: "Diplôme", value: "Master d'excellence, Data Science et Sécurité des Systèmes d'Information" },
       { label: "Langues", value: "Anglais, français, arabe" },
-      { label: "Travail", value: "Tanger, Maroc ou à distance" },
+      { label: "Travail", value: "Basé à Tanger, sur site partout au Maroc ou à distance dans le monde entier" },
     ],
     principles: [
       {
@@ -321,14 +321,14 @@ export const fr: Dictionary = {
     note: "Le plus rapide pour me joindre reste l'email",
     available: "Disponible",
     title: "Transformons vos données brutes en décisions.",
-    text: "Je suis ouvert aux postes de Data Scientist, Data Engineer et Machine Learning Engineer, à Tanger ou à distance, et immédiatement disponible.",
+    text: "Je suis ouvert aux postes de Data Scientist, Data Engineer et Machine Learning Engineer, sur site partout au Maroc ou à distance dans le monde entier, et immédiatement disponible.",
     cta: "Envoyer un message",
     channels: { email: "Email", phone: "Téléphone", github: "GitHub", cv: "CV" },
   },
   contactPage: {
     metaTitle: "Contact | Adnane Amrouss",
     title: "Parlons-en.",
-    intro: "Ouvert aux postes de Data Scientist, Data Engineer et Machine Learning Engineer, à Tanger ou à distance. Immédiatement disponible.",
+    intro: "Ouvert aux postes de Data Scientist, Data Engineer et Machine Learning Engineer. Basé à Tanger, sur site partout au Maroc ou à distance dans le monde entier. Immédiatement disponible.",
     direct: "Ou contactez-moi directement",
     fields: {
       name: { label: "Nom", placeholder: "Votre nom" },

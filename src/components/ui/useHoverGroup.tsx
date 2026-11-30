@@ -64,7 +64,7 @@ export function useHoverGroup() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            transition={{ duration: reduce ? 0 : 0.35 }}
+            transition={{ duration: reduce ? 0 : 0.5, ease: "easeInOut" }}
             aria-hidden
           />
         )}

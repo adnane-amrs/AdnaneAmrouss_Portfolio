@@ -108,7 +108,7 @@
   margin-top: -0.75px;
   border-radius: 2px;
   background: currentColor;
-  transition: rotate 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: rotate 0.6s cubic-bezier(0.45, 0, 0.2, 1);
 }
 
 .toggle::after {

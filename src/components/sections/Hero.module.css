@@ -58,6 +58,20 @@
   color: var(--text);
 }
 
+.statusSep {
+  margin-right: -3px; /* same spacing as a normal space before the text */
+}
+
+@media (max-width: 560px) {
+  .statusSep {
+    display: none;
+  }
+
+  .statusWhere {
+    flex-basis: 100%;
+  }
+}
+
 .dot {
   width: 7px;
   height: 7px;

@@ -29,7 +29,7 @@ export const en: Dictionary = {
     eyebrow: "Data Scientist & Engineer · Tangier, Morocco",
     role: "Data Scientist & Engineer, Morocco",
     available: "Available now",
-    remote: "Open to remote work",
+    remote: "On site across Morocco or remote",
     bio: "I build data pipelines and the machine learning models that run on top of them, with a background in software engineering.",
     cta: "Get in touch",
     secondary: "See the work",
@@ -44,7 +44,7 @@ export const en: Dictionary = {
     experienceValue: "3",
     experienceUnit: "completed",
     currently: "Currently",
-    currentlyValue: "Open to Data Scientist, Data Engineer and ML Engineer roles, on site or remote",
+    currentlyValue: "Open to Data Scientist, Data Engineer and ML Engineer roles, on site anywhere in Morocco or remote worldwide",
     graduated: "Graduated",
     graduatedValue: "2026",
     graduatedUnit: "Master's",
@@ -65,12 +65,12 @@ export const en: Dictionary = {
     paragraphs: [
       "I started with a Baccalaureate in Mathematical Sciences, then moved into computing at Sultan Moulay Slimane University (USMS) in Beni Mellal, with a DUT in Computer Engineering at its EST. I went on to a Bachelor's and a Master of Excellence in Data Science and Information Systems Security at its Faculty of Applied Sciences, which I completed in 2026.",
       "My background is in software engineering. My first internships, at GM-Soft, were software projects: a WordPress e-commerce site, then a Flutter mobile app for travel route optimisation, and I later built RevZone, a full-stack car rental app. At D3 Soft in Tangier I moved to machine learning. I trained and fine-tuned YOLO models, connected OCR and OpenCV pipelines for document extraction, measured them with precision and mAP, and then made inference faster.",
-      "Today I work where data engineering meets machine learning. I build the pipeline first, then the model on top of it, and I want numbers that show how well it works. I'm looking for a Data Scientist, Data Engineer or ML Engineer role, in Tangier or remote.",
+      "Today I work where data engineering meets machine learning. I build the pipeline first, then the model on top of it, and I want numbers that show how well it works. I'm based in Tangier and looking for a Data Scientist, Data Engineer or ML Engineer role, on site anywhere in Morocco or remote worldwide.",
     ],
     facts: [
       { label: "Degree", value: "Master of Excellence, Data Science & Information Systems Security" },
       { label: "Speaks", value: "English, French, Arabic" },
-      { label: "Works", value: "Tangier, Morocco or remote" },
+      { label: "Works", value: "Based in Tangier, on site anywhere in Morocco or remote worldwide" },
     ],
     principles: [
       {
@@ -321,14 +321,14 @@ export const en: Dictionary = {
     note: "The quickest way to reach me is by email",
     available: "Available now",
     title: "Let's turn your raw data into decisions.",
-    text: "I'm open to Data Scientist, Data Engineer and Machine Learning Engineer roles, in Tangier or remote, and can start immediately.",
+    text: "I'm open to Data Scientist, Data Engineer and Machine Learning Engineer roles, on site anywhere in Morocco or remote worldwide, and can start immediately.",
     cta: "Send a message",
     channels: { email: "Email", phone: "Phone", github: "GitHub", cv: "Resume" },
   },
   contactPage: {
     metaTitle: "Contact | Adnane Amrouss",
     title: "Let's talk.",
-    intro: "Open to Data Scientist, Data Engineer and Machine Learning Engineer roles, in Tangier or remote. Available immediately.",
+    intro: "Open to Data Scientist, Data Engineer and Machine Learning Engineer roles. Based in Tangier, on site anywhere in Morocco or remote worldwide. Available immediately.",
     direct: "Or reach me directly",
     fields: {
       name: { label: "Name", placeholder: "Your name" },

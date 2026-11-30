@@ -197,9 +197,9 @@
   border-radius: 50%;
   color: var(--faint);
   transition:
-    transform 0.45s var(--ease),
-    background 0.3s ease,
-    color 0.3s ease;
+    transform 0.6s cubic-bezier(0.45, 0, 0.2, 1),
+    background 0.4s ease,
+    color 0.4s ease;
 }
 
 .row:hover .name,
@@ -218,8 +218,16 @@
   color: var(--text-2);
 }
 
-.row:hover .toggle {
-  color: var(--text);
+@media (hover: hover) {
+  .row:hover .toggle {
+    color: var(--text);
+  }
+}
+
+/* The open row's round button stays dark on cream, hovered or not (and after a tap on phones) */
+.itemOpen .toggle,
+.itemOpen .row:hover .toggle {
+  color: var(--cream-ink);
 }
 
 .itemOpen .icon {

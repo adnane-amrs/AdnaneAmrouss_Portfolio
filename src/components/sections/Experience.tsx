@@ -3,6 +3,7 @@
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { useState } from "react";
 import { useHoverGroup } from "@/components/ui/useHoverGroup";
+import { contentMotion, panelMotion } from "@/components/ui/panelMotion";
 import { site } from "@/content";
 import { useLanguage } from "@/providers/LanguageProvider";
 import { ArrowUpRight } from "@/components/ui/Icons";
@@ -10,8 +11,6 @@ import { Reveal } from "@/components/ui/Reveal";
 import { Education } from "./Education";
 import { OrgLogo } from "./OrgLogo";
 import styles from "./Experience.module.css";
-
-const ease = [0.22, 1, 0.36, 1] as const;
 
 /**
  * Internships as a hover list: one row per job (logo, role, company / place, dates). A highlight
@@ -77,24 +76,21 @@ export function Experience() {
                       <motion.div
                         id={panelId}
                         className={styles.panel}
-                        initial={{ height: 0, opacity: 0 }}
-                        animate={{ height: "auto", opacity: 1 }}
-                        exit={{ height: 0, opacity: 0 }}
-                        transition={{ duration: reduce ? 0 : 0.45, ease }}
+                        {...panelMotion(reduce)}
                       >
                         <div className={styles.panelInner}>
-                          <ul className={styles.points}>
+                          <motion.ul className={styles.points} {...contentMotion(reduce, 0)}>
                             {job.points.map((point) => (
                               <li key={point}>{point}</li>
                             ))}
-                          </ul>
-                          <div className={styles.tags}>
+                          </motion.ul>
+                          <motion.div className={styles.tags} {...contentMotion(reduce, 1)}>
                             {job.tags.map((tag) => (
                               <span key={tag} className="chip">
                                 {tag}
                               </span>
                             ))}
-                          </div>
+                          </motion.div>
                         </div>
                       </motion.div>
                     )}
