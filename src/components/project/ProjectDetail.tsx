@@ -8,6 +8,7 @@ import { useLanguage } from "@/providers/LanguageProvider";
 import { ArrowLeft, ArrowUpRight, Check, Github } from "@/components/ui/Icons";
 import { Reveal } from "@/components/ui/Reveal";
 import { TransitionLink } from "@/components/ui/TransitionLink";
+import { useHoverGroup } from "@/components/ui/useHoverGroup";
 import { ProjectVisual } from "@/components/widgets/ProjectVisual";
 import styles from "./ProjectDetail.module.css";
 
@@ -21,6 +22,7 @@ const enter = (delay: number) => ({
 
 export function ProjectDetail({ slug }: { slug: string }) {
   const { t } = useLanguage();
+  const highlightHover = useHoverGroup();
   const { page, items } = t.projects;
   const index = items.findIndex((p) => p.slug === slug);
   const project = items[index];
@@ -133,9 +135,10 @@ export function ProjectDetail({ slug }: { slug: string }) {
         </Reveal>
         <div className={styles.split}>
           <Reveal className={`card ${styles.highlights}`}>
-            <ul>
+            <ul {...highlightHover.group}>
               {details.highlights.map((h) => (
-                <li key={h}>
+                <li key={h} className="hover-item" {...highlightHover.item(h)}>
+                  {highlightHover.highlight(h, styles.highlightRow)}
                   <span className={styles.checkDot}>
                     <Check />
                   </span>

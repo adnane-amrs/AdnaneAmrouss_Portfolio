@@ -27,6 +27,7 @@ import {
   Target as PhTarget,
   TreeStructure,
   User as PhUser,
+  WarningCircle,
   X,
 } from "@phosphor-icons/react/ssr";
 import type { IconProps as PhIconProps } from "@phosphor-icons/react";
@@ -49,6 +50,7 @@ export const ArrowLeft = icon(PhArrowLeft, 14);
 export const ChevronDown = icon(CaretDown, 16);
 export const Check = icon(PhCheck, 12, "bold");
 export const Close = icon(X, 16);
+export const Warning = icon(WarningCircle, 14, "bold"); // form errors
 
 /* ---------- Top menu ---------- */
 export const Home = icon(House, 17);

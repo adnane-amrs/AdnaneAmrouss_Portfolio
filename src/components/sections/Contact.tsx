@@ -7,10 +7,12 @@ import { ArrowUpRight } from "@/components/ui/Icons";
 import { Reveal } from "@/components/ui/Reveal";
 import { TransitionLink } from "@/components/ui/TransitionLink";
 import { FlipText } from "@/components/ui/FlipText";
+import { useHoverGroup } from "@/components/ui/useHoverGroup";
 import styles from "./Contact.module.css";
 
 export function Contact() {
   const { t, locale } = useLanguage();
+  const linkHover = useHoverGroup();
   const { contact } = t;
 
   const links = [
@@ -51,9 +53,10 @@ export function Contact() {
               {site.email}
             </a>
           </div>
-          <ul className={styles.links}>
+          <ul className={styles.links} {...linkHover.group}>
             {links.map((link) => (
-              <li key={link.label}>
+              <li key={link.label} className="hover-item" {...linkHover.item(link.label)}>
+                {linkHover.highlight(link.label, styles.linkHighlight)}
                 <a
                   href={link.href}
                   target={link.external ? "_blank" : undefined}

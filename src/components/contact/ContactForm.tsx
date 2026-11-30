@@ -1,17 +1,22 @@
 "use client";
 
 import Image from "next/image";
-import { motion } from "framer-motion";
-import { useEffect, useRef, useState } from "react";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { site } from "@/content";
 import { useLanguage } from "@/providers/LanguageProvider";
-import { ArrowUpRight, Github, Mail, Phone } from "@/components/ui/Icons";
+import { ArrowUpRight, Github, Mail, Phone, Warning } from "@/components/ui/Icons";
+import { useHoverGroup } from "@/components/ui/useHoverGroup";
+import { SentDialog } from "./SentDialog";
 import styles from "./ContactForm.module.css";
 
-// Optional: a Formspree-compatible endpoint that accepts a JSON POST. Without it, the form opens a pre-filled email.
-const ENDPOINT = process.env.NEXT_PUBLIC_CONTACT_ENDPOINT;
-
+// Messages go to /api/contact, which saves them in a private Google Sheet. While that isn't set up
+// (no server settings), the form opens a pre-filled email instead.
 type Status = "idle" | "sending" | "sent" | "mail" | "failed";
+type FieldName = "name" | "email" | "message";
+
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/; // same rule as the server (/api/contact)
+const ORDER: FieldName[] = ["name", "email", "message"];
 
 const ease = [0.22, 1, 0.36, 1] as const;
 const fadeUp = (delay: number) => ({
@@ -21,19 +26,39 @@ const fadeUp = (delay: number) => ({
 });
 
 export function ContactForm() {
-  const { t } = useLanguage();
+  const { t, locale } = useLanguage();
   const c = t.contactPage;
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [message, setMessage] = useState("");
+  const [project, setProject] = useState("");
   const [status, setStatus] = useState<Status>("idle");
+  const [sentTo, setSentTo] = useState(""); // shown in the success popup after the fields are cleared
   const messageRef = useRef<HTMLTextAreaElement>(null);
+  const honeypotRef = useRef<HTMLInputElement>(null);
+  const nameRef = useRef<HTMLInputElement>(null);
+  const emailRef = useRef<HTMLInputElement>(null);
+  // Fields whose error is visible: all of them after a send attempt, or one the visitor left
+  // half-filled (e.g. an email without "@"). Errors then update live as they type.
+  const [shown, setShown] = useState<Set<FieldName>>(new Set());
+  const [attempt, setAttempt] = useState(0); // bumps on each blocked send, to shake the wrong fields
+
+  // The "About the project: ..." line put in the message (empty without one). A message that is
+  // only this line counts as empty.
+  const [prefill, setPrefill] = useState("");
 
   // "Discuss this project" links here with ?project=<slug>: start the message with the project name.
+  // If the language changes before the visitor edits it, the line follows the new language.
   useEffect(() => {
     const slug = new URLSearchParams(window.location.search).get("project");
-    const project = t.projects.items.find((p) => p.slug === slug);
-    if (project) setMessage((m) => m || `${c.aboutProject}: ${project.title}\n\n`);
+    const found = t.projects.items.find((p) => p.slug === slug);
+    if (!found) return;
+    const line = `${c.aboutProject}: ${found.title}`;
+    setProject(found.title);
+    setPrefill((previous) => {
+      setMessage((m) => (!m.trim() || m.trim() === previous ? `${line}\n\n` : m));
+      return line;
+    });
   }, [t, c.aboutProject]);
 
   // Grow the message box with its content.
@@ -44,23 +69,41 @@ export function ContactForm() {
     el.style.height = `${Math.max(el.scrollHeight, 140)}px`;
   }, [message]);
 
+  const errors: Record<FieldName, string | undefined> = {
+    name: name.trim() ? undefined : c.errors.nameRequired,
+    email: !email.trim() ? c.errors.emailRequired : EMAIL_RE.test(email.trim()) ? undefined : c.errors.emailInvalid,
+    message: message.trim() && message.trim() !== prefill ? undefined : c.errors.messageRequired,
+  };
+  const errorFor = (field: FieldName) => (shown.has(field) ? errors[field] : undefined);
+  const reveal = (field: FieldName) => setShown((prev) => (prev.has(field) ? prev : new Set(prev).add(field)));
+
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!ENDPOINT) {
-      const body = `${message}\n\n${name} (${email})`;
-      window.location.href = `mailto:${site.email}?subject=${encodeURIComponent(`${c.subject}: ${name}`)}&body=${encodeURIComponent(body)}`;
-      setStatus("mail");
+    const invalid = ORDER.filter((f) => errors[f]);
+    if (invalid.length) {
+      setShown(new Set(ORDER));
+      setAttempt((a) => a + 1);
+      ({ name: nameRef, email: emailRef, message: messageRef })[invalid[0]].current?.focus();
       return;
     }
     setStatus("sending");
     try {
-      const res = await fetch(ENDPOINT, {
+      const res = await fetch("/api/contact", {
         method: "POST",
-        headers: { "Content-Type": "application/json", Accept: "application/json" },
-        body: JSON.stringify({ name, email, message, _subject: `${c.subject}: ${name}` }),
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ name, email, message, project, locale, botcheck: honeypotRef.current?.value ?? "" }),
       });
+      if (res.status === 503) {
+        // Sheet not set up yet: hand the message to the visitor's email app instead
+        const body = `${message}\n\n${name} (${email})`;
+        window.location.href = `mailto:${site.email}?subject=${encodeURIComponent(`${c.subject}: ${name}`)}&body=${encodeURIComponent(body)}`;
+        setStatus("mail");
+        return;
+      }
       if (!res.ok) throw new Error(String(res.status));
+      setSentTo(email);
       setStatus("sent");
+      setShown(new Set()); // the cleared fields shouldn't show "required"
       setName("");
       setEmail("");
       setMessage("");
@@ -69,7 +112,14 @@ export function ContactForm() {
     }
   };
 
-  const feedback = { sent: c.sent, mail: c.mailOpened, failed: c.failed }[status as "sent" | "mail" | "failed"];
+  // Success opens the popup; the other outcomes show a short line next to the button
+  const feedback = { mail: c.mailOpened, failed: c.failed }[status as "mail" | "failed"];
+  const submitRef = useRef<HTMLButtonElement>(null);
+  const channelHover = useHoverGroup();
+  const closeSent = useCallback(() => {
+    setStatus("idle");
+    submitRef.current?.focus({ preventScroll: true }); // back to the send button
+  }, []);
 
   const channels = [
     { href: `mailto:${site.email}`, label: t.contact.channels.email, value: site.email, icon: <Mail /> },
@@ -103,9 +153,10 @@ export function ContactForm() {
 
         <div>
           <span className="label">{c.direct}</span>
-          <ul className={styles.channels}>
+          <ul className={styles.channels} {...channelHover.group}>
             {channels.map((ch) => (
-              <li key={ch.label}>
+              <li key={ch.label} className="hover-item" {...channelHover.item(ch.label)}>
+                {channelHover.highlight(ch.label, styles.channelHighlight)}
                 <a href={ch.href} target={ch.external ? "_blank" : undefined} rel={ch.external ? "noreferrer" : undefined}>
                   <span className="icon-dot">{ch.icon}</span>
                   <span className={styles.channelText}>
@@ -120,44 +171,67 @@ export function ContactForm() {
         </div>
       </motion.div>
 
-      <motion.form className={`card ${styles.form}`} onSubmit={submit} {...fadeUp(0.1)}>
+      {/* noValidate: our own messages inside the fields replace the browser's bubbles */}
+      <motion.form className={`card ${styles.form}`} onSubmit={submit} noValidate {...fadeUp(0.1)}>
         <div className={styles.row}>
-          <label className={styles.field}>
-            <span className="label">{c.fields.name.label}</span>
+          <Field id="name" label={c.fields.name.label} error={errorFor("name")} attempt={attempt}>
             <input
+              ref={nameRef}
+              id="name"
               name="name"
               required
+              maxLength={100}
               autoComplete="name"
               value={name}
               onChange={(e) => setName(e.target.value)}
+              onBlur={() => name.trim() && reveal("name")}
               placeholder={c.fields.name.placeholder}
+              aria-invalid={!!errorFor("name")}
+              aria-describedby={errorFor("name") ? "name-error" : undefined}
             />
-          </label>
-          <label className={styles.field}>
-            <span className="label">{c.fields.email.label}</span>
+          </Field>
+          <Field id="email" label={c.fields.email.label} error={errorFor("email")} attempt={attempt}>
             <input
+              ref={emailRef}
+              id="email"
               name="email"
               type="email"
               required
+              maxLength={200}
               autoComplete="email"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
+              onBlur={() => email.trim() && reveal("email")}
               placeholder={c.fields.email.placeholder}
+              aria-invalid={!!errorFor("email")}
+              aria-describedby={errorFor("email") ? "email-error" : undefined}
             />
-          </label>
+          </Field>
         </div>
-        <label className={`${styles.field} ${styles.fieldMessage}`}>
-          <span className="label">{c.fields.message.label}</span>
+        <Field id="message" label={c.fields.message.label} error={errorFor("message")} attempt={attempt} multiline>
           <textarea
             ref={messageRef}
+            id="message"
             name="message"
             required
+            maxLength={5000}
             rows={5}
             value={message}
             onChange={(e) => setMessage(e.target.value)}
             placeholder={c.fields.message.placeholder}
+            aria-invalid={!!errorFor("message")}
+            aria-describedby={errorFor("message") ? "message-error" : undefined}
           />
-        </label>
+        </Field>
+
+        {/* Anti-spam trap: hidden from people, filled in by bots. Its name and label match nothing
+            the browser autofills (a "company" field could be filled for real visitors). */}
+        <div className={styles.trap} aria-hidden>
+          <label>
+            Leave this field empty
+            <input ref={honeypotRef} name="botcheck" type="text" tabIndex={-1} autoComplete="off" defaultValue="" />
+          </label>
+        </div>
 
         <div className={styles.submitRow}>
           {feedback ? (
@@ -172,11 +246,89 @@ export function ContactForm() {
           ) : (
             <span />
           )}
-          <button type="submit" className="btn btn-light btn-lg" disabled={status === "sending"}>
+          <button ref={submitRef} type="submit" className="btn btn-light btn-lg" disabled={status === "sending"}>
             {status === "sending" ? c.sending : c.submit} <ArrowUpRight />
           </button>
         </div>
       </motion.form>
+
+      <SentDialog open={status === "sent"} email={sentTo} onClose={closeSent} />
     </section>
+  );
+}
+
+/**
+ * A labelled form field. When `error` is set, the box turns red and the message sits inside it
+ * (on the right for one-line inputs, bottom-right for the message box); the typed text never runs
+ * under it. Each blocked send (`attempt`) gives the wrong fields a short shake.
+ */
+function Field({
+  id,
+  label,
+  error,
+  attempt,
+  multiline = false,
+  children,
+}: {
+  id: string;
+  label: string;
+  error?: string;
+  attempt: number;
+  multiline?: boolean;
+  children: React.ReactNode;
+}) {
+  const reduce = useReducedMotion();
+  const boxRef = useRef<HTMLDivElement>(null);
+  const errorRef = useRef<HTMLSpanElement>(null);
+  const [space, setSpace] = useState(0);
+
+  // Keep the typed text clear of the message: reserve its width inside the input
+  useLayoutEffect(() => {
+    setSpace(error && !multiline && errorRef.current ? errorRef.current.offsetWidth + 10 : 0);
+  }, [error, multiline]);
+
+  // Shake once per blocked send while this field is wrong
+  const errorNow = useRef(error);
+  errorNow.current = error;
+  useEffect(() => {
+    if (!attempt || !errorNow.current || reduce) return;
+    boxRef.current?.animate(
+      [{ translate: "0" }, { translate: "-6px 0" }, { translate: "5px 0" }, { translate: "-3px 0" }, { translate: "0" }],
+      { duration: 380, easing: "ease-out" },
+    );
+  }, [attempt, reduce]);
+
+  return (
+    <label className={`${styles.field} ${multiline ? styles.fieldMessage : ""}`}>
+      <span className="label">{label}</span>
+      <div
+        ref={boxRef}
+        className={styles.control}
+        data-invalid={error ? "" : undefined}
+        data-multiline={multiline || undefined}
+        style={{ "--error-space": `${space}px` } as React.CSSProperties}
+      >
+        {children}
+        <AnimatePresence initial={false}>
+          {error && (
+            // aria-hidden: screen readers get it through the input's aria-describedby instead
+            <motion.span
+              key={error}
+              ref={errorRef}
+              id={`${id}-error`}
+              className={styles.error}
+              initial={{ opacity: 0, x: reduce ? 0 : 6 }}
+              animate={{ opacity: 1, x: 0 }}
+              exit={{ opacity: 0, x: reduce ? 0 : 6 }}
+              transition={{ duration: 0.2 }}
+              aria-hidden
+            >
+              <Warning size={13} />
+              {error}
+            </motion.span>
+          )}
+        </AnimatePresence>
+      </div>
+    </label>
   );
 }

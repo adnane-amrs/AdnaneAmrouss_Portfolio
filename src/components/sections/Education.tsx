@@ -5,6 +5,7 @@ import { useEffect, useRef, useState } from "react";
 import { useLanguage } from "@/providers/LanguageProvider";
 import { ArrowLeft, ArrowRight } from "@/components/ui/Icons";
 import { Reveal } from "@/components/ui/Reveal";
+import { useHoverGroup } from "@/components/ui/useHoverGroup";
 import { OrgLogo } from "./OrgLogo";
 import experienceStyles from "./Experience.module.css";
 import styles from "./Education.module.css";
@@ -26,6 +27,7 @@ export function Education() {
   const { t } = useLanguage();
   const { education } = t;
   const reduce = useReducedMotion();
+  const langHover = useHoverGroup();
   const degrees = [...education.items].reverse(); // oldest first, left to right
   const last = degrees.length - 1;
   const [[index, direction], setState] = useState<[number, number]>([last, 0]); // start on the latest degree
@@ -202,11 +204,12 @@ export function Education() {
 
       <Reveal delay={0.08} className={`card ${experienceStyles.languages}`}>
         <span className="label">{education.languagesTitle}</span>
-        <ul>
+        <ul {...langHover.group}>
           {education.languages.map((lang) => {
             const level = Math.max(0, Math.min(5, lang.score));
             return (
-              <li key={lang.name}>
+              <li key={lang.name} className="hover-item" {...langHover.item(lang.name)}>
+                {langHover.highlight(lang.name, experienceStyles.langHighlight)}
                 <div>
                   <h4>{lang.name}</h4>
                   <p>{lang.level}</p>

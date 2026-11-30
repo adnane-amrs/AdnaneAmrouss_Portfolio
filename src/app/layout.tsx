@@ -5,7 +5,6 @@ import { SmoothScroll } from "@/providers/SmoothScroll";
 import { PageTransitionProvider } from "@/providers/PageTransition";
 import { IntroProvider } from "@/components/layout/Intro";
 import { Cursor } from "@/components/layout/Cursor";
-import { ThemeToggle } from "@/components/layout/ThemeToggle";
 import { en } from "@/content/en";
 import { site } from "@/content/site";
 import "./globals.css";
@@ -116,10 +115,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <LanguageProvider>
           <SmoothScroll>
             <PageTransitionProvider>
-              <IntroProvider>
-                {children}
-                <ThemeToggle />
-              </IntroProvider>
+              <IntroProvider>{children}</IntroProvider>
             </PageTransitionProvider>
           </SmoothScroll>
         </LanguageProvider>

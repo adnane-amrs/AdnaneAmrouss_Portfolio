@@ -17,7 +17,7 @@ It presents my projects (data platforms, machine learning, a full-stack mobile a
 - **Skills accordion:** open a field to see what I do in it, my focus areas, the tools I use and a related project
 - **Bilingual (EN / FR):** the language is detected from the browser and can be switched from the menu
 - **Smooth scrolling** with Lenis, page transitions and reduced-motion support
-- **Contact form** that opens a pre-filled email, or posts to a form service when configured
+- **Contact form** that saves messages to a private Google Sheet and emails a notification
 
 ## Tech stack
 
@@ -84,16 +84,16 @@ logos: {
 
 While `src` is empty, the circle shows the initials instead.
 
-### Contact form (optional)
+### Contact form
 
-By default the form opens the visitor's email app with the message filled in.
-To receive messages directly, create a form on a service that accepts a JSON `POST` (for example [Formspree](https://formspree.io)) and add its URL to `.env.local`:
+Messages are saved as rows in a private Google Sheet (through a Google Apps Script) and emailed to you. Setup: [docs/contact-sheet/README.md](docs/contact-sheet/README.md). It needs two server settings in `.env.local` and on Vercel:
 
 ```
-NEXT_PUBLIC_CONTACT_ENDPOINT=https://formspree.io/f/your-form-id
+SHEETS_WEBHOOK_URL=https://script.google.com/macros/s/…/exec
+SHEETS_SECRET=your-secret
 ```
 
-`.env*` files are ignored by Git.
+Until they're set, the form opens the visitor's email app with the message filled in. `.env*` files are ignored by Git.
 
 ## Project structure
 
@@ -117,7 +117,7 @@ src/
 
 ## Deployment
 
-The site is a standard Next.js app and deploys as is on [Vercel](https://vercel.com): import the repository, keep the default settings, and add `NEXT_PUBLIC_CONTACT_ENDPOINT` in the project's environment variables if you use the contact form service.
+The site is a standard Next.js app and deploys as is on [Vercel](https://vercel.com): import the repository, keep the default settings, and add `SHEETS_WEBHOOK_URL` and `SHEETS_SECRET` in the project's environment variables for the contact form.
 
 ## Credits
 

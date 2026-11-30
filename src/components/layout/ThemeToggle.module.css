@@ -1,20 +1,15 @@
-/* Top-right, level with the centre of the top menu (menu: top 14px, 46px tall) */
+/* Round outlined switch, sized for the top bar */
 .toggle {
-  position: fixed;
-  top: 19px;
-  right: max(14px, env(safe-area-inset-right, 0px));
-  z-index: 100;
   display: inline-flex;
+  flex: none;
   align-items: center;
   justify-content: center;
-  width: 36px;
-  height: 36px;
+  width: 34px;
+  height: 34px;
   padding: 0;
   border: 1px solid var(--line-strong);
   border-radius: 50%;
-  background: var(--dock-bg);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
+  background: transparent;
   color: var(--text);
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
@@ -25,6 +20,7 @@
 
 .toggle:hover {
   border-color: var(--accent-line);
+  background: var(--tint-2);
 }
 
 .toggle:focus-visible {

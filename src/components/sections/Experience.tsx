@@ -2,6 +2,7 @@
 
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { useState } from "react";
+import { useHoverGroup } from "@/components/ui/useHoverGroup";
 import { site } from "@/content";
 import { useLanguage } from "@/providers/LanguageProvider";
 import { ArrowUpRight } from "@/components/ui/Icons";
@@ -21,7 +22,7 @@ export function Experience() {
   const { t, locale } = useLanguage();
   const { experience } = t;
   const reduce = useReducedMotion();
-  const [hovered, setHovered] = useState<number | null>(null);
+  const hover = useHoverGroup();
   const [open, setOpen] = useState<number | null>(0);
 
   return (
@@ -38,21 +39,15 @@ export function Experience() {
         </Reveal>
 
         <Reveal>
-          <ol className={styles.list} onPointerLeave={() => setHovered(null)}>
+          <ol className={styles.list} {...hover.group}>
             {experience.items.map((job, i) => {
               const isOpen = open === i;
               const panelId = `job-${i}`;
               return (
-                <li key={`${job.company}-${job.period}`} className={styles.item}>
-                  {/* The gliding highlight: one element that moves between rows */}
-                  {hovered === i && (
-                    <motion.span
-                      layoutId="experience-highlight"
-                      className={styles.highlight}
-                      transition={reduce ? { duration: 0 } : { type: "spring", bounce: 0.15, duration: 0.45 }}
-                      aria-hidden
-                    />
-                  )}
+                <li key={`${job.company}-${job.period}`} className={`hover-item ${styles.item}`} {...hover.item(String(i))}>
+                  {/* The open row keeps its card; the gliding highlight moves between rows */}
+                  {hover.pinned(isOpen, styles.highlight)}
+                  {hover.highlight(String(i), styles.highlight)}
 
                   <button
                     type="button"
@@ -60,10 +55,6 @@ export function Experience() {
                     aria-expanded={isOpen}
                     aria-controls={panelId}
                     onClick={() => setOpen(isOpen ? null : i)}
-                    // Mouse and keyboard only: on touch screens a tap would leave a stuck highlight
-                    onPointerEnter={(e) => e.pointerType === "mouse" && setHovered(i)}
-                    onFocus={(e) => e.currentTarget.matches(":focus-visible") && setHovered(i)}
-                    onBlur={() => setHovered((h) => (h === i ? null : h))}
                   >
                     <OrgLogo logo={job.logo} fallback={job.company} size={36} />
                     <span className={styles.role}>

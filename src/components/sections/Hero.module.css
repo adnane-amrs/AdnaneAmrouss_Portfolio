@@ -1,5 +1,5 @@
 .hero {
-  padding-top: 74px;
+  padding-top: 84px; /* clears the floating top bar (top 14px + 50px tall) with room to breathe */
 }
 
 .top {
@@ -303,5 +303,12 @@
 
   .toolsLabel {
     display: none;
+  }
+}
+
+/* Phones: the top bar is 48px tall here (top 14px), so sit 10px under it, like the gap between cards */
+@media (max-width: 640px) {
+  .hero {
+    padding-top: 72px;
   }
 }

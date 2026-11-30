@@ -4,6 +4,7 @@ import { useLanguage } from "@/providers/LanguageProvider";
 import { Reveal } from "@/components/ui/Reveal";
 import { FlipText } from "@/components/ui/FlipText";
 import { Rocket, Target, Workflow } from "@/components/ui/Icons";
+import { useHoverGroup } from "@/components/ui/useHoverGroup";
 import styles from "./About.module.css";
 
 const principleIcons = [<Workflow key="w" />, <Target key="t" />, <Rocket key="r" />];
@@ -11,6 +12,7 @@ const principleIcons = [<Workflow key="w" />, <Target key="t" />, <Rocket key="r
 /** The longer story: the hero introduces me in one line, this section gives the details. */
 export function About() {
   const { t } = useLanguage();
+  const hover = useHoverGroup();
   const { about } = t;
 
   return (
@@ -28,9 +30,10 @@ export function About() {
             <p key={p}>{p}</p>
           ))}
 
-          <dl className={styles.facts}>
+          <dl className={styles.facts} {...hover.group}>
             {about.facts.map((fact) => (
-              <div key={fact.label}>
+              <div key={fact.label} className="hover-item" {...hover.item(fact.label)}>
+                {hover.highlight(fact.label, styles.factHighlight)}
                 <dt>{fact.label}</dt>
                 <dd>{fact.value}</dd>
               </div>

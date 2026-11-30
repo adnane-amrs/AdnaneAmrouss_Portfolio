@@ -219,9 +219,14 @@ export interface Dictionary {
       email: { label: string; placeholder: string };
       message: { label: string; placeholder: string };
     };
+    /** Shown inside a field when it is empty or invalid */
+    errors: { nameRequired: string; emailRequired: string; emailInvalid: string; messageRequired: string };
     submit: string;
     sending: string;
-    sent: string;
+    /** Success popup after sending */
+    sentTitle: string;
+    sentBody: string;
+    sentReplyTo: string;
     mailOpened: string;
     failed: string;
     subject: string;

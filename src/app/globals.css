@@ -453,6 +453,24 @@ ol {
   color: var(--cream-ink);
 }
 
+/* ---------- Gliding hover highlight (useHoverGroup) ----------
+   One soft card that slides to the hovered item of a list. The item isolates its own stacking
+   context so the highlight (z-index -1) stays behind all its content, text included. */
+.hover-item {
+  position: relative;
+  isolation: isolate;
+}
+
+.hover-highlight {
+  position: absolute;
+  inset: var(--hl-inset, 0);
+  z-index: -1;
+  border-radius: var(--hl-radius, 14px);
+  background: var(--hl-bg, var(--card));
+  box-shadow: var(--hl-shadow, inset 0 0 0 1px var(--line), 0 10px 30px var(--shadow-soft));
+  pointer-events: none;
+}
+
 /* ---------- Lenis ---------- */
 html.lenis,
 html.lenis body {

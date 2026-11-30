@@ -1,15 +1,18 @@
-/* ---------- Top tab bar ---------- */
-.dock {
+/* ---------- Top bar (floating, across the page width) ----------
+   At rest it spans the page; while the visitor scrolls down it shrinks into a small pill
+   (current section + "···") and grows back when the scrolling stops. The width is animated
+   in Dock.tsx; the left and right groups share the free space, so the section stays centred. */
+.bar {
   position: fixed;
   left: 50%;
   top: 14px;
   z-index: 100;
   display: flex;
   align-items: center;
-  /* left: 50% would otherwise cap the shrink-to-fit width at half the viewport */
-  width: max-content;
-  max-width: calc(100vw - 16px);
-  padding: 5px;
+  width: min(calc(var(--container) + 40px), calc(100vw - 2 * var(--gutter)));
+  height: 50px;
+  padding: 0 7px;
+  overflow: hidden;
   border-radius: 999px;
   background: var(--dock-bg);
   backdrop-filter: blur(18px) saturate(1.5);
@@ -21,136 +24,220 @@
     0 2px 6px var(--shadow-soft);
 }
 
-.dockItem {
-  position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex: none;
-  width: 36px;
-  height: 36px;
-  border-radius: 999px;
-  color: var(--dock-text);
-  transition: color 0.25s ease, background 0.25s ease;
-}
-
-.dockItem:hover {
-  color: var(--dock-text-hover);
-  background: var(--tint-2);
-}
-
-/* Current section: the pill hugs its label (width animated in Dock.tsx) */
-.dockActive,
-.dockActive:hover {
-  justify-content: flex-start;
-  gap: 8px;
-  width: auto;
-  padding: 0 15px 0 13px;
-  color: var(--dock-text-active);
-  background: transparent;
-}
-
-.dockPill {
-  position: absolute;
-  inset: 0;
-  border-radius: 999px;
-  background: var(--dock-pill);
-  box-shadow:
-    inset 0 0 0 1px var(--line),
-    inset 0 1px 0 var(--tint-2);
-}
-
-.dockIcon {
-  position: relative;
-  display: grid;
-  place-items: center;
-  flex: none;
-  min-width: 16px;
-  min-height: 16px;
-}
-
-.dockIconInner {
-  display: grid;
-  place-items: center;
-}
-
-.dockLabel {
-  position: relative;
-  display: block;
-  overflow: hidden;
-  height: 18px;
-  font-size: 13px;
-  font-weight: 600;
-  line-height: 18px;
-  letter-spacing: -0.01em;
-  white-space: nowrap;
-}
-
-.dockLabel > span {
-  display: block;
-}
-
-/* Invisible copy of the label, used only to measure its width */
-.dockMeasure {
-  position: absolute;
-  left: 0;
+/* Invisible box with the full bar's width rule, measured to know how wide to grow back */
+.barSizer {
+  position: fixed;
   top: 0;
+  left: 0;
+  width: min(calc(var(--container) + 40px), calc(100vw - 2 * var(--gutter)));
+  height: 0;
   visibility: hidden;
   pointer-events: none;
-  font-size: 13px;
-  font-weight: 600;
+}
+
+/* Left: theme switch + name (squeezed out when the bar shrinks) */
+.barStart {
+  display: flex;
+  flex: 1 1 0;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  overflow: hidden;
+  transition: opacity 0.3s ease;
+}
+
+.bar[data-compact] .barStart {
+  opacity: 0;
+  pointer-events: none;
+  transition-duration: 0.15s;
+}
+
+.barName {
+  padding: 4px 2px;
+  border: 0;
+  background: none;
+  color: var(--text);
+  font: inherit;
+  font-size: 13.5px;
+  font-weight: 500;
   letter-spacing: -0.01em;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+/* Middle: the section in view */
+.barSection {
+  position: relative;
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 8px;
+  height: 34px;
+  padding: 0 14px 0 12px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--dock-pill);
+  box-shadow: inset 0 0 0 1px var(--line);
+  color: var(--dock-text-active);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: opacity 0.3s ease;
+}
+
+.barSectionIcon {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 16px;
+  height: 16px;
+}
+
+.barSectionIconInner {
+  position: absolute;
+  display: grid;
+  place-items: center;
+}
+
+.barSectionLabel {
+  position: relative;
+  display: inline-block;
+  overflow: hidden;
+  height: 18px;
+  line-height: 18px;
   white-space: nowrap;
 }
 
-/* Wrapper that folds an item to zero width while the menu is collapsed */
-
-.dockMore {
-  gap: 3px;
-  width: 40px;
+.barSectionLabel > span {
+  display: inline-block;
 }
 
-.dockMoreIcon {
-  display: inline-flex;
+/* Invisible copy of the label, used to measure its width */
+.barMeasure {
+  position: absolute;
+  visibility: hidden;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+/* Right: round menu button (never squeezed below its own size) */
+.barEnd {
+  display: flex;
+  flex: 1 1 0;
   align-items: center;
-  justify-content: center;
+  justify-content: flex-end;
+  min-width: 44px;
+}
+
+.barMenuButton {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--dock-pill);
+  box-shadow: inset 0 0 0 1px var(--line);
+  color: var(--text);
+  cursor: pointer;
+  transition:
+    background 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.barMenuButton:hover {
+  background: var(--tint-3);
+}
+
+/* In the small pill the button is just the three dots, like the pill menu */
+.bar[data-compact] .barMenuButton {
+  background: transparent;
+  box-shadow: none;
+  color: var(--dock-text);
+}
+
+.barName:focus-visible,
+.barSection:focus-visible,
+.barMenuButton:focus-visible {
+  outline: 2px solid var(--lime);
+  outline-offset: -2px;
+  border-radius: 999px;
+}
+
+/* Icons inside the menu button: burger (full bar) and dots (small pill) cross-fade */
+.barMenuIcon {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+}
+
+/* Two lines that cross into an X while the menu is open */
+.burger {
+  position: relative;
+  width: 14px;
+  height: 8px;
+}
+
+.burger > span {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 1.5px;
+  border-radius: 2px;
+  background: currentColor;
+  transition:
+    top 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+    rotate 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.burger > span:first-child {
+  top: 0;
+}
+
+.burger > span:last-child {
+  top: calc(100% - 1.5px);
+}
+
+.burger[data-open] > span:first-child,
+.burger[data-open] > span:last-child {
+  top: calc(50% - 0.75px);
+}
+
+.burger[data-open] > span:first-child {
+  rotate: 45deg;
+}
+
+.burger[data-open] > span:last-child {
+  rotate: -45deg;
+}
+
+.dots {
+  display: flex;
   gap: 3px;
 }
 
-.dockMoreIcon > span {
+.dots > span {
   width: 3.5px;
   height: 3.5px;
   border-radius: 50%;
   background: currentColor;
 }
 
-
-
-@media (max-width: 440px) {
-  .dock {
-    top: 10px;
-    padding: 4px;
+/* Phones: the full bar shows name + menu button; the section only appears in the small pill */
+@media (max-width: 640px) {
+  .bar {
+    height: 48px;
   }
 
-  .dockItem {
-    width: 29px;
-    height: 34px;
-  }
-
-  .dockActive,
-  .dockActive:hover {
-    width: auto;
-    padding: 0 12px 0 11px;
-    gap: 6px;
-  }
-
-  .dockLabel,
-  .dockMeasure {
-    font-size: 12px;
-  }
-
-  .dockMore {
-    width: 36px;
+  .bar:not([data-compact]) .barSection {
+    position: absolute;
+    left: 50%;
+    opacity: 0;
+    pointer-events: none;
   }
 }
 
@@ -190,6 +277,14 @@
 
 .footerLinks button:hover {
   color: var(--accent-text);
+}
+
+/* Gliding pill behind the footer links (useHoverGroup) */
+.footerHighlight {
+  inset: -5px -8px;
+  border-radius: 999px;
+  background: var(--tint-2);
+  box-shadow: inset 0 0 0 1px var(--line);
 }
 
 @media (max-width: 640px) {

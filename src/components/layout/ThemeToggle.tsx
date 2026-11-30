@@ -21,10 +21,10 @@ function applyTheme(theme: Theme) {
 }
 
 /**
- * Round light/dark switch in the top-right corner: a half-filled circle that turns half a turn
- * when the theme changes. The saved choice is applied before paint by a script in the root layout.
+ * Round light/dark switch (lives in the top bar): a half-filled circle that turns half a turn when
+ * the theme changes. The saved choice is applied before paint by a script in the root layout.
  */
-export function ThemeToggle() {
+export function ThemeToggle({ className = "" }: { className?: string }) {
   const { t } = useLanguage();
   const [theme, setTheme] = useState<Theme>("dark");
 
@@ -41,7 +41,7 @@ export function ThemeToggle() {
   return (
     <button
       type="button"
-      className={styles.toggle}
+      className={`${styles.toggle} ${className}`}
       aria-label={label}
       title={label}
       onClick={() => {
@@ -50,8 +50,8 @@ export function ThemeToggle() {
       }}
     >
       <svg
-        width="18"
-        height="18"
+        width="16"
+        height="16"
         viewBox="0 0 20 20"
         aria-hidden
         className={styles.icon}

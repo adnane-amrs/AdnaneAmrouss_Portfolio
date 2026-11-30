@@ -26,3 +26,30 @@
 .dot[data-pressed] {
   scale: 0.6;
 }
+
+/* Touch screens: a thin ring that grows out of each tap and fades (the finger hides the dot) */
+.ring {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 350;
+  width: 46px;
+  height: 46px;
+  margin: -23px 0 0 -23px;
+  border: 1.5px solid #efede6;
+  border-radius: 50%;
+  mix-blend-mode: difference;
+  pointer-events: none;
+  animation: ring 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes ring {
+  from {
+    scale: 0.2;
+    opacity: 0.9;
+  }
+  to {
+    scale: 1;
+    opacity: 0;
+  }
+}

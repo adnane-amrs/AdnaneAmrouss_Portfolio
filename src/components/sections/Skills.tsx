@@ -8,6 +8,7 @@ import { useLanguage } from "@/providers/LanguageProvider";
 import { ArrowUpRight, ChevronDown, Cloud, Code, Dashboard, LineChart, Sparkle, Workflow } from "@/components/ui/Icons";
 import { Reveal } from "@/components/ui/Reveal";
 import { ProjectVisual } from "@/components/widgets/ProjectVisual";
+import { useHoverGroup } from "@/components/ui/useHoverGroup";
 import styles from "./Skills.module.css";
 
 const pad = (n: number) => String(n).padStart(2, "0");
@@ -28,6 +29,7 @@ const icons: Record<SkillIcon, React.ReactNode> = {
  */
 export function Skills() {
   const { t } = useLanguage();
+  const hover = useHoverGroup();
   const { skills, projects } = t;
   const [filter, setFilter] = useState<string | null>(null);
   // Name of the open row (first one open by default so the feature is discoverable).
@@ -85,7 +87,7 @@ export function Skills() {
         </p>
       </Reveal>
 
-      <ul className={styles.list}>
+      <ul className={styles.list} {...hover.group}>
         <AnimatePresence initial={false} mode="popLayout">
           {rows.map(({ item, number, project }) => {
             const isOpen = open === item.name;
@@ -94,12 +96,16 @@ export function Skills() {
               <motion.li
                 key={item.name}
                 layout
-                className={`${styles.item} ${isOpen ? styles.itemOpen : ""}`}
+                className={`hover-item ${styles.item} ${isOpen ? styles.itemOpen : ""}`}
+                {...hover.item(item.name)}
                 initial={{ opacity: 0, y: 14 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -10 }}
                 transition={{ duration: 0.45, ease }}
               >
+                {/* The open skill keeps its card; the gliding highlight moves between rows */}
+                {hover.pinned(isOpen, styles.highlight)}
+                {hover.highlight(item.name, styles.highlight)}
                 <button
                   type="button"
                   className={styles.row}

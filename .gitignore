@@ -20,10 +20,11 @@ next-env.d.ts
 coverage/
 
 # ---------- Environment variables (never commit secrets) ----------
-# e.g. NEXT_PUBLIC_CONTACT_ENDPOINT for the contact form
+# e.g. SHEETS_WEBHOOK_URL / SHEETS_SECRET for the contact form
 .env
 .env*
 !.env.example
+.env.local
 
 # ---------- Logs ----------
 npm-debug.log*

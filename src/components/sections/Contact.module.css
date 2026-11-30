@@ -114,3 +114,11 @@
     text-overflow: ellipsis;
   }
 }
+
+/* Gliding pill behind the small links (useHoverGroup), in the cream card's ink colour */
+.linkHighlight {
+  inset: -5px -9px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--cream-ink) 9%, transparent);
+  box-shadow: none;
+}
