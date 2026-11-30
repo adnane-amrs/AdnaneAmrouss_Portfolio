@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import { Analytics } from "@vercel/analytics/next";
 import { Bricolage_Grotesque, Geist_Mono, Instrument_Serif, Inter } from "next/font/google";
 import { LanguageProvider } from "@/providers/LanguageProvider";
 import { SmoothScroll } from "@/providers/SmoothScroll";
@@ -121,6 +122,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         </LanguageProvider>
         {/* Small dot following the mouse (mouse/trackpad only) */}
         <Cursor />
+        {/* Vercel Web Analytics: page views and visitors, without cookies (only sends data on Vercel) */}
+        <Analytics />
       </body>
     </html>
   );
