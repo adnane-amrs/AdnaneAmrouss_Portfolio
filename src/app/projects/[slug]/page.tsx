@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { en } from "@/content/en";
 import { site } from "@/content/site";
-import { Dock } from "@/components/layout/Dock";
 import { Footer } from "@/components/layout/Footer";
 import { ProjectDetail } from "@/components/project/ProjectDetail";
 import { Contact } from "@/components/sections/Contact";
@@ -38,7 +37,6 @@ export default async function ProjectPage({ params }: { params: Params }) {
         <Contact />
       </main>
       <Footer />
-      <Dock current="projects" />
     </>
   );
 }

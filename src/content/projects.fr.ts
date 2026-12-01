@@ -4,6 +4,7 @@ import type { Project } from "./types";
 export const projectsFr: Project[] = [
   {
     slug: "revzone-car-rental-app",
+    short: "RevZone",
     visual: "mobile",
     covers: [
       "/projects/revzone-car-rental-app/1.png",
@@ -63,6 +64,7 @@ export const projectsFr: Project[] = [
   },
   {
     slug: "document-extraction-tms",
+    short: "Extraction TMS",
     visual: "detection",
     covers: [
       "/projects/document-extraction-tms/1.png",
@@ -119,6 +121,7 @@ export const projectsFr: Project[] = [
   },
   {
     slug: "document-classification-nlp",
+    short: "Classification de documents",
     visual: "classification",
     covers: [
       "/projects/document-classification-nlp/1.png",
@@ -175,6 +178,7 @@ export const projectsFr: Project[] = [
   },
   {
     slug: "dbt-snowflake-airflow-pipeline",
+    short: "dbt + Snowflake",
     visual: "airflow",
     covers: [
       "/projects/dbt-snowflake-airflow-pipeline/1.png",
@@ -231,6 +235,7 @@ export const projectsFr: Project[] = [
   },
   {
     slug: "dbt-duckdb-job-postings",
+    short: "dbt + DuckDB",
     visual: "sql",
     covers: [
       "/projects/dbt-duckdb-job-postings/1.png",

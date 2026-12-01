@@ -11,13 +11,14 @@ export const en: Dictionary = {
   nav: {
     home: "Home",
     links: [
-      { id: "projects", label: "Work" },
       { id: "about", label: "About" },
+      { id: "projects", label: "Work" },
       { id: "experience", label: "Experience" },
       { id: "skills", label: "Skills" },
       { id: "contact", label: "Contact" },
     ],
     cta: "Resume",
+    talk: "Let's talk",
     menu: "Menu",
     close: "Close",
     language: "Passer en français",
@@ -35,6 +36,8 @@ export const en: Dictionary = {
     role: "Data Scientist & Engineer, Morocco",
     available: "Available now",
     remote: "On site across Morocco or remote",
+    headline: "From raw data to",
+    headlineEndings: ["models that ship.", "pipelines that scale.", "dashboards people use.", "decisions you can trust."],
     bio: "I build data pipelines and the machine learning models that run on top of them, with a background in software engineering.",
     cta: "Get in touch",
     secondary: "See the work",
@@ -98,6 +101,11 @@ export const en: Dictionary = {
     all: "All",
     related: "Related project",
     labels: { does: "What I do", focus: "Focus areas", stack: "Tech I use", viewProject: "View project" },
+    index: {
+      title: ["Six fields,", "one", "way of working."],
+      description: "From the pipeline that brings data in, to the model that learns from it, to the app or dashboard that puts it to use: six fields I work across, with the tools I rely on in each.",
+      of: "of",
+    },
     items: [
       {
         name: "Data Engineering",
@@ -200,8 +208,21 @@ export const en: Dictionary = {
   experience: {
     label: "Where I have worked",
     columns: ["Period", "Role", "What I did"],
-    latest: "Latest",
+    latest: "Current",
     items: [
+      {
+        role: "Freelance Data Engineer",
+        company: "Freelance",
+        logo: site.logos.freelance,
+        period: "2026 – Present",
+        location: "Remote",
+        tags: ["Python", "SQL", "ETL / ELT", "Data modelling"],
+        points: [
+          "Build and automate data pipelines for clients, from scoping the need to delivery.",
+          "Clean, test and model client data into analysis-ready tables they can trust.",
+          "Work fully remote, with clear updates at every step.",
+        ],
+      },
       {
         role: "Machine Learning Engineering Intern",
         company: "D3 Soft",

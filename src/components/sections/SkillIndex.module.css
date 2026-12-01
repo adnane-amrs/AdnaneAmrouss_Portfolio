@@ -1,0 +1,528 @@
+/* ---------- Skill index: the whole page is one screen that stays put ----------
+   The track (height set inline) is tall; its sticky stage is exactly one screen: room for the top bar,
+   the page's header line, the headline row, then the index area (band, wheel, notes, status).
+   Scrolling through the track only switches between the fields. */
+.section {
+  position: relative;
+}
+
+.track {
+  position: relative;
+}
+
+.stage {
+  position: sticky;
+  top: 0;
+  display: flex;
+  flex-direction: column;
+  height: 100svh;
+  padding-top: 84px; /* clears the floating top bar */
+  overflow: hidden;
+}
+
+/* ---------- Headline and description ---------- */
+.head {
+  display: grid;
+  grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr);
+  align-items: end;
+  gap: 32px;
+  padding-top: clamp(14px, 2.6vh, 28px);
+  padding-bottom: 4px;
+}
+
+.title {
+  font-family: var(--font-display);
+  font-size: clamp(30px, min(4.6vw, 6.4vh), 60px);
+  font-weight: 400;
+  letter-spacing: -0.04em;
+  line-height: 1.04;
+  text-wrap: balance;
+}
+
+/* The one word in the site's italic serif */
+.title em {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.02em;
+}
+
+.description {
+  max-width: 40ch;
+  padding-bottom: 6px;
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+/* ---------- Index area ---------- */
+.grid {
+  --band-top: max(128px, 27%);
+  --band-h: clamp(84px, 11.5vh, 116px);
+  --notes-left: 60%;
+
+  position: relative;
+  flex: 1;
+  min-height: 0;
+}
+
+/* The band: two rules across the area */
+.ruleTop,
+.ruleBottom {
+  position: absolute;
+  left: var(--gutter);
+  right: var(--gutter);
+  height: 1px;
+}
+
+.ruleTop {
+  top: var(--band-top);
+  background: var(--line-strong);
+}
+
+.ruleBottom {
+  top: calc(var(--band-top) + var(--band-h));
+  background: var(--line);
+}
+
+/* ---------- Left: the wheel ---------- */
+.wheel {
+  position: absolute;
+  top: var(--band-top);
+  left: var(--gutter);
+  width: calc(var(--notes-left) - var(--gutter) - 24px);
+  height: var(--band-h);
+}
+
+.line {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  transform-origin: 0 50%;
+}
+
+.lineButton {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--text);
+  text-align: left;
+  cursor: pointer;
+}
+
+.lineName {
+  font-family: var(--font-display);
+  font-size: clamp(34px, min(4.1vw, 7vh), 58px);
+  font-weight: 400;
+  letter-spacing: -0.04em;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.lineNumber {
+  padding-top: 0.35em;
+  font-family: var(--font-mono);
+  font-size: var(--fs-micro);
+  color: var(--faint);
+}
+
+.lineButton[data-active] .lineNumber {
+  color: var(--accent-text);
+}
+
+.lineButton:focus-visible {
+  outline: 2px solid var(--lime);
+  outline-offset: 6px;
+  border-radius: 6px;
+}
+
+/* ---------- Right: notes for the active field ---------- */
+.notesHead {
+  position: absolute;
+  top: calc(var(--band-top) - 26px);
+  left: var(--notes-left);
+  right: var(--gutter);
+  display: flex;
+  justify-content: space-between;
+  font-size: var(--fs-small);
+  letter-spacing: -0.006em;
+  color: var(--muted);
+  font-weight: 500;
+
+}
+
+.counter {
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+}
+
+.notes {
+  position: absolute;
+  top: calc(var(--band-top) + var(--band-h) + 18px);
+  left: var(--notes-left);
+  right: var(--gutter);
+  bottom: 52px;
+  overflow: hidden;
+}
+
+.intro {
+  font-size: var(--fs-body);
+  line-height: 1.55;
+  color: var(--text-2);
+}
+
+/* The focus areas as one line: shown on phones and shorter computer screens instead of the rows */
+.focusLine {
+  display: none;
+}
+
+.rows {
+  margin-top: 12px;
+  border-top: 1px solid var(--line);
+}
+
+.rows li {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 6px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: var(--fs-small);
+  color: var(--text);
+}
+
+.rowNumber {
+  font-family: var(--font-mono);
+  font-size: var(--fs-micro);
+  color: var(--faint);
+}
+
+.notesLabel {
+  display: block;
+  margin-top: 12px;
+  font-size: var(--fs-small);
+  letter-spacing: -0.006em;
+  color: var(--faint);
+  font-weight: 500;
+
+}
+
+/* Tools on one line that fades out at the edge */
+.stack {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 5px;
+  margin-top: 7px;
+  overflow: hidden;
+  mask-image: linear-gradient(to right, #000 80%, transparent);
+  -webkit-mask-image: linear-gradient(to right, #000 80%, transparent);
+}
+
+.tool {
+  flex: none;
+  padding: 4px 9px;
+  border-radius: 999px;
+  background: var(--tint-2);
+  box-shadow: inset 0 0 0 1px var(--line);
+  font-size: 13px;
+  color: var(--text-2);
+}
+
+/* Related project: a small cover and its title */
+.project {
+  display: grid;
+  grid-template-columns: 104px minmax(0, 1fr);
+  gap: 14px;
+  align-items: center;
+  margin-top: 12px;
+  padding: 7px;
+  border-radius: 14px;
+  background: var(--card);
+  box-shadow: inset 0 0 0 1px var(--line);
+  transition: background 0.25s ease;
+}
+
+.project:hover {
+  background: var(--card-2);
+}
+
+.projectVisual {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 16 / 10;
+  border-radius: 9px;
+}
+
+.projectText {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.projectText .notesLabel {
+  margin-top: 0;
+}
+
+.projectTitle {
+  overflow: hidden;
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--text);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.projectLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: var(--fs-small);
+  color: var(--muted);
+}
+
+/* ---------- Bottom: where you are ---------- */
+.status {
+  position: absolute;
+  left: var(--gutter);
+  right: var(--gutter);
+  bottom: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  font-family: var(--font-mono);
+  font-size: var(--fs-micro);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--faint);
+}
+
+.progress {
+  position: relative;
+  overflow: hidden;
+  width: 160px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--line-strong);
+}
+
+.progressFill {
+  position: absolute;
+  inset: 0;
+  background: var(--accent-text);
+  transform-origin: 0 50%;
+}
+
+/* ---------- Computers: the details sit at the bottom of the right column ----------
+   Like the reference (and the phone layout): under the band, pushed down to the bottom of the
+   screen, header first. The band's rules run the full width. */
+@media (min-width: 900px) {
+  .details {
+    position: absolute;
+    top: calc(var(--band-top) + var(--band-h) + 18px);
+    left: var(--notes-left);
+    right: var(--gutter);
+    bottom: 46px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    gap: 10px;
+    overflow: hidden;
+  }
+
+  .notesHead,
+  .notes {
+    position: static;
+    inset: auto;
+  }
+
+  .notes {
+    overflow: visible;
+  }
+
+  .rows li {
+    padding: 5px 0;
+  }
+}
+
+/* Computers under ~1100px tall: the related project card gives way so the details always fit */
+@media (min-width: 900px) and (max-height: 1100px) {
+  .project {
+    display: none;
+  }
+}
+
+/* Short laptop screens: the tools keep their chips but lose their heading */
+@media (min-width: 900px) and (max-height: 800px) {
+  .notesLabel {
+    display: none;
+  }
+
+  .stack {
+    margin-top: 2px;
+  }
+}
+
+/* The shortest laptop screens: intro and focus areas only */
+@media (min-width: 900px) and (max-height: 740px) {
+  .stack {
+    display: none;
+  }
+}
+
+/* Shorter computer screens: the focus areas on one line instead of four rows (as on phones) */
+@media (min-width: 900px) and (max-height: 980px) {
+  .rows {
+    display: none;
+  }
+
+  .focusLine {
+    display: block;
+    margin-top: 8px;
+    font-size: var(--fs-small);
+    font-weight: 500;
+    line-height: 1.45;
+    color: var(--text);
+  }
+}
+
+/* ---------- Pieces that only one layout uses ---------- */
+/* Computers: the header sits inside the screen; its wrapper adds no box of its own */
+.stageTop {
+  display: contents;
+}
+
+.mobileTop {
+  display: none;
+}
+
+/* ---------- Phones and small tablets ----------
+   The header line, headline and description come first and scroll away; then the index stays on
+   screen like on computers, with the wheel in the middle and the details at the bottom (as in the
+   reference). After the last field, the page goes on to the contact card and the footer. */
+@media (max-width: 899px) {
+  .mobileTop {
+    display: block;
+    padding-top: 72px; /* clears the floating top bar */
+  }
+
+  .mobileHead {
+    display: grid;
+    gap: 10px;
+    padding-top: 22px;
+  }
+
+  .mobileHead .title {
+    font-size: clamp(30px, 9vw, 46px);
+  }
+
+  .mobileHead .description {
+    max-width: 52ch;
+    padding-bottom: 0;
+  }
+
+  .stage {
+    padding-top: 72px;
+  }
+
+  .stageTop {
+    display: none;
+  }
+
+  /* The wheel, around a third of the way down */
+  .grid {
+    --band-top: 26%;
+    --band-h: clamp(56px, 8vh, 70px);
+  }
+
+  .ruleTop,
+  .ruleBottom {
+    right: var(--gutter);
+  }
+
+  .wheel {
+    width: calc(100% - var(--gutter) * 2);
+  }
+
+  .lineName {
+    font-size: clamp(26px, 8.2vw, 38px);
+  }
+
+  .lineNumber {
+    font-size: 11px;
+  }
+
+  /* The details, stacked at the bottom of the screen */
+  .details {
+    position: absolute;
+    left: var(--gutter);
+    right: var(--gutter);
+    bottom: 42px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .notesHead,
+  .notes {
+    position: static;
+    inset: auto;
+  }
+
+  .notesHead {
+    padding-bottom: 0;
+    border: 0;
+    font-size: var(--fs-small);
+  }
+
+  .notes {
+    overflow: visible;
+  }
+
+  .intro {
+    font-size: 15px;
+    line-height: 1.5;
+  }
+
+  .focusLine {
+    display: block;
+    margin-top: 6px;
+    font-size: var(--fs-small);
+    font-weight: 500;
+    line-height: 1.45;
+    color: var(--text);
+  }
+
+  .rows {
+    display: none;
+  }
+
+  .notesLabel {
+    margin-top: 10px;
+  }
+
+  .project {
+    grid-template-columns: 96px minmax(0, 1fr);
+    margin-top: 10px;
+  }
+
+  .status {
+    bottom: 14px;
+  }
+
+  .progress {
+    width: 96px;
+  }
+}
+
+/* Shorter phones: the related project gives way so the details stay clear of the wheel */
+@media (max-width: 899px) and (max-height: 760px) {
+  .project {
+    display: none;
+  }
+}

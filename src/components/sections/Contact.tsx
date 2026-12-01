@@ -8,6 +8,7 @@ import { Reveal } from "@/components/ui/Reveal";
 import { TransitionLink } from "@/components/ui/TransitionLink";
 import { FlipText } from "@/components/ui/FlipText";
 import { useHoverGroup } from "@/components/ui/useHoverGroup";
+import { DiagonalReveal } from "@/components/ui/DiagonalReveal";
 import styles from "./Contact.module.css";
 
 export function Contact() {
@@ -27,9 +28,13 @@ export function Contact() {
         <div className={styles.top}>
           <div className={styles.note}>
             <span className={styles.avatar}>
-              <Image src={site.avatar} alt="" fill sizes="28px" className={styles.cover} />
+              <Image src={site.avatar} alt="" fill sizes="44px" className={styles.cover} />
             </span>
-            <span>{contact.note}</span>
+            {/* Full name over the role */}
+            <span className={styles.person}>
+              <strong>{site.name}</strong>
+              <span>{t.hero.role}</span>
+            </span>
           </div>
           <span className="badge">
             <span className="badge-dot" aria-hidden />
@@ -42,7 +47,7 @@ export function Contact() {
           {/* Finishes higher than the default: at the page bottom this title can't scroll above ~55% */}
           <FlipText segments={[{ text: contact.title }]} from="#cfccc3" range={[0.95, 0.62]} />
         </h2>
-        <p className={styles.text}>{contact.text}</p>
+        <DiagonalReveal className={styles.text} text={contact.text} />
 
         <div className={styles.bottom}>
           <div className={styles.actions}>

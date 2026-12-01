@@ -9,6 +9,7 @@ import { ArrowLeft, ArrowUpRight, Check, Github } from "@/components/ui/Icons";
 import { Reveal } from "@/components/ui/Reveal";
 import { TransitionLink } from "@/components/ui/TransitionLink";
 import { useHoverGroup } from "@/components/ui/useHoverGroup";
+import { DiagonalReveal } from "@/components/ui/DiagonalReveal";
 import { ProjectVisual } from "@/components/widgets/ProjectVisual";
 import styles from "./ProjectDetail.module.css";
 
@@ -47,9 +48,9 @@ export function ProjectDetail({ slug }: { slug: string }) {
     <div className={`container ${styles.page}`}>
       {/* ---------- Intro ---------- */}
       <motion.div className={styles.topRow} {...enter(0)}>
-        <Link href="/#projects" className="btn btn-ghost">
+        <TransitionLink href="/work" className="btn btn-ghost">
           <ArrowLeft /> {page.back}
-        </Link>
+        </TransitionLink>
         <span className="label">
           {page.project} {pad(index + 1)} / {pad(items.length)}
         </span>
@@ -61,7 +62,7 @@ export function ProjectDetail({ slug }: { slug: string }) {
           <span className="chip">{details.type}</span>
         </div>
         <h1 className={styles.title}>{project.title}</h1>
-        <p className={styles.lead}>{project.description}</p>
+        <DiagonalReveal className={styles.lead} text={project.description} />
         <div className={styles.actions}>
           {project.link && (
             <a href={project.link} target="_blank" rel="noreferrer" className="btn btn-light">
@@ -94,7 +95,7 @@ export function ProjectDetail({ slug }: { slug: string }) {
         </Reveal>
         <div className={styles.overview}>
           <Reveal className={`card ${styles.context}`}>
-            <p>{details.context}</p>
+            <DiagonalReveal text={details.context} />
           </Reveal>
           <Reveal delay={0.08} className={`card card-cream ${styles.objectives}`}>
             <span className="label">{page.objectives}</span>
@@ -102,7 +103,7 @@ export function ProjectDetail({ slug }: { slug: string }) {
               {details.objectives.map((objective, i) => (
                 <li key={objective}>
                   <span className="mono">{pad(i + 1)}</span>
-                  <p>{objective}</p>
+                  <DiagonalReveal text={objective} />
                 </li>
               ))}
             </ol>
@@ -121,7 +122,7 @@ export function ProjectDetail({ slug }: { slug: string }) {
               <span className={styles.stepNum}>{pad(i + 1)}</span>
               <div>
                 <h3>{step.title}</h3>
-                <p>{step.text}</p>
+                <DiagonalReveal text={step.text} />
               </div>
             </Reveal>
           ))}

@@ -8,16 +8,22 @@ export const site = {
   website: "https://amrouss.com",
   github: "https://github.com/adnane-amrs",
   githubHandle: "adnane-amrs",
+  /** LinkedIn profile URL; while empty, the LinkedIn link is hidden. */
+  linkedin: "" as string,
   location: "Tangier, Morocco",
   photo: "/portfolio-picture.jpg",
+  /** Same portrait with a lime glow behind; the hero fades to it on hover (tap on phones). */
+  photoHover: "/portfolio-picture-lime.jpg",
   /** Small round avatars next to the name. */
-  avatar: "/portfolio-picture-green.jpg",
+  avatar: "/portfolio-picture-lime.jpg",
   /**
    * Company and school logos for the Experience and Education carousels.
    * Drop the images in public/logos/ and set `src` (e.g. "/logos/d3-soft.png");
    * while `src` is empty, the circle shows the initials instead.
    */
   logos: {
+    // My own freelance work: my initials until a logo is added
+    freelance: { src: "", initials: "AA" },
     d3soft: { src: "/D3Soft_logo.png", initials: "D3" },
     // Round GM emblem (the full mark is a thin wide band)
     gmsoft: { src: "/logos/gmsoft-emblem.png", initials: "GM" },

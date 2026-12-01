@@ -5,16 +5,18 @@ import { motion } from "framer-motion";
 import { useEffect, useState } from "react";
 import { site } from "@/content";
 import { useLanguage } from "@/providers/LanguageProvider";
-import { useScrollTo } from "@/hooks/useScrollTo";
 import { ArrowUpRight, MapPin } from "@/components/ui/Icons";
 import { TransitionLink } from "@/components/ui/TransitionLink";
 import { FlipText } from "@/components/ui/FlipText";
+import { RotatingWords } from "@/components/ui/RotatingWords";
+import { useHoverGroup } from "@/components/ui/useHoverGroup";
 import { useIntroDone } from "@/components/layout/Intro";
 import styles from "./Hero.module.css";
 
 const ease = [0.22, 1, 0.36, 1] as const;
 // Entrance offset so the cards build in while the intro curtains slide away.
 const INTRO_OFFSET = 0.35;
+
 
 const TOOLS = [
   "Python",
@@ -31,60 +33,85 @@ const TOOLS = [
   "Terraform",
 ];
 
-export function Hero() {
-  const { t } = useLanguage();
-  const { hero, stats } = t;
-  const [first, ...rest] = site.name.split(" ");
-  const last = rest.join(" ");
-  const scrollTo = useScrollTo();
-  // Hold the entrance until the intro loader starts revealing the page.
+const pad = (n: number) => String(n).padStart(2, "0");
+
+/** Entrance that waits for the intro loader to start revealing the page */
+function useEnter() {
   const ready = useIntroDone();
-  const enter = (delay: number) => ({
-    initial: { opacity: 0, y: 24 },
-    animate: ready ? { opacity: 1, y: 0 } : { opacity: 0, y: 24 },
-    transition: { duration: 0.9, delay: delay + INTRO_OFFSET, ease },
-  });
+  return {
+    ready,
+    enter: (delay: number) => ({
+      initial: { opacity: 0, y: 24 },
+      animate: ready ? { opacity: 1, y: 0 } : { opacity: 0, y: 24 },
+      transition: { duration: 0.9, delay: delay + INTRO_OFFSET, ease },
+    }),
+  };
+}
+
+/**
+ * The home page hero: the intro card (who, availability, a headline, actions) and the portrait, then the
+ * quick numbers (local time, internships, what I'm looking for, graduation) and the tools strip.
+ */
+export function Hero() {
+  const { t, locale } = useLanguage();
+  const { hero, stats } = t;
+  const { ready, enter } = useEnter();
+  // Phones have no hover: a tap on the portrait switches to the second photo and back
+  const [altPhoto, setAltPhoto] = useState(false);
 
   return (
     <section id="top" className={`container ${styles.hero}`}>
       <div className={styles.top}>
         <motion.div className={`card ${styles.intro}`} {...enter(0)}>
-          <p className={styles.eyebrow}>{hero.eyebrow}</p>
+          {/* Who: avatar, name and role, with the availability badge on the right (Sunroom) */}
+          <div className={styles.head}>
+            <div className={styles.person}>
+              <span className={styles.avatar}>
+                <Image src={site.avatar} alt="" fill sizes="48px" className={styles.cover} />
+              </span>
+              <span className={styles.personText}>
+                <strong>{site.name}</strong>
+                <span>{hero.role}</span>
+              </span>
+            </div>
+            <span className="badge">
+              <span className="badge-dot" aria-hidden />
+              {hero.available}
+            </span>
+          </div>
 
           <div>
-            {/* The name, very large; 3D flip plays once on load (it is already on screen) */}
-            <h1 className={styles.name}>
-              <span className={styles.nameLine}>
-                <FlipText segments={[{ text: first }]} trigger="load" play={ready} delay={0.2 + INTRO_OFFSET} duration={1.2} />
+            {/* The statement, large: the start flips in once on load, then its ending changes every
+                few seconds (models, pipelines, dashboards, decisions). Screen readers get one sentence. */}
+            <h1 className={styles.headline} aria-label={`${hero.headline} ${hero.headlineEndings[0]}`}>
+              <span aria-hidden>
+                <FlipText segments={[{ text: hero.headline }]} trigger="load" play={ready} delay={0.2 + INTRO_OFFSET} duration={1.1} />
               </span>
-              <span className={styles.nameLine}>
-                <FlipText segments={[{ text: last }]} trigger="load" play={ready} delay={0.4 + INTRO_OFFSET} duration={1.3} />
-              </span>
+              <RotatingWords phrases={hero.headlineEndings} play={ready} delay={0.75 + INTRO_OFFSET} className={styles.headlineEnd} />
             </h1>
-            <motion.p className={styles.status} {...enter(0.4)}>
-              <span className={styles.dot} aria-hidden />
-              <strong>{hero.available}</strong>
-              {/* On phones the location takes its own line, so the separator dot hides there */}
-              <span className={styles.statusSep} aria-hidden>
-                ·
-              </span>
-              <span className={styles.statusWhere}>{hero.remote}</span>
-            </motion.p>
-            <motion.p className={styles.bio} {...enter(0.48)}>
+            <motion.p className={styles.bio} {...enter(0.4)}>
               {hero.bio}
             </motion.p>
-            <motion.div className={styles.actions} {...enter(0.56)}>
+            <motion.p className={styles.where} {...enter(0.46)}>
+              <MapPin /> {hero.remote}
+            </motion.p>
+            <motion.div className={styles.actions} {...enter(0.52)}>
               <TransitionLink href="/contact" className="btn btn-light">
                 {hero.cta} <ArrowUpRight />
               </TransitionLink>
-              <button type="button" className="btn btn-ghost" onClick={() => scrollTo("projects")}>
+              <TransitionLink href="/work" className="btn btn-ghost">
                 {hero.secondary}
-              </button>
+              </TransitionLink>
             </motion.div>
           </div>
         </motion.div>
 
-        <motion.div className={`card ${styles.portrait}`} {...enter(0.08)}>
+        <motion.div
+          className={`card ${styles.portrait}`}
+          data-alt={altPhoto || undefined}
+          onPointerUp={(e) => e.pointerType !== "mouse" && setAltPhoto((v) => !v)}
+          {...enter(0.08)}
+        >
           <Image
             src={site.photo}
             alt={site.name}
@@ -92,6 +119,15 @@ export function Hero() {
             priority
             sizes="(max-width: 860px) 100vw, 400px"
             className={`${styles.cover} ${styles.photo}`}
+          />
+          {/* The second photo (lime glow) on top, faded in on hover */}
+          <Image
+            src={site.photoHover}
+            alt=""
+            aria-hidden
+            fill
+            sizes="(max-width: 860px) 100vw, 400px"
+            className={`${styles.cover} ${styles.photo} ${styles.photoAlt}`}
           />
           <span className={styles.locationChip}>
             <MapPin /> {hero.location}
@@ -142,6 +178,71 @@ export function Hero() {
           </div>
         </div>
       </motion.div>
+
+      {/* Thin info bar closing the hero */}
+      <motion.div className={styles.infoBar} {...enter(0.48)}>
+        <span>
+          © {new Date().getFullYear()} {site.name}
+        </span>
+        <span className={styles.infoMiddle}>{t.footer.tagline}</span>
+        {/* Profiles, reachable from the first screen */}
+        <span className={styles.social}>
+          {[
+            { href: site.github, label: "GitHub" },
+            { href: site.linkedin, label: "LinkedIn" },
+            { href: site.cv[locale], label: t.contact.channels.cv },
+            { href: `mailto:${site.email}`, label: t.contact.channels.email },
+          ]
+            .filter((link) => link.href)
+            .map((link) => (
+              <a
+                key={link.label}
+                href={link.href}
+                {...(link.href.startsWith("mailto:") ? {} : { target: "_blank", rel: "noopener noreferrer" })}
+                className={styles.socialLink}
+              >
+                {link.label} <ArrowUpRight size={11} />
+              </a>
+            ))}
+        </span>
+      </motion.div>
+    </section>
+  );
+}
+
+/**
+ * "Selected work" row on the About page: one link per project (number, short name, category);
+ * a card glides to the hovered one. Appears as it scrolls into view.
+ */
+export function SelectedWork() {
+  const { t } = useLanguage();
+  const { projects } = t;
+  const jump = useHoverGroup();
+
+  return (
+    <section className={`container ${styles.workRowSection}`}>
+      <motion.nav
+        className={`card ${styles.jump}`}
+        aria-label={t.sections.work}
+        initial={{ opacity: 0, y: 24 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, margin: "0px 0px -10% 0px" }}
+        transition={{ duration: 0.9, ease }}
+      >
+        <span className={`label ${styles.jumpLabel}`}>{t.sections.work}</span>
+        <ul className={styles.jumpList} {...jump.group}>
+          {projects.items.map((project, i) => (
+            <li key={project.slug} className="hover-item" {...jump.item(project.slug)}>
+              {jump.highlight(project.slug, styles.jumpHighlight)}
+              <TransitionLink href={`/projects/${project.slug}`} className={styles.jumpLink} data-cursor="view">
+                <span className={styles.jumpIndex}>{pad(i + 1)}</span>
+                <span className={styles.jumpName}>{project.short ?? project.title.split(":")[0]}</span>
+                <span className={styles.jumpCategory}>{project.category}</span>
+              </TransitionLink>
+            </li>
+          ))}
+        </ul>
+      </motion.nav>
     </section>
   );
 }

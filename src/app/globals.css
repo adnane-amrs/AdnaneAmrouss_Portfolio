@@ -45,10 +45,23 @@
   --dock-text-active: #ffffff;
   --dock-pill: rgba(255, 255, 255, 0.13);
 
-  --container: 1000px;
+  /* Type scale (from the Sunroom template); the large sizes ease down on small screens */
+  --fs-display: clamp(40px, 6vw, 60px);
+  --fs-title: clamp(32px, 4.4vw, 44px);
+  --fs-stat: clamp(34px, 4.6vw, 46px);
+  --fs-lead: clamp(22px, 3vw, 30px);
+  --fs-h3: clamp(21px, 2.6vw, 26px);
+  --fs-h4: 20px;
+  --fs-intro: 18px;
+  --fs-body: 16px;
+  --fs-button: 15px;
+  --fs-small: 14px;
+  --fs-micro: 12px; /* mono details: counters, dates, numbers */
+
+  --container: 1120px;
   --gutter: 16px;
-  --gap: 10px;
-  --radius: 22px;
+  --gap: 16px;
+  --radius: 32px;
   --radius-sm: 14px;
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
 
@@ -61,6 +74,14 @@
 @media (min-width: 768px) {
   :root {
     --gutter: 24px;
+  }
+}
+
+/* Phones: slightly smaller corners and gaps so the cards keep their room */
+@media (max-width: 640px) {
+  :root {
+    --gap: 12px;
+    --radius: 26px;
   }
 }
 
@@ -87,11 +108,13 @@
   --cream-muted: #a6a49e;
   --cream-line: rgba(255, 255, 255, 0.12);
 
-  /* Lime stays for dots and fills; text and tints use a deeper green that reads on white */
-  --accent-bg: rgba(122, 156, 31, 0.12);
-  --accent-bg-strong: rgba(122, 156, 31, 0.18);
-  --accent-line: rgba(122, 156, 31, 0.35);
-  --accent-text: #4d6b10;
+  /* Pale lime disappears on white: the light theme uses a clear leaf green for dots and fills,
+     and a deeper green of the same hue for text and tints */
+  --lime: #2fa84f;
+  --accent-bg: rgba(47, 168, 79, 0.12);
+  --accent-bg-strong: rgba(47, 168, 79, 0.18);
+  --accent-line: rgba(47, 168, 79, 0.4);
+  --accent-text: #1e7a3a;
 
   --tint-1: rgba(0, 0, 0, 0.03);
   --tint-2: rgba(0, 0, 0, 0.05);
@@ -131,7 +154,7 @@ body {
   background: var(--bg);
   color: var(--text);
   font-family: var(--font-sans);
-  font-size: 14px;
+  font-size: var(--fs-body);
   line-height: 1.55;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -212,16 +235,16 @@ ol {
 
 .section-head h2 {
   font-family: var(--font-display);
-  font-size: clamp(26px, 3.2vw, 30px);
+  font-size: var(--fs-title);
   font-weight: 400;
-  letter-spacing: -0.03em;
-  line-height: 1.1;
+  letter-spacing: -0.035em;
+  line-height: 1.06;
 }
 
 .section-head p {
-  max-width: 290px;
+  max-width: 340px;
   color: var(--muted);
-  font-size: 12.5px;
+  font-size: var(--fs-small);
   line-height: 1.6;
 }
 
@@ -237,14 +260,53 @@ ol {
   }
 }
 
-/* ---------- Cards ---------- */
+/* ---------- Inner pages (Work, About, Experience, Skills) ---------- */
+/* Room under the floating top bar, then the page's header line */
+.page {
+  padding-top: 84px;
+}
+
+.page-intro {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 6px 8px 12px;
+  border-bottom: 1px solid var(--line);
+  font-family: var(--font-mono);
+  font-size: var(--fs-micro);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--faint);
+}
+
+.page-intro-number {
+  color: var(--accent-text);
+}
+
+/* The first section sits closer to the header line than sections further down */
+.page-intro-wrap + .section {
+  padding-top: 48px;
+}
+
+@media (max-width: 640px) {
+  .page {
+    padding-top: 72px;
+  }
+
+  .page-intro > :last-child {
+    display: none;
+  }
+
+  .page-intro-wrap + .section {
+    padding-top: 36px;
+  }
+}
+
+/* ---------- Cards (Sunroom): flat panels, large round corners, no outline ---------- */
 .card {
   position: relative;
   background: var(--card);
   border-radius: var(--radius);
-  box-shadow:
-    inset 0 0 0 1px var(--line),
-    inset 0 1px 0 var(--tint-1);
 }
 
 .card-cream {
@@ -253,10 +315,12 @@ ol {
   box-shadow: none;
 }
 
+/* Labels: Inter 14px, medium, grey (Sunroom) */
 .label {
-  font-size: 11.5px;
-  color: var(--faint);
-  letter-spacing: 0.005em;
+  font-size: var(--fs-small);
+  font-weight: 500;
+  color: var(--muted);
+  letter-spacing: -0.006em;
 }
 
 .card-cream .label {
@@ -281,7 +345,7 @@ ol {
   height: 34px;
   padding: 0 15px;
   border-radius: 999px;
-  font-size: 12.5px;
+  font-size: var(--fs-button);
   font-weight: 500;
   letter-spacing: -0.005em;
   white-space: nowrap;
@@ -346,7 +410,7 @@ ol {
 .btn-lg {
   height: 42px;
   padding: 0 20px;
-  font-size: 13.5px;
+  font-size: 16px;
 }
 
 /* ---------- Chips & badges ---------- */
@@ -359,7 +423,7 @@ ol {
   border-radius: 999px;
   background: var(--tint-2);
   color: var(--text-2);
-  font-size: 11px;
+  font-size: 13px;
   font-weight: 500;
   white-space: nowrap;
   transition:
@@ -381,7 +445,7 @@ ol {
   border-radius: 999px;
   background: var(--accent-bg);
   color: var(--accent-text);
-  font-size: 11px;
+  font-size: 13px;
   font-weight: 500;
   white-space: nowrap;
 }
@@ -414,14 +478,14 @@ ol {
   background: #7a9c1f;
 }
 
-/* In the light theme the accent card is dark, so the bright lime reads again */
+/* In the light theme the accent card is dark: the green dot stays */
 :root[data-theme="light"] .card-cream .badge-dot,
 :root[data-theme="light"] .card-cream .badge-dot::after {
   background: var(--lime);
 }
 
 :root[data-theme="light"] ::selection {
-  background: rgba(198, 243, 106, 0.6);
+  background: rgba(47, 168, 79, 0.22);
   color: #121212;
 }
 

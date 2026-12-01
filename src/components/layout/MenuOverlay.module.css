@@ -54,7 +54,7 @@
 
 .label {
   font-family: var(--font-display);
-  font-size: clamp(42px, 7.4vw, 88px);
+  font-size: clamp(40px, 6.4vw, 64px);
   font-weight: 400;
   letter-spacing: -0.04em;
   line-height: 1.04;
@@ -66,8 +66,15 @@
   width: 9px;
   height: 9px;
   border-radius: 50%;
+  /* the menu sits on the cream colour: pale lime would vanish, so a deeper olive (as on cream cards) */
+  background: #7a9c1f;
+  box-shadow: 0 0 0 4px rgba(122, 156, 31, 0.2);
+}
+
+/* Light theme: the menu is dark, so the theme's green reads well */
+:global(html[data-theme="light"]) .here {
   background: var(--lime);
-  box-shadow: 0 0 0 4px rgba(198, 243, 106, 0.25);
+  box-shadow: 0 0 0 4px var(--accent-bg-strong);
 }
 
 /* Hovering one section dims the others (mouse only) */
@@ -96,7 +103,7 @@
   gap: 12px 24px;
   padding-top: 16px;
   border-top: 1px solid var(--cream-line);
-  font-size: 13px;
+  font-size: var(--fs-small);
 }
 
 .copy {

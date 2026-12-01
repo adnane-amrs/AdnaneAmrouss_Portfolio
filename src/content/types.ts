@@ -60,6 +60,8 @@ export type ProjectVisualKind =
 export interface Project {
   /** URL segment of the detail page: /projects/<slug>. Must be identical in every language. */
   slug: string;
+  /** Short name for tight spots (the project row on the home page) */
+  short?: string;
   visual: ProjectVisualKind;
   /**
    * Images in /public/projects/<slug>/, cover first. One image: a background behind the mockup
@@ -122,6 +124,8 @@ export interface Dictionary {
     home: string;
     links: NavLink[];
     cta: string;
+    /** Contact button in the top bar (computers) */
+    talk: string;
     menu: string;
     close: string;
     language: string;
@@ -139,6 +143,10 @@ export interface Dictionary {
     available: string;
     /** Shown on the status line after "available". */
     remote: string;
+    /** The big statement in the hero card: a fixed start ("From raw data to")... */
+    headline: string;
+    /** ...and the endings that take turns after it (the first one is the default). */
+    headlineEndings: string[];
     /** One short line on what I do. */
     bio: string;
     cta: string;
@@ -190,6 +198,8 @@ export interface Dictionary {
     all: string;
     related: string;
     labels: { does: string; focus: string; stack: string; viewProject: string };
+    /** Scroll-driven index: headline in three parts (the middle one in italics), a short description, "of" in "01 of 06" */
+    index: { title: [string, string, string]; description: string; of: string };
     items: SkillItem[];
   };
   projects: {

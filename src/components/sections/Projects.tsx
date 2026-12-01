@@ -6,6 +6,7 @@ import { site, type Project } from "@/content";
 import { useLanguage } from "@/providers/LanguageProvider";
 import { ArrowUpRight, Github } from "@/components/ui/Icons";
 import { Reveal } from "@/components/ui/Reveal";
+import { DiagonalReveal } from "@/components/ui/DiagonalReveal";
 import { ProjectVisual } from "@/components/widgets/ProjectVisual";
 import styles from "./Projects.module.css";
 
@@ -22,7 +23,7 @@ export function Projects() {
     <section id="projects" className="container section">
       <Reveal className="section-head">
         <h2>{t.sections.work}</h2>
-        <p>{t.sections.workIntro}</p>
+        <DiagonalReveal text={t.sections.workIntro} />
       </Reveal>
 
       <div className={styles.list}>

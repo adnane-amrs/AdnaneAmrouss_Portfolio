@@ -11,13 +11,14 @@ export const fr: Dictionary = {
   nav: {
     home: "Accueil",
     links: [
-      { id: "projects", label: "Projets" },
       { id: "about", label: "Profil" },
+      { id: "projects", label: "Projets" },
       { id: "experience", label: "Expérience" },
       { id: "skills", label: "Compétences" },
       { id: "contact", label: "Contact" },
     ],
     cta: "CV",
+    talk: "Discutons",
     menu: "Menu",
     close: "Fermer",
     language: "Switch to English",
@@ -35,6 +36,8 @@ export const fr: Dictionary = {
     role: "Data Scientist & Ingénieur, Maroc",
     available: "Disponible",
     remote: "Sur site partout au Maroc ou à distance",
+    headline: "Des données brutes aux",
+    headlineEndings: ["modèles en production.", "pipelines robustes.", "tableaux de bord utiles.", "décisions fiables."],
     bio: "Je construis des pipelines de données et les modèles de machine learning qui tournent dessus, avec un parcours en génie logiciel.",
     cta: "Me contacter",
     secondary: "Voir les projets",
@@ -98,6 +101,11 @@ export const fr: Dictionary = {
     all: "Tout",
     related: "Projet associé",
     labels: { does: "Ce que je fais", focus: "Axes", stack: "Outils utilisés", viewProject: "Voir le projet" },
+    index: {
+      title: ["Six domaines,", "une", "même façon de travailler."],
+      description: "Du pipeline qui fait entrer les données au modèle qui en apprend, jusqu'à l'application ou au tableau de bord qui les exploite : six domaines dans lesquels je travaille, avec les outils sur lesquels je m'appuie pour chacun.",
+      of: "sur",
+    },
     items: [
       {
         name: "Ingénierie data",
@@ -200,8 +208,21 @@ export const fr: Dictionary = {
   experience: {
     label: "Mon parcours professionnel",
     columns: ["Période", "Poste", "Réalisations"],
-    latest: "Récent",
+    latest: "En cours",
     items: [
+      {
+        role: "Data Engineer freelance",
+        company: "Freelance",
+        logo: site.logos.freelance,
+        period: "2026 – Aujourd'hui",
+        location: "À distance",
+        tags: ["Python", "SQL", "ETL / ELT", "Modélisation"],
+        points: [
+          "Conception et automatisation de pipelines de données pour des clients, du cadrage du besoin à la livraison.",
+          "Nettoyage, tests et modélisation des données clients en tables fiables, prêtes pour l'analyse.",
+          "Missions entièrement à distance, avec un suivi clair à chaque étape.",
+        ],
+      },
       {
         role: "Stagiaire Ingénieur Machine Learning",
         company: "D3 Soft",

@@ -1,0 +1,50 @@
+/* EN | FR switch: two small buttons in a hairline capsule, a pill slides under the active one */
+.lang {
+  display: inline-flex;
+  align-items: center;
+  height: 32px;
+  padding: 2px;
+  border-radius: 999px;
+  box-shadow: inset 0 0 0 1px var(--line-strong);
+}
+
+.option {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-width: 34px;
+  height: 100%;
+  padding: 0 8px;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  color: var(--dock-text);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  transition: color 0.25s ease;
+}
+
+.option:hover,
+.active {
+  color: var(--dock-text-active);
+}
+
+.option:focus-visible {
+  outline: 2px solid var(--lime);
+  outline-offset: -2px;
+}
+
+.pill {
+  position: absolute;
+  inset: 0;
+  border-radius: 999px;
+  background: var(--dock-pill);
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+
+.label {
+  position: relative;
+}

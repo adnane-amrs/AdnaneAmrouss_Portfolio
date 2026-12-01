@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { en } from "@/content/en";
-import { Dock } from "@/components/layout/Dock";
 import { Footer } from "@/components/layout/Footer";
 import { ContactForm } from "@/components/contact/ContactForm";
 
@@ -17,7 +16,6 @@ export default function ContactPage() {
         <ContactForm />
       </main>
       <Footer />
-      <Dock current="contact" />
     </>
   );
 }

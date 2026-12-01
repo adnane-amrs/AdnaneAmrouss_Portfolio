@@ -6,6 +6,7 @@ import { SmoothScroll } from "@/providers/SmoothScroll";
 import { PageTransitionProvider } from "@/providers/PageTransition";
 import { IntroProvider } from "@/components/layout/Intro";
 import { Cursor } from "@/components/layout/Cursor";
+import { Dock } from "@/components/layout/Dock";
 import { en } from "@/content/en";
 import { site } from "@/content/site";
 import "./globals.css";
@@ -116,7 +117,12 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <LanguageProvider>
           <SmoothScroll>
             <PageTransitionProvider>
-              <IntroProvider>{children}</IntroProvider>
+              <IntroProvider>
+                {children}
+                {/* The top bar lives here, not in each page, so it stays put while pages change
+                    (and its current-page pill can glide from link to link) */}
+                <Dock />
+              </IntroProvider>
             </PageTransitionProvider>
           </SmoothScroll>
         </LanguageProvider>

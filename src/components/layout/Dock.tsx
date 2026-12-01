@@ -5,9 +5,15 @@ import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { site } from "@/content";
 import { useLanguage } from "@/providers/LanguageProvider";
-import { useScrollTo } from "@/hooks/useScrollTo";
+import { useLenis } from "lenis/react";
+import { usePageTransition } from "@/providers/PageTransition";
+import { navIdFor, ROUTES } from "./routes";
 import { useIntroDone } from "./Intro";
 import { Briefcase, Grid, Home, Layers, Mail, User } from "@/components/ui/Icons";
+import { useHoverGroup } from "@/components/ui/useHoverGroup";
+import { ArrowUpRight } from "@/components/ui/Icons";
+import { TransitionLink } from "@/components/ui/TransitionLink";
+import { LanguageSwitch } from "./LanguageSwitch";
 import { MenuOverlay } from "./MenuOverlay";
 import { ThemeToggle } from "./ThemeToggle";
 import styles from "./layout.module.css";
@@ -22,26 +28,31 @@ const icons: Record<string, React.ReactNode> = {
 };
 
 const spring = { type: "spring", bounce: 0.16, duration: 0.5 } as const;
-// Time for the menu overlay to close before the page scrolls to the chosen section
-const CLOSE_MS = 650;
+// Head start for the menu overlay to begin closing before the page change starts
+const CLOSE_MS = 280;
 // How long the page must stay still before the small pill grows back into the full bar
 const IDLE_MS = 450;
 // The bar's right group never gets narrower than the menu button and its spacing (see .barEnd)
 const END_MIN = 44;
 
 /**
- * Floating top bar: theme switch and name on the left, the current section in the middle, and
- * a round button on the right that opens the full-screen menu (MenuOverlay). The
- * current section follows the scroll position on the home page; elsewhere `current` sets it.
- * While the visitor scrolls down, the bar shrinks into a small pill (section + "···") and it
+ * Floating top bar: theme switch and name on the left, the current page in the middle, and
+ * a round button on the right that opens the full-screen menu (MenuOverlay). Every menu item is
+ * its own page (see routes.ts); changing page plays the site's page transition.
+ * While the visitor scrolls down, the bar shrinks into a small pill (page + "···") and it
  * grows back once the scrolling stops.
  */
-export function Dock({ current }: { current?: string }) {
+export function Dock() {
   const { t } = useLanguage();
-  const scrollTo = useScrollTo();
+  const go = usePageTransition();
+  const lenis = useLenis();
   const pathname = usePathname();
   const introDone = useIntroDone();
-  const [active, setActive] = useState(current ?? "top");
+  // The clicked page is marked right away (its pill glides there while the page transition runs)
+  const [pending, setPending] = useState<string | null>(null);
+  useEffect(() => setPending(null), [pathname]);
+  const active = pending ?? navIdFor(pathname);
+  const linkHover = useHoverGroup();
   const [open, setOpen] = useState(false);
   const [origin, setOrigin] = useState({ x: 0, y: 0 });
   const [scrolling, setScrolling] = useState(false);
@@ -67,32 +78,6 @@ export function Dock({ current }: { current?: string }) {
     measure();
     document.fonts?.ready.then(measure);
   }, [activeLabel]);
-
-  // Follow the section in view.
-  useEffect(() => {
-    if (pathname !== "/") {
-      setActive(current ?? "top");
-      return;
-    }
-    const ids = ["top", ...t.nav.links.map((link) => link.id)];
-    const update = () => {
-      const line = window.innerHeight * 0.4;
-      let next = "top";
-      for (const id of ids) {
-        const el = document.getElementById(id);
-        if (el && el.getBoundingClientRect().top <= line) next = id;
-      }
-      const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
-      setActive(atBottom ? ids[ids.length - 1] : next);
-    };
-    update();
-    window.addEventListener("scroll", update, { passive: true });
-    window.addEventListener("resize", update);
-    return () => {
-      window.removeEventListener("scroll", update);
-      window.removeEventListener("resize", update);
-    };
-  }, [pathname, current, t]);
 
   useEffect(() => () => window.clearTimeout(navTimer.current), []);
 
@@ -149,13 +134,19 @@ export function Dock({ current }: { current?: string }) {
     menuButton.current?.focus({ preventScroll: true }); // back to the button that opened it
   }, []);
 
+  // Go to a page; on the page already open, glide back to its top instead
   const scrollToSection = (id: string) => {
-    // The contact page *is* the contact item: scroll up instead of leaving for the home page.
-    if (pathname === "/contact" && id === "contact") scrollTo("top");
-    else scrollTo(id === "top" ? "home" : id);
+    const href = ROUTES[id] ?? "/";
+    if (href === pathname) {
+      if (lenis) lenis.scrollTo(0, { duration: 1.2 });
+      else window.scrollTo({ top: 0, behavior: "smooth" });
+    } else {
+      setPending(id);
+      go(href);
+    }
   };
 
-  // From the overlay: close it first, then scroll once the page can move again
+  // From the overlay: let it start closing, then change page (the transition covers the rest)
   const navigate = (id: string) => {
     setOpen(false);
     window.clearTimeout(navTimer.current);
@@ -178,11 +169,16 @@ export function Dock({ current }: { current?: string }) {
           width: reduce ? { duration: 0 } : { type: "spring", bounce: 0.18, duration: 0.6 },
         }}
       >
-        {/* Left: theme switch and name (back to the top) */}
+        {/* Left: theme switch and my local time in Tangier (back to the top) */}
         <div className={styles.barStart}>
           <ThemeToggle />
-          <button type="button" className={styles.barName} onClick={() => scrollToSection("top")}>
-            {site.name}
+          <button
+            type="button"
+            className={styles.barName}
+            onClick={() => scrollToSection("top")}
+            aria-label={`${site.name} · ${t.hero.location}`}
+          >
+            <BarClock city={t.hero.location.split(",")[0]} />
           </button>
         </div>
 
@@ -234,8 +230,42 @@ export function Dock({ current }: { current?: string }) {
           </span>
         </button>
 
-        {/* Right: the round menu button; its two lines turn into a cross while open */}
+        {/* Computers: Home and every page as a link, a pill on the current one (glides when switching) */}
+        <ul className={styles.barLinks} {...linkHover.group}>
+          {[{ id: "top", label: t.nav.home }, ...t.nav.links].map((link) => {
+            const isActive = link.id === activeId;
+            return (
+              <li key={link.id} className="hover-item" {...linkHover.item(link.id)}>
+                {linkHover.highlight(link.id, styles.barLinkHover)}
+                {isActive && <motion.span layoutId="bar-active-page" className={styles.barLinkActive} transition={spring} />}
+                <a
+                  href={ROUTES[link.id]}
+                  className={styles.barLink}
+                  data-active={isActive || undefined}
+                  aria-current={isActive ? "page" : undefined}
+                  onClick={(e) => {
+                    // keep new-tab / middle-click; a normal click plays the page transition
+                    if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+                    e.preventDefault();
+                    scrollToSection(link.id);
+                  }}
+                >
+                  {link.label}
+                </a>
+              </li>
+            );
+          })}
+        </ul>
+
+        {/* Right. Computers: language switch and the contact button. Phones, tablets and the small
+            scrolling pill: the round menu button (its two lines turn into a cross while open) */}
         <div className={styles.barEnd}>
+          <div className={styles.barActions}>
+            <LanguageSwitch tone="dark" />
+            <TransitionLink href="/contact" className={`btn btn-light ${styles.barTalk}`}>
+              {t.nav.talk} <ArrowUpRight />
+            </TransitionLink>
+          </div>
           <button
             ref={menuButton}
             type="button"
@@ -285,5 +315,25 @@ export function Dock({ current }: { current?: string }) {
 
       <MenuOverlay open={open} origin={origin} items={items} activeId={activeId} onNavigate={navigate} onClose={closeMenu} />
     </>
+  );
+}
+
+/** Green "online" dot, the city and Morocco's time (HH:MM), updated every 20 seconds */
+function BarClock({ city }: { city: string }) {
+  const [time, setTime] = useState("");
+  useEffect(() => {
+    const fmt = new Intl.DateTimeFormat("en-GB", { timeZone: "Africa/Casablanca", hour: "2-digit", minute: "2-digit", hourCycle: "h23" });
+    const tick = () => setTime(fmt.format(new Date()));
+    tick();
+    const id = window.setInterval(tick, 20_000);
+    return () => window.clearInterval(id);
+  }, []);
+  return (
+    <span className={styles.barClock} aria-hidden>
+      <span className={styles.barClockDot} />
+      <span>{city}</span>
+      <span className={styles.barClockSep}>·</span>
+      <span className={styles.barClockTime}>{time || "--:--"}</span>
+    </span>
   );
 }

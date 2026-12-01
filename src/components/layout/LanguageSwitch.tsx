@@ -3,25 +3,26 @@
 import { motion } from "framer-motion";
 import { locales } from "@/content";
 import { useLanguage } from "@/providers/LanguageProvider";
-import styles from "./layout.module.css";
+import styles from "./LanguageSwitch.module.css";
 
-export function LanguageSwitch({ tone = "light" }: { tone?: "light" | "dark" }) {
+/** EN | FR switch; the pill slides to the chosen language. `tone` keeps the pill animations of two switches apart. */
+export function LanguageSwitch({ tone = "light", className = "" }: { tone?: "light" | "dark"; className?: string }) {
   const { locale, setLocale } = useLanguage();
 
   return (
-    <div className={`${styles.lang} ${tone === "dark" ? styles.langDark : ""}`} role="group" aria-label="Language">
+    <div className={`${styles.lang} ${className}`} role="group" aria-label="Language">
       {locales.map((code) => (
         <button
           key={code}
           type="button"
           onClick={() => setLocale(code)}
           aria-pressed={locale === code}
-          className={locale === code ? styles.langActive : ""}
+          className={`${styles.option} ${locale === code ? styles.active : ""}`}
         >
           {locale === code && (
-            <motion.span layoutId={`lang-pill-${tone}`} className={styles.langPill} transition={{ type: "spring", bounce: 0.2, duration: 0.5 }} />
+            <motion.span layoutId={`lang-pill-${tone}`} className={styles.pill} transition={{ type: "spring", bounce: 0.2, duration: 0.5 }} />
           )}
-          <span className={styles.langLabel}>{code.toUpperCase()}</span>
+          <span className={styles.label}>{code.toUpperCase()}</span>
         </button>
       ))}
     </div>

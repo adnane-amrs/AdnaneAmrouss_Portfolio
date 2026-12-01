@@ -3,7 +3,8 @@ import type { Logo } from "@/content";
 import styles from "./OrgLogo.module.css";
 
 /** Company or school logo in a white circle (initials until a logo file is set). */
-export function OrgLogo({ logo, fallback, size = 44 }: { logo?: Logo; fallback: string; size?: number }) {
+/** `eager`: load the image straight away (for logos that appear on hover, so they are ready). */
+export function OrgLogo({ logo, fallback, size = 44, eager = false }: { logo?: Logo; fallback: string; size?: number; eager?: boolean }) {
   return (
     <span className={styles.logo} style={{ width: size, height: size }} aria-hidden>
       {logo?.src ? (
@@ -12,6 +13,7 @@ export function OrgLogo({ logo, fallback, size = 44 }: { logo?: Logo; fallback: 
           alt=""
           fill
           sizes={`${size * 2}px`}
+          loading={eager ? "eager" : undefined}
           className={logo.fit === "cover" ? styles.cover : styles.contain}
         />
       ) : (

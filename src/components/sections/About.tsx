@@ -3,6 +3,7 @@
 import { useLanguage } from "@/providers/LanguageProvider";
 import { Reveal } from "@/components/ui/Reveal";
 import { FlipText } from "@/components/ui/FlipText";
+import { DiagonalReveal } from "@/components/ui/DiagonalReveal";
 import { useHoverGroup } from "@/components/ui/useHoverGroup";
 import styles from "./About.module.css";
 
@@ -26,8 +27,9 @@ export function About() {
         </Reveal>
 
         <Reveal delay={0.06} className={styles.body}>
+          {/* The story lights up word by word, in a diagonal sweep, as it scrolls through */}
           {about.paragraphs.map((p) => (
-            <p key={p}>{p}</p>
+            <DiagonalReveal key={p} text={p} />
           ))}
 
           <dl className={styles.facts} {...hover.group}>
@@ -54,7 +56,7 @@ export function About() {
             {principleHover.highlight(p.title, styles.principleHighlight)}
             <span className={styles.principleNumber}>{pad(i + 1)}</span>
             <h3 className={styles.principleTitle}>{p.title}</h3>
-            <p className={styles.principleText}>{p.text}</p>
+            <DiagonalReveal className={styles.principleText} text={p.text} />
           </Reveal>
         ))}
       </div>

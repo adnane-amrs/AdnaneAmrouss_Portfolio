@@ -17,9 +17,8 @@
   background: var(--dock-bg);
   backdrop-filter: blur(18px) saturate(1.5);
   -webkit-backdrop-filter: blur(18px) saturate(1.5);
+  /* no outline (like the cards): only the soft shadow lifts it off the page */
   box-shadow:
-    inset 0 0 0 1px var(--line-strong),
-    inset 0 1px 0 var(--tint-2),
     0 12px 32px var(--shadow),
     0 2px 6px var(--shadow-soft);
 }
@@ -58,11 +57,37 @@
   background: none;
   color: var(--text);
   font: inherit;
-  font-size: 13.5px;
+  font-size: 15px;
   font-weight: 500;
   letter-spacing: -0.01em;
   white-space: nowrap;
   cursor: pointer;
+}
+
+/* My local time in Tangier, in place of the name: ● Tangier · 10:24 */
+.barClock {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: var(--fs-small);
+}
+
+.barClockDot {
+  position: relative;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--lime);
+  box-shadow: 0 0 0 3px var(--accent-bg);
+}
+
+.barClockSep {
+  color: var(--muted);
+}
+
+.barClockTime {
+  font-variant-numeric: tabular-nums;
+  color: var(--text-2);
 }
 
 /* Middle: the section in view */
@@ -80,7 +105,7 @@
   box-shadow: inset 0 0 0 1px var(--line);
   color: var(--dock-text-active);
   font: inherit;
-  font-size: 13px;
+  font-size: var(--fs-small);
   font-weight: 500;
   cursor: pointer;
   transition: opacity 0.3s ease;
@@ -241,6 +266,108 @@
   }
 }
 
+/* ---------- Page links in the bar (computers) ---------- */
+.barLinks {
+  display: none;
+}
+
+@media (min-width: 900px) {
+  /* Full bar: the links replace the single current-page pill */
+  .bar:not([data-compact]) .barLinks {
+    display: flex;
+    flex: none;
+    align-items: center;
+    gap: 2px;
+  }
+
+  .bar:not([data-compact]) .barSection {
+    position: absolute;
+    left: 50%;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  /* ...and the language switch + contact button replace the menu button */
+  .bar:not([data-compact]) .barActions {
+    display: flex;
+  }
+
+  .bar:not([data-compact]) .barMenuButton {
+    display: none;
+  }
+}
+
+.barActions {
+  display: none;
+  align-items: center;
+  gap: 8px;
+}
+
+.barTalk {
+  height: 36px;
+  padding: 0 14px 0 16px;
+  font-size: var(--fs-small);
+  white-space: nowrap;
+}
+
+/* Narrower computers: tighter links so the longer French labels keep clear of the buttons */
+@media (min-width: 900px) and (max-width: 1100px) {
+  .barLinks .barLink {
+    padding: 8px 9px;
+  }
+
+  .barTalk {
+    padding: 0 12px 0 14px;
+  }
+}
+
+/* Smallest computers (with Home added): tighter still, so "Contact" keeps clear of EN | FR */
+@media (min-width: 900px) and (max-width: 1000px) {
+  .barLinks .barLink {
+    padding: 8px 7px;
+    font-size: 13px;
+  }
+}
+
+.barLink {
+  display: block;
+  padding: 8px 14px;
+  color: var(--dock-text);
+  font-size: var(--fs-small);
+  font-weight: 500;
+  letter-spacing: -0.005em;
+  white-space: nowrap;
+  transition: color 0.25s ease;
+}
+
+.barLink:hover,
+.barLink[data-active] {
+  color: var(--dock-text-active);
+}
+
+.barLink:focus-visible {
+  outline: 2px solid var(--lime);
+  outline-offset: -2px;
+  border-radius: 999px;
+}
+
+/* The pill on the current page */
+.barLinkActive {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: 999px;
+  background: var(--dock-pill);
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+
+/* Soft highlight gliding under the hovered link (useHoverGroup) */
+.barLinkHover {
+  border-radius: 999px;
+  background: var(--tint-2);
+  box-shadow: none;
+}
+
 /* ---------- Footer ---------- */
 .footer {
   padding: 18px 0 36px;
@@ -251,7 +378,7 @@
   grid-template-columns: 1fr auto 1fr;
   align-items: center;
   gap: 12px;
-  font-size: 11.5px;
+  font-size: var(--fs-small);
   color: var(--faint);
 }
 
