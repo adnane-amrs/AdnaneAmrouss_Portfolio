@@ -31,6 +31,13 @@
   flex-wrap: wrap;
 }
 
+/* Phones and tablets: the top bar already shows "Available now" */
+@media (max-width: 899px) {
+  .headBadge {
+    display: none;
+  }
+}
+
 .person {
   display: flex;
   align-items: center;
@@ -336,6 +343,12 @@
   .intro {
     padding: 24px 22px 26px;
     gap: 36px;
+  }
+
+  /* phones: smaller, so the French start fits on two lines and the ending on one or two */
+  .headline {
+    font-size: clamp(28px, 8.4vw, 34px);
+    line-height: 1.05;
   }
 
   .stat {

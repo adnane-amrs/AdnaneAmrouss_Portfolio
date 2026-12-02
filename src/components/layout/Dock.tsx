@@ -178,7 +178,7 @@ export function Dock() {
             onClick={() => scrollToSection("top")}
             aria-label={`${site.name} · ${t.hero.location}`}
           >
-            <BarClock city={t.hero.location.split(",")[0]} />
+            <BarClock city={t.hero.location.split(",")[0]} available={t.hero.available} />
           </button>
         </div>
 
@@ -319,7 +319,7 @@ export function Dock() {
 }
 
 /** Green "online" dot, the city and Morocco's time (HH:MM), updated every 20 seconds */
-function BarClock({ city }: { city: string }) {
+function BarClock({ city, available }: { city: string; available: string }) {
   const [time, setTime] = useState("");
   useEffect(() => {
     const fmt = new Intl.DateTimeFormat("en-GB", { timeZone: "Africa/Casablanca", hour: "2-digit", minute: "2-digit", hourCycle: "h23" });
@@ -331,7 +331,9 @@ function BarClock({ city }: { city: string }) {
   return (
     <span className={styles.barClock} aria-hidden>
       <span className={styles.barClockDot} />
-      <span>{city}</span>
+      {/* Phones and tablets: "Available now" instead of the city and time */}
+      <span className={styles.barAvailable}>{available}</span>
+      <span className={styles.barClockCity}>{city}</span>
       <span className={styles.barClockSep}>·</span>
       <span className={styles.barClockTime}>{time || "--:--"}</span>
     </span>

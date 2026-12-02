@@ -74,7 +74,8 @@ export function Hero() {
                 <span>{hero.role}</span>
               </span>
             </div>
-            <span className="badge">
+            {/* Hidden on phones and tablets: the top bar says "Available now" there */}
+            <span className={`badge ${styles.headBadge}`}>
               <span className="badge-dot" aria-hidden />
               {hero.available}
             </span>

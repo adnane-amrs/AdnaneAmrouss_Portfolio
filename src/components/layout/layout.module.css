@@ -90,6 +90,23 @@
   color: var(--text-2);
 }
 
+.barAvailable {
+  display: none;
+}
+
+/* Phones and tablets (no page links in the bar): "● Available now" instead of the clock */
+@media (max-width: 899px) {
+  .barAvailable {
+    display: inline;
+  }
+
+  .barClockCity,
+  .barClockSep,
+  .barClockTime {
+    display: none;
+  }
+}
+
 /* Middle: the section in view */
 .barSection {
   position: relative;

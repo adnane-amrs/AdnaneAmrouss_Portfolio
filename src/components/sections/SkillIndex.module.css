@@ -211,15 +211,12 @@
 
 }
 
-/* Tools on one line that fades out at the edge */
+/* Every tool shown: they wrap onto as many lines as they need */
 .stack {
   display: flex;
-  flex-wrap: nowrap;
+  flex-wrap: wrap;
   gap: 5px;
   margin-top: 7px;
-  overflow: hidden;
-  mask-image: linear-gradient(to right, #000 80%, transparent);
-  -webkit-mask-image: linear-gradient(to right, #000 80%, transparent);
 }
 
 .tool {
@@ -365,13 +362,6 @@
 
   .stack {
     margin-top: 2px;
-  }
-}
-
-/* The shortest laptop screens: intro and focus areas only */
-@media (min-width: 900px) and (max-height: 740px) {
-  .stack {
-    display: none;
   }
 }
 
@@ -524,5 +514,36 @@
 @media (max-width: 899px) and (max-height: 760px) {
   .project {
     display: none;
+  }
+}
+
+/* Narrow, short laptop screens: the tools wrap onto more lines, so the details sit a bit tighter */
+@media (min-width: 900px) and (max-width: 1100px) and (max-height: 800px) {
+  .details {
+    gap: 6px;
+  }
+}
+
+/* The shortest laptop screens: the focus-area line steps aside so every tool still fits */
+@media (min-width: 900px) and (max-height: 740px) {
+  .focusLine {
+    display: none;
+  }
+}
+
+/* ...and on narrow ones the chips get a little smaller as well */
+@media (min-width: 900px) and (max-width: 1000px) and (max-height: 740px) {
+  .stack {
+    gap: 4px;
+  }
+
+  .tool {
+    padding: 3px 7px;
+    font-size: 12px;
+  }
+
+  .intro {
+    font-size: 14px;
+    line-height: 1.4;
   }
 }

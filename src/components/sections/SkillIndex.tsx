@@ -176,7 +176,7 @@ export function SkillIndex() {
 
                   <p className={styles.notesLabel}>{skills.labels.stack}</p>
                   <div className={styles.stack}>
-                    {item.stack.slice(0, 8).map((tool) => (
+                    {item.stack.map((tool) => (
                       <span key={tool} className={styles.tool}>
                         {tool}
                       </span>
