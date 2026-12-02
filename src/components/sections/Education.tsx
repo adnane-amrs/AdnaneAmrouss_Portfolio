@@ -6,6 +6,7 @@ import { useLanguage } from "@/providers/LanguageProvider";
 import { ArrowLeft, ArrowRight } from "@/components/ui/Icons";
 import { Reveal } from "@/components/ui/Reveal";
 import { useHoverGroup } from "@/components/ui/useHoverGroup";
+import type { Degree } from "@/content/types";
 import { OrgLogo } from "./OrgLogo";
 import experienceStyles from "./Experience.module.css";
 import styles from "./Education.module.css";
@@ -137,8 +138,15 @@ export function Education() {
             </AnimatePresence>
           </div>
 
-          {/* Accent panel: the school */}
+          {/* Accent panel: the school. Every school is also laid out invisibly in the same spot, so
+              the panel always takes the height of the tallest one at this screen width: long names
+              wrapping on a phone never spill out, and switching schools never makes it jump. */}
           <div className={`card-cream ${styles.panel}`}>
+            {degrees.map((d) => (
+              <div key={d.title} className={`${styles.panelInner} ${styles.panelSizer}`} aria-hidden>
+                <SchoolDetails degree={d} />
+              </div>
+            ))}
             <AnimatePresence mode="wait" initial={false}>
               <motion.div
                 key={degree.title}
@@ -148,21 +156,7 @@ export function Education() {
                 exit={{ opacity: 0 }}
                 transition={{ duration: reduce ? 0 : 0.3 }}
               >
-                <OrgLogo logo={degree.logo} fallback={degree.school} size={64} />
-                <div>
-                  <p className={styles.school}>{degree.school}</p>
-                  {degree.university && <p className={styles.university}>{degree.university}</p>}
-                  <dl className={styles.facts}>
-                    <div>
-                      <dt>{degree.level}</dt>
-                      <dd>{degree.period}</dd>
-                    </div>
-                    <div>
-                      <dt>·</dt>
-                      <dd>{degree.location}</dd>
-                    </div>
-                  </dl>
-                </div>
+                <SchoolDetails degree={degree} />
               </motion.div>
             </AnimatePresence>
           </div>
@@ -225,5 +219,28 @@ export function Education() {
         </ul>
       </Reveal>
     </section>
+  );
+}
+
+/** The panel's content: school logo, name, university, then level, years and city */
+function SchoolDetails({ degree }: { degree: Degree }) {
+  return (
+    <>
+      <OrgLogo logo={degree.logo} fallback={degree.school} size={64} />
+      <div>
+        <p className={styles.school}>{degree.school}</p>
+        {degree.university && <p className={styles.university}>{degree.university}</p>}
+        <dl className={styles.facts}>
+          <div>
+            <dt>{degree.level}</dt>
+            <dd>{degree.period}</dd>
+          </div>
+          <div>
+            <dt>·</dt>
+            <dd>{degree.location}</dd>
+          </div>
+        </dl>
+      </div>
+    </>
   );
 }

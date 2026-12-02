@@ -157,17 +157,24 @@
 /* Accent panel (cream on the dark theme, dark on the light one) */
 .panel {
   position: relative;
+  display: grid; /* every school sits in the same cell; the tallest one sets the height */
   min-height: 240px;
   border-radius: 18px;
 }
 
 .panelInner {
-  position: absolute;
-  inset: 0;
+  grid-area: 1 / 1;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
+  gap: 18px;
   padding: 22px 24px;
+}
+
+/* Invisible copies that only reserve space */
+.panelSizer {
+  visibility: hidden;
+  pointer-events: none;
 }
 
 .school {

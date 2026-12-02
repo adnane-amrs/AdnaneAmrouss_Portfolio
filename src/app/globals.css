@@ -85,6 +85,26 @@
   }
 }
 
+/* Small phones (short screens like the iPhone SE, or very narrow ones): every text size one step
+   down and a little less room around the page, so nothing looks zoomed in */
+@media (max-width: 640px) and (max-height: 760px), (max-width: 360px) {
+  :root {
+    --fs-display: 34px;
+    --fs-title: 28px;
+    --fs-stat: 28px;
+    --fs-lead: 20px;
+    --fs-h3: 19px;
+    --fs-h4: 18px;
+    --fs-intro: 16px;
+    --fs-body: 15px;
+    --fs-button: 14px;
+    --fs-small: 13px;
+    --gutter: 14px;
+    --gap: 10px;
+    --radius: 24px;
+  }
+}
+
 /* ---------- Light theme (html[data-theme="light"], set by the theme switch) ---------- */
 /* Warm off-white page, white cards, near-black text. The "cream" accent cards flip to dark,
    the way the light project slides use a dark card for their key number. */
@@ -299,6 +319,13 @@ ol {
 
   .page-intro-wrap + .section {
     padding-top: 36px;
+  }
+}
+
+/* Hidden on phones and tablets, where the top bar shows it instead (e.g. "Available now") */
+@media (max-width: 899px) {
+  .hide-below-bar {
+    display: none !important;
   }
 }
 

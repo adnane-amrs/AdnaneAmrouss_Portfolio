@@ -140,7 +140,8 @@ export function ContactForm() {
               <span>{t.hero.role}</span>
             </span>
           </div>
-          <span className="badge">
+          {/* Phones and tablets: the top bar already says "Available now" */}
+          <span className="badge hide-below-bar">
             <span className="badge-dot" aria-hidden />
             {t.hero.available}
           </span>
