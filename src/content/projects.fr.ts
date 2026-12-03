@@ -7,12 +7,12 @@ export const projectsFr: Project[] = [
     short: "RevZone",
     visual: "mobile",
     covers: [
-      "/projects/revzone-car-rental-app/1.png",
-      "/projects/revzone-car-rental-app/2.png",
-      "/projects/revzone-car-rental-app/3.png",
-      "/projects/revzone-car-rental-app/4.png",
+      "/projects/revzone-car-rental-app/light/1.png",
+      "/projects/revzone-car-rental-app/light/2.png",
+      "/projects/revzone-car-rental-app/light/3.png",
+      "/projects/revzone-car-rental-app/light/4.png",
     ],
-    coverWide: "/projects/revzone-car-rental-app/wide.png",
+    coverWide: "/projects/revzone-car-rental-app/light/wide.png",
     coversLightTheme: [
       "/projects/revzone-car-rental-app/dark/1.png",
       "/projects/revzone-car-rental-app/dark/2.png",
@@ -67,10 +67,10 @@ export const projectsFr: Project[] = [
     short: "Extraction TMS",
     visual: "detection",
     covers: [
-      "/projects/document-extraction-tms/1.png",
-      "/projects/document-extraction-tms/2.png",
-      "/projects/document-extraction-tms/3.png",
-      "/projects/document-extraction-tms/4.png",
+      "/projects/document-extraction-tms/light/1.png",
+      "/projects/document-extraction-tms/light/2.png",
+      "/projects/document-extraction-tms/light/3.png",
+      "/projects/document-extraction-tms/light/4.png",
     ],
     coversLightTheme: [
       "/projects/document-extraction-tms/dark/1.png",
@@ -124,10 +124,10 @@ export const projectsFr: Project[] = [
     short: "Classification de documents",
     visual: "classification",
     covers: [
-      "/projects/document-classification-nlp/1.png",
-      "/projects/document-classification-nlp/2.png",
-      "/projects/document-classification-nlp/3.png",
-      "/projects/document-classification-nlp/4.png",
+      "/projects/document-classification-nlp/light/1.png",
+      "/projects/document-classification-nlp/light/2.png",
+      "/projects/document-classification-nlp/light/3.png",
+      "/projects/document-classification-nlp/light/4.png",
     ],
     coversLightTheme: [
       "/projects/document-classification-nlp/dark/1.png",
@@ -181,10 +181,10 @@ export const projectsFr: Project[] = [
     short: "dbt + Snowflake",
     visual: "airflow",
     covers: [
-      "/projects/dbt-snowflake-airflow-pipeline/1.png",
-      "/projects/dbt-snowflake-airflow-pipeline/2.png",
-      "/projects/dbt-snowflake-airflow-pipeline/3.png",
-      "/projects/dbt-snowflake-airflow-pipeline/4.png",
+      "/projects/dbt-snowflake-airflow-pipeline/light/1.png",
+      "/projects/dbt-snowflake-airflow-pipeline/light/2.png",
+      "/projects/dbt-snowflake-airflow-pipeline/light/3.png",
+      "/projects/dbt-snowflake-airflow-pipeline/light/4.png",
     ],
     coversLightTheme: [
       "/projects/dbt-snowflake-airflow-pipeline/dark/1.png",
@@ -238,10 +238,10 @@ export const projectsFr: Project[] = [
     short: "dbt + DuckDB",
     visual: "sql",
     covers: [
-      "/projects/dbt-duckdb-job-postings/1.png",
-      "/projects/dbt-duckdb-job-postings/2.png",
-      "/projects/dbt-duckdb-job-postings/3.png",
-      "/projects/dbt-duckdb-job-postings/4.png",
+      "/projects/dbt-duckdb-job-postings/light/1.png",
+      "/projects/dbt-duckdb-job-postings/light/2.png",
+      "/projects/dbt-duckdb-job-postings/light/3.png",
+      "/projects/dbt-duckdb-job-postings/light/4.png",
     ],
     coversLightTheme: [
       "/projects/dbt-duckdb-job-postings/dark/1.png",

@@ -26,9 +26,9 @@
    Cards that set their own shape (the homepage grid, 1.42:1) only trim a sliver off the sides. */
 .poster {
   aspect-ratio: 3 / 2;
-  /* The designed slides are on white; matching it lets a slide sit inside a card of another
-     shape (the wide featured card, the squarer grid cards) without visible bars */
-  background: #ffffff;
+  /* The dark-theme slides are on cream (#f3f2ed); matching it lets a slide sit inside a card of
+     another shape (the wide featured card, the squarer grid cards) without visible bars */
+  background: #f3f2ed;
 }
 
 /* Each image can have a light-theme twin; only the one matching the current theme is shown */
