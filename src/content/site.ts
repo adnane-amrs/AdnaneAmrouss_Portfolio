@@ -13,7 +13,7 @@ export const site = {
   location: "Tangier, Morocco",
   photo: "/portfolio-picture.jpg",
   /** Same portrait with a lime glow behind; the hero fades to it on hover (tap on phones). */
-  photoHover: "/portfolio-picture-lime.jpg",
+  photoHover: "/portfolio-picture-hover.jpg",
   /** Small round avatars next to the name. */
   avatar: "/portfolio-picture-lime.jpg",
   /**
