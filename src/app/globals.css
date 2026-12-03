@@ -128,13 +128,13 @@
   --cream-muted: #a6a49e;
   --cream-line: rgba(255, 255, 255, 0.12);
 
-  /* Pale lime disappears on white: the light theme uses a clear leaf green for dots and fills,
-     and a deeper green of the same hue for text and tints */
-  --lime: #2fa84f;
-  --accent-bg: rgba(47, 168, 79, 0.12);
-  --accent-bg-strong: rgba(47, 168, 79, 0.18);
-  --accent-line: rgba(47, 168, 79, 0.4);
-  --accent-text: #1e7a3a;
+  /* Pale lime disappears on white: the light theme uses a deeper lime of the same family
+     (dots and fills) and a dark olive for text, so both themes feel like one palette */
+  --lime: #65a30d;
+  --accent-bg: rgba(101, 163, 13, 0.12);
+  --accent-bg-strong: rgba(101, 163, 13, 0.18);
+  --accent-line: rgba(101, 163, 13, 0.4);
+  --accent-text: #3f6212;
 
   --tint-1: rgba(0, 0, 0, 0.03);
   --tint-2: rgba(0, 0, 0, 0.05);
@@ -512,7 +512,7 @@ ol {
 }
 
 :root[data-theme="light"] ::selection {
-  background: rgba(47, 168, 79, 0.22);
+  background: rgba(101, 163, 13, 0.22);
   color: #121212;
 }
 

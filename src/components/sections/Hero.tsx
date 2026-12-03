@@ -304,7 +304,7 @@ function LocalTime({ label, day, night, city }: { label: string; day: string; ni
         <path
           d={`M${P0.x} ${P0.y} Q${P1.x} ${P1.y} ${P2.x} ${P2.y}`}
           fill="none"
-          stroke="rgba(255,255,255,0.1)"
+          style={{ stroke: "var(--line-strong)" }}
           strokeWidth="1.5"
           strokeDasharray="2 4"
           strokeLinecap="round"
