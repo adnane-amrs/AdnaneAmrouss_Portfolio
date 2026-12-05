@@ -211,43 +211,6 @@ export function Hero() {
   );
 }
 
-/**
- * "Selected work" row on the About page: one link per project (number, short name, category);
- * a card glides to the hovered one. Appears as it scrolls into view.
- */
-export function SelectedWork() {
-  const { t } = useLanguage();
-  const { projects } = t;
-  const jump = useHoverGroup();
-
-  return (
-    <section className={`container ${styles.workRowSection}`}>
-      <motion.nav
-        className={`card ${styles.jump}`}
-        aria-label={t.sections.work}
-        initial={{ opacity: 0, y: 24 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, margin: "0px 0px -10% 0px" }}
-        transition={{ duration: 0.9, ease }}
-      >
-        <span className={`label ${styles.jumpLabel}`}>{t.sections.work}</span>
-        <ul className={styles.jumpList} {...jump.group}>
-          {projects.items.map((project, i) => (
-            <li key={project.slug} className="hover-item" {...jump.item(project.slug)}>
-              {jump.highlight(project.slug, styles.jumpHighlight)}
-              <TransitionLink href={`/projects/${project.slug}`} className={styles.jumpLink} data-cursor="view">
-                <span className={styles.jumpIndex}>{pad(i + 1)}</span>
-                <span className={styles.jumpName}>{project.short ?? project.title.split(":")[0]}</span>
-                <span className={styles.jumpCategory}>{project.category}</span>
-              </TransitionLink>
-            </li>
-          ))}
-        </ul>
-      </motion.nav>
-    </section>
-  );
-}
-
 /* ---------- Local time widget ---------- */
 
 // Approximate sunrise / sunset in Morocco, good enough for a decorative arc.

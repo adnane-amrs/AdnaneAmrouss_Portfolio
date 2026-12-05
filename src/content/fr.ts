@@ -13,7 +13,6 @@ export const fr: Dictionary = {
     links: [
       { id: "about", label: "Profil" },
       { id: "projects", label: "Projets" },
-      { id: "experience", label: "Expérience" },
       { id: "skills", label: "Compétences" },
       { id: "contact", label: "Contact" },
     ],
@@ -71,14 +70,14 @@ export const fr: Dictionary = {
     eyebrow: "À propos",
     heading: "Du génie logiciel au machine learning.",
     paragraphs: [
-      "J'ai commencé par un baccalauréat Sciences Mathématiques, puis je suis passé à l'informatique à l'Université Sultan Moulay Slimane (USMS) de Beni Mellal, avec un DUT en Génie Informatique à son EST. J'ai ensuite obtenu une Licence puis un Master d'excellence en Data Science et Sécurité des Systèmes d'Information à sa Faculté des Sciences Appliquées, terminé en 2026.",
-      "Je viens du génie logiciel. Mes premiers stages, chez GM-Soft, étaient des projets de développement : un site e-commerce sous WordPress, puis une application mobile Flutter d'optimisation d'itinéraires, et j'ai ensuite développé RevZone, une application full-stack de location de voitures. Chez D3 Soft à Tanger, je suis passé au machine learning. J'ai entraîné et ajusté des modèles YOLO, connecté des pipelines OCR et OpenCV pour l'extraction de documents, mesuré leurs résultats (précision, mAP), puis accéléré l'inférence.",
-      "Aujourd'hui, je travaille là où l'ingénierie des données rencontre le machine learning. Je construis d'abord le pipeline, puis le modèle qui tourne dessus, et je veux des chiffres qui montrent ce qu'il vaut. Basé à Tanger, je cherche un poste de Data Scientist, Data Engineer ou ML Engineer, sur site partout au Maroc ou à distance dans le monde entier.",
+      "J'ai étudié l'informatique à l'Université Sultan Moulay Slimane de Beni Mellal, du DUT en Génie Informatique jusqu'au Master d'excellence en Data Science, obtenu en 2026.",
+      "J'ai commencé par le génie logiciel, avec des applications web et mobiles, puis je suis passé au machine learning chez D3 Soft à Tanger : vision par ordinateur, pipelines OCR et inférence plus rapide.",
+      "Aujourd'hui, je construis d'abord le pipeline de données, puis le modèle qui tourne dessus. Je cherche un poste de Data Scientist, Data Engineer ou ML Engineer, au Maroc ou à distance.",
     ],
     facts: [
       { label: "Diplôme", value: "Master d'excellence, Data Science et Sécurité des Systèmes d'Information" },
       { label: "Langues", value: "Anglais, français, arabe" },
-      { label: "Travail", value: "Basé à Tanger, sur site partout au Maroc ou à distance dans le monde entier" },
+      { label: "Travail", value: "Tanger, sur site au Maroc ou à distance" },
     ],
     principles: [
       {
@@ -209,6 +208,10 @@ export const fr: Dictionary = {
     label: "Mon parcours professionnel",
     columns: ["Période", "Poste", "Réalisations"],
     latest: "En cours",
+    index: {
+      title: ["Mon", "expérience,", "du code à la donnée."],
+      description: "Freelance aujourd'hui, trois stages avant : web, mobile, puis machine learning. Chacun s'appuie sur le précédent.",
+    },
     items: [
       {
         role: "Data Engineer freelance",

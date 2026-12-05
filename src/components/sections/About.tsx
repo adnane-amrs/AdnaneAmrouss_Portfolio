@@ -13,7 +13,6 @@ const pad = (n: number) => String(n).padStart(2, "0");
 export function About() {
   const { t } = useLanguage();
   const hover = useHoverGroup();
-  const principleHover = useHoverGroup();
   const { about } = t;
 
   return (
@@ -44,19 +43,16 @@ export function About() {
         </Reveal>
       </div>
 
-      {/* How I work: numbered columns under a thin rule; one card glides to the hovered column */}
-      <div className={styles.principles} {...principleHover.group}>
+      {/* How I work: three cards like the home page's number cards (label on top, the point at the
+          bottom), the middle one in cream */}
+      <div className={styles.principles}>
         {about.principles.map((p, i) => (
-          <Reveal
-            key={p.title}
-            delay={i * 0.08}
-            className={`hover-item ${styles.principle}`}
-            {...principleHover.item(p.title)}
-          >
-            {principleHover.highlight(p.title, styles.principleHighlight)}
-            <span className={styles.principleNumber}>{pad(i + 1)}</span>
-            <h3 className={styles.principleTitle}>{p.title}</h3>
-            <DiagonalReveal className={styles.principleText} text={p.text} />
+          <Reveal key={p.title} delay={i * 0.08} className={`card ${i === 1 ? "card-cream" : ""} ${styles.principle}`}>
+            <span className="label">{pad(i + 1)}</span>
+            <div>
+              <h3 className={styles.principleTitle}>{p.title}</h3>
+              <p className={styles.principleText}>{p.text}</p>
+            </div>
           </Reveal>
         ))}
       </div>

@@ -6,7 +6,6 @@ export const ROUTES: Record<string, string> = {
   top: "/",
   about: "/about",
   projects: "/work",
-  experience: "/experience",
   skills: "/skills",
   contact: "/contact",
 };

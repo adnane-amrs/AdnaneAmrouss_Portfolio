@@ -13,7 +13,6 @@ export const en: Dictionary = {
     links: [
       { id: "about", label: "About" },
       { id: "projects", label: "Work" },
-      { id: "experience", label: "Experience" },
       { id: "skills", label: "Skills" },
       { id: "contact", label: "Contact" },
     ],
@@ -28,7 +27,7 @@ export const en: Dictionary = {
   },
   loader: {
     rights: "All rights reserved.",
-    hello: "Hi, I'm Adnane Amrouss, a Tangier-based Data Scientist & Engineer building data pipelines and the machine learning models that run on top of them.",
+    hello: "Hi, I'm Adnane Amrouss, a Tangier‑based Data Scientist & Engineer building data pipelines and the machine learning models that run on top of them.",
     loading: "Loading",
   },
   hero: {
@@ -71,14 +70,14 @@ export const en: Dictionary = {
     eyebrow: "About",
     heading: "From software engineering to machine learning.",
     paragraphs: [
-      "I started with a Baccalaureate in Mathematical Sciences, then moved into computing at Sultan Moulay Slimane University (USMS) in Beni Mellal, with a DUT in Computer Engineering at its EST. I went on to a Bachelor's and a Master of Excellence in Data Science and Information Systems Security at its Faculty of Applied Sciences, which I completed in 2026.",
-      "My background is in software engineering. My first internships, at GM-Soft, were software projects: a WordPress e-commerce site, then a Flutter mobile app for travel route optimisation, and I later built RevZone, a full-stack car rental app. At D3 Soft in Tangier I moved to machine learning. I trained and fine-tuned YOLO models, connected OCR and OpenCV pipelines for document extraction, measured them with precision and mAP, and then made inference faster.",
-      "Today I work where data engineering meets machine learning. I build the pipeline first, then the model on top of it, and I want numbers that show how well it works. I'm based in Tangier and looking for a Data Scientist, Data Engineer or ML Engineer role, on site anywhere in Morocco or remote worldwide.",
+      "I studied computing at Sultan Moulay Slimane University in Beni Mellal, from a DUT in Computer Engineering to a Master of Excellence in Data Science, completed in 2026.",
+      "I started in software engineering, building web and mobile apps, then moved to machine learning at D3 Soft in Tangier: computer vision models, OCR pipelines and faster inference.",
+      "Today I build the data pipeline first, then the model on top of it. I'm looking for a Data Scientist, Data Engineer or ML Engineer role, in Morocco or remote.",
     ],
     facts: [
       { label: "Degree", value: "Master of Excellence, Data Science & Information Systems Security" },
       { label: "Speaks", value: "English, French, Arabic" },
-      { label: "Works", value: "Based in Tangier, on site anywhere in Morocco or remote worldwide" },
+      { label: "Works", value: "Tangier, on site in Morocco or remote" },
     ],
     principles: [
       {
@@ -209,6 +208,10 @@ export const en: Dictionary = {
     label: "Where I have worked",
     columns: ["Period", "Role", "What I did"],
     latest: "Current",
+    index: {
+      title: ["Work", "experience,", "from code to data."],
+      description: "Freelance today, three internships before it: web, mobile, then machine learning. Each one built on the last.",
+    },
     items: [
       {
         role: "Freelance Data Engineer",

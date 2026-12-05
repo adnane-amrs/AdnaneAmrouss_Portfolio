@@ -189,6 +189,8 @@ export interface Dictionary {
     label: string;
     columns: [string, string, string];
     latest: string;
+    /** Headline of the experience index: the middle part is set in the italic serif. */
+    index: { title: [string, string, string]; description: string };
     items: Experience[];
   };
   skills: {

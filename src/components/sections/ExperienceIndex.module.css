@@ -1,0 +1,177 @@
+/* ---------- Experience index: the Skills index layout (SkillIndex.module.css) for the jobs ----------
+   Only what differs lives here: where the headline goes, the longer role names in the wheel
+   and the details (company card and what I did). */
+
+/* The headline: inside the pinned screen on computers (as on Skills), above it on phones */
+.mobileHead {
+  display: none;
+}
+
+/* The wheel's band right under the headline: the line above it sits close to the text, no empty gap */
+.grid {
+  --band-top: max(92px, 15%);
+}
+
+/* Role names are longer than the field names on Skills: a smaller size so the longest fits */
+.lineName {
+  font-size: clamp(28px, min(2.95vw, 6vh), 42px);
+}
+
+/* ---------- Details: company, what I did, tools ---------- */
+.company {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.logo {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  overflow: hidden;
+  border-radius: 12px;
+  /* White in both themes, like the logo circle inside it (logos are drawn on white); a faint
+     edge so the tile still reads on the light theme's pale page */
+  background: #ffffff;
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+
+.companyText {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+
+.companyName {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: var(--fs-body);
+  font-weight: 500;
+  color: var(--text);
+}
+
+.latest {
+  font-family: var(--font-sans);
+  letter-spacing: 0;
+}
+
+.meta {
+  font-size: var(--fs-small);
+  color: var(--muted);
+}
+
+.points {
+  margin-top: 12px;
+  border-top: 1px solid var(--line);
+}
+
+.points li {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 7px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: var(--fs-small);
+  line-height: 1.45;
+  color: var(--text-2);
+}
+
+.points li > span:last-child {
+  flex: none;
+  padding-top: 2px;
+}
+
+/* Phones: a smaller wheel so the longest role fits, tighter details, the bottom line without the role */
+@media (max-width: 899px) {
+  .mobileHead {
+    display: grid;
+    gap: 10px;
+    padding-top: 72px;
+  }
+
+  .mobileHead h2 {
+    font-size: clamp(30px, 9vw, 46px);
+  }
+
+  .stageHead {
+    display: none;
+  }
+
+  .grid {
+    --band-top: 15%;
+  }
+
+  .lineName {
+    font-size: clamp(19px, 5.6vw, 28px);
+  }
+
+  .logo {
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+  }
+
+  .points {
+    margin-top: 10px;
+  }
+
+  .points li {
+    padding: 5px 0;
+    font-size: 12.5px;
+    line-height: 1.4;
+  }
+
+  .companyName {
+    font-size: 15px;
+  }
+
+  .meta {
+    font-size: 12.5px;
+  }
+
+  .companyName :global(.badge) {
+    font-size: 12px;
+  }
+
+  .tool {
+    padding: 3px 8px;
+    font-size: 12px;
+  }
+
+  .points li > span:last-child {
+    display: none;
+  }
+
+  .statusRole {
+    display: none;
+  }
+}
+
+/* Shorter screens: tighter points; on phones only the first two, and no tools heading */
+@media (max-height: 760px) {
+  .points {
+    margin-top: 8px;
+  }
+
+  .points li {
+    padding: 4px 0;
+    font-size: 13px;
+  }
+}
+
+@media (max-width: 899px) and (max-height: 760px) {
+  .points li {
+    font-size: 12.5px;
+  }
+
+  .points li:nth-child(n + 3) {
+    display: none;
+  }
+
+  .toolsLabel {
+    display: none;
+  }
+}

@@ -1,6 +1,6 @@
 "use client";
 
-import { AnimatePresence, animate, motion, useMotionValue, useMotionValueEvent, useReducedMotion } from "framer-motion";
+import { animate, motion, useMotionValue, useMotionValueEvent, useReducedMotion } from "framer-motion";
 import { useLenis } from "lenis/react";
 import { createContext, useContext, useEffect, useRef, useState } from "react";
 import { site } from "@/content";
@@ -9,25 +9,19 @@ import styles from "./Intro.module.css";
 
 /*
  * Intro loader, shown when the site is opened or refreshed, in the page's own colours:
- *   1. count  a small 2x2 grid in the middle rolls four numbers up to 10 at different speeds, while
- *             the corners fill in: © line and settling lines (top left), a short hello (top right),
+ *   1. count  the corners fill in: © line and settling lines (top left), a short hello (top right),
  *             my fields appearing one by one (bottom left), a bar meter and "Loading 000%" (bottom
  *             right). It holds at 100 until the page has really loaded.
- *   2. exit   the corners fade, the four cells fly out to the four corners of the screen and the
- *             page shows through as the loader's background fades away.
+ *   2. exit   the corners fade and the page shows through as the loader's background fades away.
  */
 type Phase = "count" | "exit" | "done";
 
 const COUNT_S = 3.2;
 const HOLD_MS = 450;
-const EXIT_S = 1.25;
+const EXIT_S = 0.8;
 
 const countEase = [0.45, 0.05, 0.35, 1] as const; // even, with a soft start and finish
-const flyEase = [0.76, 0, 0.24, 1] as const;
 
-/** Rolling speed of each cell (top left, top right, bottom left, bottom right): they reach 9 at different times */
-const CELL_SPEED = [1.55, 1, 1.3, 1.15];
-const CELLS = ["cellTl", "cellTr", "cellBl", "cellBr"] as const; // top left, top right, bottom left, bottom right
 const LINES = 14;
 const BARS = 44;
 const PHONE_BARS = 32; // keep in step with `.bars span:nth-child(n + 33)` in Intro.module.css
@@ -55,8 +49,6 @@ function pageReady() {
 
 const wait = (ms: number) => new Promise((r) => window.setTimeout(r, ms));
 const clamp01 = (v: number) => Math.max(0, Math.min(1, v));
-// "10" from the moment the counter shows 100% (it rounds), so the two always agree
-const digitsAt = (p: number) => (p >= 99.5 ? CELL_SPEED.map(() => "10") : CELL_SPEED.map((s) => String(Math.min(9, Math.floor((p * s) / 10)))));
 const shownAt = (p: number) => (p >= 75 ? 4 : p >= 50 ? 3 : p >= 25 ? 2 : 1);
 
 export function IntroProvider({ children }: { children: React.ReactNode }) {
@@ -64,12 +56,9 @@ export function IntroProvider({ children }: { children: React.ReactNode }) {
   const reduce = useReducedMotion();
   const { t } = useLanguage();
   const [phase, setPhase] = useState<Phase>("count");
-  const [digits, setDigits] = useState(() => digitsAt(0));
   const [shown, setShown] = useState(1);
-  const [fly, setFly] = useState<{ x: number; y: number }[]>(() => CELLS.map(() => ({ x: 0, y: 0 })));
 
   const progress = useMotionValue(0);
-  const gridRef = useRef<HTMLDivElement>(null);
   const linesRef = useRef<HTMLDivElement>(null);
   const barsRef = useRef<HTMLDivElement>(null);
   const countRef = useRef<HTMLSpanElement>(null);
@@ -90,8 +79,6 @@ export function IntroProvider({ children }: { children: React.ReactNode }) {
       (node as HTMLElement).style.transform = `scaleY(${clamp01((front - i) / 5)})`;
     });
     if (countRef.current) countRef.current.textContent = String(Math.round(v)).padStart(3, "0");
-    const next = digitsAt(v);
-    setDigits((d) => (d.join() === next.join() ? d : next));
     setShown((s) => Math.max(s, shownAt(v)));
   });
 
@@ -113,23 +100,6 @@ export function IntroProvider({ children }: { children: React.ReactNode }) {
     const go = (p: Phase) => !cancelled && setPhase(p);
     let counting: ReturnType<typeof animate> | undefined;
 
-    // Where each cell flies: its own corner of the screen
-    const aimCells = () => {
-      const grid = gridRef.current?.getBoundingClientRect();
-      if (!grid) return;
-      const s = grid.width / 2;
-      const gx = grid.left + s;
-      const gy = grid.top + s;
-      const W = window.innerWidth;
-      const H = window.innerHeight;
-      setFly([
-        { x: s - gx, y: s - gy },
-        { x: W - s - gx, y: s - gy },
-        { x: s - gx, y: H - s - gy },
-        { x: W - s - gx, y: H - s - gy },
-      ]);
-    };
-
     (async () => {
       if (reduce) {
         await pageReady();
@@ -139,13 +109,12 @@ export function IntroProvider({ children }: { children: React.ReactNode }) {
         go("done");
         return;
       }
-      await fontsReady(); // numbers and text are set in the site fonts, so only start once they're in
+      await fontsReady(); // the text is set in the site fonts, so only start once they're in
       if (cancelled) return;
       counting = animate(progress, 100, { duration: COUNT_S, ease: countEase });
       await Promise.all([counting.finished, pageReady()]); // never reveal a half-loaded page
       await wait(HOLD_MS);
       if (cancelled) return;
-      aimCells();
       go("exit");
       await wait(EXIT_S * 1000);
       go("done");
@@ -163,12 +132,12 @@ export function IntroProvider({ children }: { children: React.ReactNode }) {
       {/* Before the page in the HTML, so it covers the screen from the first byte that arrives */}
       {phase !== "done" && (
         <div className={styles.intro} data-intro data-exiting={exiting || undefined} aria-hidden>
-          {/* The loader's background fades once the cells are on their way, revealing the page */}
+          {/* The loader's background fades once the corners have gone, revealing the page */}
           <motion.div
             className={styles.backdrop}
             initial={false}
             animate={{ opacity: exiting ? 0 : 1 }}
-            transition={{ duration: reduce ? 0.45 : 0.6, delay: reduce ? 0 : 0.45, ease: "easeInOut" }}
+            transition={{ duration: reduce ? 0.45 : 0.6, delay: reduce ? 0 : 0.15, ease: "easeInOut" }}
           />
 
           <div className={styles.content}>
@@ -221,41 +190,6 @@ export function IntroProvider({ children }: { children: React.ReactNode }) {
                 </p>
               </div>
             </motion.div>
-
-            {/* Middle: the 2x2 grid of rolling numbers; on exit each cell flies to its corner */}
-            <div ref={gridRef} className={styles.grid}>
-              {CELLS.map((cell, i) => (
-                <motion.div
-                  key={cell}
-                  className={`${styles.cell} ${styles[cell]}`}
-                  initial={false}
-                  animate={
-                    exiting && !reduce
-                      ? { x: [0, fly[i].x * 0.06, fly[i].x], y: [0, fly[i].y * 0.06, fly[i].y], opacity: [1, 1, 1, 0] }
-                      : { x: 0, y: 0, opacity: exiting ? 0 : 1 }
-                  }
-                  transition={
-                    exiting && !reduce
-                      ? { duration: EXIT_S, ease: flyEase, times: [0, 0.22, 1], opacity: { duration: EXIT_S, times: [0, 0.4, 0.8, 1] } }
-                      : { duration: 0.3 }
-                  }
-                >
-                  <span className={styles.digit}>
-                    <AnimatePresence mode="popLayout" initial={false}>
-                      <motion.span
-                        key={digits[i]}
-                        initial={{ y: "100%", opacity: 0 }}
-                        animate={{ y: "0%", opacity: 1 }}
-                        exit={{ y: "-100%", opacity: 0 }}
-                        transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
-                      >
-                        {digits[i]}
-                      </motion.span>
-                    </AnimatePresence>
-                  </span>
-                </motion.div>
-              ))}
-            </div>
           </div>
         </div>
       )}
