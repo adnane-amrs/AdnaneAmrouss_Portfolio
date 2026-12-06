@@ -6,7 +6,7 @@ import styles from "./ThemeToggle.module.css";
 
 type Theme = "dark" | "light";
 
-const THEME_COLOR: Record<Theme, string> = { dark: "#0a0a0a", light: "#f3f2ed" };
+const THEME_COLOR: Record<Theme, string> = { dark: "#0a0a0a", light: "#efeeea" };
 
 function applyTheme(theme: Theme) {
   const root = document.documentElement;

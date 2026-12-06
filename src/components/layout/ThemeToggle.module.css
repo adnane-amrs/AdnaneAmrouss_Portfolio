@@ -8,7 +8,7 @@
   height: 34px;
   padding: 0;
   border: 1px solid var(--line-strong);
-  border-radius: 50%;
+  border-radius: var(--pill-radius, 50%);
   background: transparent;
   color: var(--text);
   cursor: pointer;

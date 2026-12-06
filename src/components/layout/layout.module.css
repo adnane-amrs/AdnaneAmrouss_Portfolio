@@ -13,7 +13,9 @@
   height: 50px;
   padding: 0 7px;
   overflow: hidden;
-  border-radius: 999px;
+  /* Rounded corners like the cards (at the bar's scale); the pieces inside use --pill-radius */
+  border-radius: 18px;
+  --pill-radius: 11px;
   background: var(--dock-bg);
   backdrop-filter: blur(18px) saturate(1.5);
   -webkit-backdrop-filter: blur(18px) saturate(1.5);
@@ -117,7 +119,7 @@
   height: 34px;
   padding: 0 14px 0 12px;
   border: 0;
-  border-radius: 999px;
+  border-radius: var(--pill-radius);
   background: var(--dock-pill);
   box-shadow: inset 0 0 0 1px var(--line);
   color: var(--dock-text-active);
@@ -180,7 +182,7 @@
   height: 36px;
   padding: 0;
   border: 0;
-  border-radius: 50%;
+  border-radius: var(--pill-radius);
   background: var(--dock-pill);
   box-shadow: inset 0 0 0 1px var(--line);
   color: var(--text);
@@ -206,7 +208,7 @@
 .barMenuButton:focus-visible {
   outline: 2px solid var(--lime);
   outline-offset: -2px;
-  border-radius: 999px;
+  border-radius: var(--pill-radius);
 }
 
 /* Icons inside the menu button: burger (full bar) and dots (small pill) cross-fade */
@@ -325,12 +327,13 @@
   padding: 0 14px 0 16px;
   font-size: var(--fs-small);
   white-space: nowrap;
+  border-radius: var(--pill-radius);
 }
 
 /* Narrower computers: tighter links so the longer French labels keep clear of the buttons */
 @media (min-width: 900px) and (max-width: 1100px) {
-  .barLinks .barLink {
-    padding: 8px 9px;
+  .barLinks {
+    --link-pad: 9px;
   }
 
   .barTalk {
@@ -340,15 +343,18 @@
 
 /* Smallest computers (with Home added): tighter still, so "Contact" keeps clear of EN | FR */
 @media (min-width: 900px) and (max-width: 1000px) {
+  .barLinks {
+    --link-pad: 7px;
+  }
+
   .barLinks .barLink {
-    padding: 8px 7px;
     font-size: 13px;
   }
 }
 
 .barLink {
   display: block;
-  padding: 8px 14px;
+  padding: 8px var(--link-pad, 14px);
   color: var(--dock-text);
   font-size: var(--fs-small);
   font-weight: 500;
@@ -365,23 +371,27 @@
 .barLink:focus-visible {
   outline: 2px solid var(--lime);
   outline-offset: -2px;
-  border-radius: 999px;
+  border-radius: var(--pill-radius);
 }
 
-/* The pill on the current page */
+/* The current page: a lime underline under the label (glides when switching pages) */
 .barLinkActive {
   position: absolute;
-  inset: 0;
+  left: var(--link-pad, 14px);
+  right: var(--link-pad, 14px);
+  bottom: 4px;
   z-index: -1;
-  border-radius: 999px;
-  background: var(--dock-pill);
-  box-shadow: inset 0 0 0 1px var(--line);
+  height: 2px;
+  border-radius: 2px;
+  background: var(--lime);
 }
 
-/* Soft highlight gliding under the hovered link (useHoverGroup) */
+/* The hovered link: a thinner, faint underline gliding between the links (useHoverGroup) */
 .barLinkHover {
-  border-radius: 999px;
-  background: var(--tint-2);
+  inset: auto var(--link-pad, 14px) 4px;
+  height: 1.5px;
+  border-radius: 2px;
+  background: var(--line-strong);
   box-shadow: none;
 }
 

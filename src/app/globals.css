@@ -111,10 +111,10 @@
 :root[data-theme="light"] {
   color-scheme: light;
 
-  --bg: #f3f2ed;
+  --bg: #efeeea;
   --card: #ffffff;
-  --card-2: #f6f5f1;
-  --card-hover: #fbfaf7;
+  --card-2: #f4f3ef;
+  --card-hover: #fafaf8;
   --line: rgba(18, 18, 18, 0.08);
   --line-strong: rgba(18, 18, 18, 0.14);
   --text: #121212;

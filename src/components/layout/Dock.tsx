@@ -230,7 +230,7 @@ export function Dock() {
           </span>
         </button>
 
-        {/* Computers: Home and every page as a link, a pill on the current one (glides when switching) */}
+        {/* Computers: Home and every page as a link, a lime underline on the current one (glides when switching) */}
         <ul className={styles.barLinks} {...linkHover.group}>
           {[{ id: "top", label: t.nav.home }, ...t.nav.links].map((link) => {
             const isActive = link.id === activeId;
