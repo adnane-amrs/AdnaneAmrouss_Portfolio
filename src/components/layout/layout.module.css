@@ -357,12 +357,12 @@
   padding: 8px var(--link-pad, 14px);
   color: var(--dock-text);
   font-size: var(--fs-small);
-  font-weight: 500;
-  letter-spacing: -0.005em;
+  font-weight: 400; /* same as the page text and the footer links */
   white-space: nowrap;
   transition: color 0.25s ease;
 }
 
+/* Plain black and white: grey links, full white (black in light mode) on hover and for the current page */
 .barLink:hover,
 .barLink[data-active] {
   color: var(--dock-text-active);
@@ -374,26 +374,6 @@
   border-radius: var(--pill-radius);
 }
 
-/* The current page: a lime underline under the label (glides when switching pages) */
-.barLinkActive {
-  position: absolute;
-  left: var(--link-pad, 14px);
-  right: var(--link-pad, 14px);
-  bottom: 4px;
-  z-index: -1;
-  height: 2px;
-  border-radius: 2px;
-  background: var(--lime);
-}
-
-/* The hovered link: a thinner, faint underline gliding between the links (useHoverGroup) */
-.barLinkHover {
-  inset: auto var(--link-pad, 14px) 4px;
-  height: 1.5px;
-  border-radius: 2px;
-  background: var(--line-strong);
-  box-shadow: none;
-}
 
 /* ---------- Footer ---------- */
 .footer {
@@ -405,12 +385,15 @@
   grid-template-columns: 1fr auto 1fr;
   align-items: center;
   gap: 12px;
-  font-size: var(--fs-small);
+  font-size: 14px;
+  letter-spacing: -0.004em; /* type values as in the Sunroom reference */
+  line-height: 1.45;
   color: var(--faint);
 }
 
+/* Inset a little from the card edges above, as in the Sunroom reference */
 .footerRow > p {
-  padding-left: 8px;
+  padding-left: 16px;
 }
 
 .footerTagline {
@@ -420,8 +403,8 @@
 .footerLinks {
   display: flex;
   justify-content: flex-end;
-  gap: 18px;
-  padding-right: 8px;
+  gap: 20px;
+  padding-right: 16px;
 }
 
 .footerLinks button,

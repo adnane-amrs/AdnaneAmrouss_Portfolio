@@ -101,7 +101,7 @@ export const fr: Dictionary = {
     related: "Projet associé",
     labels: { does: "Ce que je fais", focus: "Axes", stack: "Outils utilisés", viewProject: "Voir le projet" },
     index: {
-      title: ["Six domaines,", "une", "même façon de travailler."],
+      title: ["Six domaines,", "chacun", "avec ses propres outils."],
       description: "Du pipeline qui fait entrer les données au modèle qui en apprend, jusqu'à l'application ou au tableau de bord qui les exploite : six domaines dans lesquels je travaille, avec les outils sur lesquels je m'appuie pour chacun.",
       of: "sur",
     },
@@ -219,11 +219,11 @@ export const fr: Dictionary = {
         logo: site.logos.freelance,
         period: "2026 – Aujourd'hui",
         location: "À distance",
-        tags: ["Python", "SQL", "ETL / ELT", "Modélisation"],
+        tags: ["Python", "SQL", "dbt", "Airflow", "Kestra", "GCP", "Terraform", "Snowflake", "Databricks", "Docker", "Qualité des données"],
         points: [
-          "Conception et automatisation de pipelines de données pour des clients, du cadrage du besoin à la livraison.",
-          "Nettoyage, tests et modélisation des données clients en tables fiables, prêtes pour l'analyse.",
-          "Missions entièrement à distance, avec un suivi clair à chaque étape.",
+          "Pipelines ELT pour des clients avec dbt, orchestrés avec Airflow ou Kestra, sur GCP, Snowflake ou Databricks.",
+          "Contrôles de qualité à chaque étape et modélisation en tables testées et documentées, fiables pour les clients.",
+          "Infrastructure cloud provisionnée avec Terraform et livraison sous Docker, à distance, avec un suivi clair.",
         ],
       },
       {
@@ -232,11 +232,11 @@ export const fr: Dictionary = {
         logo: site.logos.d3soft,
         period: "Mars 2026 – Juil. 2026",
         location: "Tanger, Maroc",
-        tags: ["YOLO", "OCR", "OpenCV"],
+        tags: ["Python", "PyTorch", "YOLO", "OCR", "OpenCV", "Label Studio", "NumPy", "pandas"],
         points: [
-          "Entraînement et fine-tuning de modèles YOLO et intégration de pipelines OCR/OpenCV pour l'extraction documentaire.",
-          "Automatisation de la saisie manuelle, réduisant les pertes de temps et atteignant 70 % des objectifs fixés.",
-          "Évaluation des performances (précision, mAP) et optimisation du temps d'inférence pour le passage à l'échelle.",
+          "Annotation des documents dans Label Studio, puis entraînement et fine-tuning de modèles YOLO avec PyTorch.",
+          "Pipelines OCR/OpenCV qui automatisent la saisie manuelle, atteignant 70 % des objectifs fixés.",
+          "Évaluation des modèles (précision, mAP) et optimisation du temps d'inférence pour la production.",
         ],
       },
       {
@@ -346,7 +346,7 @@ export const fr: Dictionary = {
     ],
   },
   contact: {
-    note: "Le plus rapide pour me joindre reste l'email",
+    note: "Je réponds généralement sous 24\u00a0h", // non-breaking space keeps "24 h" together
     available: "Disponible",
     title: "Transformons vos données brutes en décisions.",
     text: "Je suis ouvert aux postes de Data Scientist, Data Engineer et Machine Learning Engineer, sur site partout au Maroc ou à distance dans le monde entier, et immédiatement disponible.",

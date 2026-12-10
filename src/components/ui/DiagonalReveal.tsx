@@ -20,18 +20,23 @@ export function DiagonalReveal({
   className = "",
   as: Tag = "p",
   followScroll = true,
+  early = false,
 }: {
   text: string;
   className?: string;
   as?: "p" | "li";
   /** false: only the one-time sweep when it appears (for text revealed by a click, e.g. an opened row) */
   followScroll?: boolean;
+  /** true: lights up sooner, done while the text is still in the lower part of the screen (for text
+      near the end of a page, e.g. the contact card) */
+  early?: boolean;
 }) {
   const ref = useRef<HTMLElement>(null);
   const keys = useRef<number[]>([]);
   const reduce = useReducedMotion();
   // From when the paragraph's top enters the lower part of the screen until its end passes the middle
-  const { scrollYProgress } = useScroll({ target: ref, offset: ["start 0.88", "end 0.5"] });
+  // (early: from when it enters until its end is at 80% of the screen height)
+  const { scrollYProgress } = useScroll({ target: ref, offset: early ? ["start 1", "end 0.8"] : ["start 0.88", "end 0.5"] });
   // One-time sweep for text already on screen: the shown state is the smaller of the two
   const entrance = useMotionValue(0);
   const introDone = useIntroDone();

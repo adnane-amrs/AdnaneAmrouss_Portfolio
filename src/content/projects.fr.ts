@@ -291,4 +291,62 @@ export const projectsFr: Project[] = [
       ],
     },
   },
+  {
+    slug: "dbt-databricks-pipeline",
+    short: "dbt + Databricks",
+    visual: "lineage",
+    covers: [
+      "/projects/dbt-databricks-pipeline/light/1.png",
+      "/projects/dbt-databricks-pipeline/light/2.png",
+      "/projects/dbt-databricks-pipeline/light/3.png",
+      "/projects/dbt-databricks-pipeline/light/4.png",
+    ],
+    coversLightTheme: [
+      "/projects/dbt-databricks-pipeline/dark/1.png",
+      "/projects/dbt-databricks-pipeline/dark/2.png",
+      "/projects/dbt-databricks-pipeline/dark/3.png",
+      "/projects/dbt-databricks-pipeline/dark/4.png",
+    ],
+    poster: true,
+    period: "2026",
+    title: "Pipeline d'offres d'emploi avec dbt et Databricks",
+    category: "Ingénierie data",
+    description:
+      "Un projet dbt sur Databricks qui transforme des offres d'emploi collectées en modèles de staging propres et documentés, environ 692 000 lignes.",
+    stack: ["dbt", "Databricks", "Unity Catalog", "SQL", "Jinja", "Python", "uv"],
+    link: "https://github.com/adnane-amrs/dbt-databricks-pipeline",
+    details: {
+      type: "Projet personnel",
+      context:
+        "Les offres d'emploi collectées et les compétences qui en sont extraites sont stockées dans des tables brutes d'un catalogue Databricks. Ce projet les lit comme sources dbt et construit une couche de staging sur un SQL warehouse Databricks : noms de colonnes cohérents, textes nettoyés, salaires et avantages transformés en colonnes structurées, et lignes signalées en erreur par le scraper retirées. Des catalogues raw, dev et prod séparés isolent le développement de la production.",
+      objectives: [
+        "Lire les offres et les compétences brutes depuis Databricks comme sources dbt documentées.",
+        "Transformer les salaires et les avantages en texte libre en colonnes filtrables et agrégeables.",
+        "Documenter chaque modèle et chaque colonne, avec les descriptions renvoyées dans Databricks.",
+      ],
+      steps: [
+        {
+          title: "Environnement",
+          text: "uv gère Python 3.13 et dbt avec l'adaptateur dbt-databricks. Le profil dbt se connecte à un SQL warehouse Databricks avec Unity Catalog, et les identifiants restent hors du dépôt.",
+        },
+        {
+          title: "Sources",
+          text: "Les tables brutes des offres et des compétences sont déclarées comme sources dbt depuis le catalogue raw.",
+        },
+        {
+          title: "Staging",
+          text: "stg_job_postings retire les lignes signalées en erreur par le scraper (il en reste environ 692 000), nettoie les noms d'entreprise, enlève le préfixe 'via ' de la plateforme et renomme les colonnes. stg_job_skills garde une ligne par offre et par compétence.",
+        },
+        {
+          title: "Parsing",
+          text: "Des macros Jinja découpent le texte du salaire en minimum, maximum, moyenne, période de paie et devise, et une boucle Jinja transforme les avantages comme l'assurance santé ou les congés payés en indicateurs vrai/faux.",
+        },
+      ],
+      highlights: [
+        "Texte des salaires découpé en colonnes structurées grâce à des macros Jinja réutilisables.",
+        "Descriptions des colonnes écrites dans Databricks comme commentaires de table (persist_docs).",
+        "Couche de staging terminée ; les couches intermediate et marts sont les prochaines étapes.",
+      ],
+    },
+  },
 ];

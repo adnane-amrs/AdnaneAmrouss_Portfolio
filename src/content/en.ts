@@ -101,7 +101,7 @@ export const en: Dictionary = {
     related: "Related project",
     labels: { does: "What I do", focus: "Focus areas", stack: "Tech I use", viewProject: "View project" },
     index: {
-      title: ["Six fields,", "one", "way of working."],
+      title: ["Six fields,", "each", "with its own tools."],
       description: "From the pipeline that brings data in, to the model that learns from it, to the app or dashboard that puts it to use: six fields I work across, with the tools I rely on in each.",
       of: "of",
     },
@@ -219,11 +219,11 @@ export const en: Dictionary = {
         logo: site.logos.freelance,
         period: "2026 – Present",
         location: "Remote",
-        tags: ["Python", "SQL", "ETL / ELT", "Data modelling"],
+        tags: ["Python", "SQL", "dbt", "Airflow", "Kestra", "GCP", "Terraform", "Snowflake", "Databricks", "Docker", "Data quality"],
         points: [
-          "Build and automate data pipelines for clients, from scoping the need to delivery.",
-          "Clean, test and model client data into analysis-ready tables they can trust.",
-          "Work fully remote, with clear updates at every step.",
+          "Build ELT pipelines for clients with dbt, orchestrated with Airflow or Kestra, on GCP, Snowflake or Databricks.",
+          "Put data quality checks at every step and model raw data into tested, documented tables clients can trust.",
+          "Provision cloud resources with Terraform and package the work in Docker, fully remote, with clear updates.",
         ],
       },
       {
@@ -232,11 +232,11 @@ export const en: Dictionary = {
         logo: site.logos.d3soft,
         period: "Mar. 2026 – Jul. 2026",
         location: "Tangier, Morocco",
-        tags: ["YOLO", "OCR", "OpenCV"],
+        tags: ["Python", "PyTorch", "YOLO", "OCR", "OpenCV", "Label Studio", "NumPy", "pandas"],
         points: [
-          "Trained and fine-tuned YOLO models and integrated OCR/OpenCV pipelines for automated document extraction.",
-          "Automated manual data entry into the system, removing wasted employee time and reaching 70% of business targets.",
-          "Evaluated model performance (precision, mAP) and optimised inference speed for scalable production use.",
+          "Annotated document images in Label Studio, then trained and fine-tuned YOLO models with PyTorch.",
+          "Built OCR/OpenCV pipelines that automate manual data entry, reaching 70% of business targets.",
+          "Evaluated the models (precision, mAP) and optimised inference speed for production.",
         ],
       },
       {
@@ -346,7 +346,7 @@ export const en: Dictionary = {
     ],
   },
   contact: {
-    note: "The quickest way to reach me is by email",
+    note: "I usually reply within a day",
     available: "Available now",
     title: "Let's turn your raw data into decisions.",
     text: "I'm open to Data Scientist, Data Engineer and Machine Learning Engineer roles, on site anywhere in Morocco or remote worldwide, and can start immediately.",

@@ -28,13 +28,10 @@ export function Contact() {
         <div className={styles.top}>
           <div className={styles.note}>
             <span className={styles.avatar}>
-              <Image src={site.avatar} alt="" fill sizes="44px" className={styles.cover} />
+              <Image src="/portfolio-picture-green.jpg" alt="" fill sizes="48px" className={styles.cover} />
             </span>
-            {/* Full name over the role */}
-            <span className={styles.person}>
-              <strong>{site.name}</strong>
-              <span>{t.hero.role}</span>
-            </span>
+            {/* One short muted line next to the photo, as in the Sunroom reference */}
+            <span className={styles.noteText}>{contact.note}</span>
           </div>
           {/* Phones and tablets: the top bar already says "Available now" */}
           <span className="badge hide-below-bar">
@@ -48,7 +45,7 @@ export function Contact() {
           {/* Finishes higher than the default: at the page bottom this title can't scroll above ~55% */}
           <FlipText segments={[{ text: contact.title }]} from="#cfccc3" range={[0.95, 0.62]} />
         </h2>
-        <DiagonalReveal className={styles.text} text={contact.text} />
+        <DiagonalReveal className={styles.text} text={contact.text} early />
 
         <div className={styles.bottom}>
           <div className={styles.actions}>

@@ -8,13 +8,14 @@ import { useHoverGroup } from "@/components/ui/useHoverGroup";
 import styles from "./layout.module.css";
 
 export function Footer() {
-  const { t, locale } = useLanguage();
+  const { t } = useLanguage();
   const hover = useHoverGroup();
   const year = new Date().getFullYear();
 
+  // As in the Sunroom reference: copyright on the left, a line in the middle, three page links on the right
   const links = [
-    { id: "about", label: t.footer.about },
     { id: "projects", label: t.footer.work },
+    { id: "about", label: t.footer.about },
     { id: "contact", label: t.footer.contact },
   ];
 
@@ -22,7 +23,7 @@ export function Footer() {
     <footer className={styles.footer}>
       <div className={`container ${styles.footerRow}`}>
         <p>
-          © {year} {site.name}. {t.footer.rights}.
+          © {year} {site.name}
         </p>
         <p className={styles.footerTagline}>{t.footer.tagline}</p>
         <nav className={styles.footerLinks} aria-label="Footer" {...hover.group}>
@@ -32,10 +33,6 @@ export function Footer() {
               {link.label}
             </TransitionLink>
           ))}
-          <a href={site.cv[locale]} download className="hover-item" {...hover.item("resume")}>
-            {hover.highlight("resume", styles.footerHighlight)}
-            {t.nav.cta}
-          </a>
         </nav>
       </div>
     </footer>

@@ -291,4 +291,62 @@ export const projectsEn: Project[] = [
       ],
     },
   },
+  {
+    slug: "dbt-databricks-pipeline",
+    short: "dbt + Databricks",
+    visual: "lineage",
+    covers: [
+      "/projects/dbt-databricks-pipeline/light/1.png",
+      "/projects/dbt-databricks-pipeline/light/2.png",
+      "/projects/dbt-databricks-pipeline/light/3.png",
+      "/projects/dbt-databricks-pipeline/light/4.png",
+    ],
+    coversLightTheme: [
+      "/projects/dbt-databricks-pipeline/dark/1.png",
+      "/projects/dbt-databricks-pipeline/dark/2.png",
+      "/projects/dbt-databricks-pipeline/dark/3.png",
+      "/projects/dbt-databricks-pipeline/dark/4.png",
+    ],
+    poster: true,
+    period: "2026",
+    title: "Job Postings Pipeline with dbt & Databricks",
+    category: "Data Engineering",
+    description:
+      "A dbt project on Databricks that turns scraped job postings into clean, documented staging models, about 692k rows.",
+    stack: ["dbt", "Databricks", "Unity Catalog", "SQL", "Jinja", "Python", "uv"],
+    link: "https://github.com/adnane-amrs/dbt-databricks-pipeline",
+    details: {
+      type: "Personal project",
+      context:
+        "Scraped job postings and the skills extracted from them sit as raw tables in a Databricks catalog. This project reads them as dbt sources and builds a staging layer on a Databricks SQL warehouse: consistent column names, trimmed text, salaries and benefits turned into structured columns, and the rows the scraper flagged as errors removed. Separate raw, dev and prod catalogs keep development apart from production.",
+      objectives: [
+        "Read the raw postings and skills from Databricks as documented dbt sources.",
+        "Turn free-text salaries and benefit tags into columns that can be filtered and aggregated.",
+        "Document every model and column, with the descriptions written back to Databricks.",
+      ],
+      steps: [
+        {
+          title: "Setup",
+          text: "uv manages Python 3.13 and dbt with the dbt-databricks adapter. The dbt profile connects to a Databricks SQL warehouse with Unity Catalog, and the credentials stay outside the repository.",
+        },
+        {
+          title: "Sources",
+          text: "The raw job postings and job skills tables are declared as dbt sources from the raw catalog.",
+        },
+        {
+          title: "Staging",
+          text: "stg_job_postings drops the rows the scraper flagged as errors (about 692k rows remain), trims company names, strips the 'via ' prefix from the platform and renames columns. stg_job_skills keeps one row per job and skill.",
+        },
+        {
+          title: "Parsing",
+          text: "Jinja macros parse the salary text into minimum, maximum, average, pay period and currency, and a Jinja loop turns benefit tags such as health insurance or paid time off into true/false flags.",
+        },
+      ],
+      highlights: [
+        "Salary text parsed into structured columns with reusable Jinja macros.",
+        "Column descriptions written to Databricks as table comments (persist_docs).",
+        "Staging layer done; intermediate and mart layers come next.",
+      ],
+    },
+  },
 ];

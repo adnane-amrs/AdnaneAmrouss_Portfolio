@@ -1,10 +1,9 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
 import { site, type Project } from "@/content";
 import { useLanguage } from "@/providers/LanguageProvider";
-import { ArrowUpRight, Github } from "@/components/ui/Icons";
+import { Github } from "@/components/ui/Icons";
 import { Reveal } from "@/components/ui/Reveal";
 import { DiagonalReveal } from "@/components/ui/DiagonalReveal";
 import { ProjectVisual } from "@/components/widgets/ProjectVisual";
@@ -42,39 +41,18 @@ export function Projects() {
   );
 }
 
-/**
- * Details stay hidden until the card is hovered (or focused). On touch screens, which have
- * no hover, the first tap reveals them and a second tap opens the project.
- */
-function useTapToReveal() {
-  const [open, setOpen] = useState(false);
-  const onClick = (e: React.MouseEvent) => {
-    if (!open && window.matchMedia("(hover: none)").matches) {
-      e.preventDefault();
-      setOpen(true);
-    }
-  };
-  return { open, onClick };
-}
-
 function ProjectCard({ project, featured = false, delay = 0 }: { project: Project; featured?: boolean; delay?: number }) {
   const { t } = useLanguage();
   const { projects } = t;
-  const { open, onClick } = useTapToReveal();
 
   return (
-    <Reveal
-      delay={delay}
-      className={`card ${styles.card} ${featured ? styles.featured : styles.small}`}
-      data-open={open || undefined}
-    >
+    <Reveal delay={delay} className={`card ${styles.card} ${featured ? styles.featured : styles.small}`}>
       {/* Overlay link keeps the whole card clickable without nesting the "View code" link inside it */}
       <Link
         href={`/projects/${project.slug}`}
         className={styles.cardLink}
         data-cursor="view"
         aria-label={`${projects.viewProject}: ${project.title}`}
-        onClick={onClick}
       />
 
       <div className={styles.media}>
@@ -91,36 +69,26 @@ function ProjectCard({ project, featured = false, delay = 0 }: { project: Projec
           className={styles.visual}
         />
         {featured && <span className={styles.flag}>{projects.featured}</span>}
-
-        {/* Hidden details: slide up over the mockup on hover / focus / first tap */}
-        <div className={styles.reveal}>
-          <p className={styles.desc}>{project.description}</p>
-          <div className={styles.revealFoot}>
-            <div className={styles.chips}>
-              <span className="chip">{project.category}</span>
-              {project.stack.slice(0, 2).map((s) => (
-                <span key={s} className="chip">
-                  {s}
-                </span>
-              ))}
-            </div>
-            {project.link && (
-              <a href={project.link} target="_blank" rel="noreferrer" className={`btn btn-ghost ${styles.code}`}>
-                <Github size={13} /> {projects.viewCode}
-              </a>
-            )}
-          </div>
-        </div>
       </div>
 
+      {/* Always visible under the picture (as in the reference): title and year, the short
+          description, and the field and main tools as tags */}
       <div className={styles.meta}>
-        <h3 className={styles.title}>
-          {project.title}
-          <span>{project.period}</span>
-        </h3>
-        <span className={styles.arrow} aria-hidden>
-          <ArrowUpRight />
-        </span>
+        <div className={styles.metaText}>
+          <h3 className={styles.title}>
+            {project.title}
+            <span>{project.period}</span>
+          </h3>
+          <p className={styles.desc}>{project.description}</p>
+        </div>
+        <div className={styles.chips}>
+          <span className="chip">{project.category}</span>
+          {project.stack.slice(0, 2).map((s) => (
+            <span key={s} className="chip">
+              {s}
+            </span>
+          ))}
+        </div>
       </div>
     </Reveal>
   );
@@ -129,10 +97,9 @@ function ProjectCard({ project, featured = false, delay = 0 }: { project: Projec
 function MoreCard({ delay }: { delay: number }) {
   const { t } = useLanguage();
   const { more } = t.projects;
-  const { open, onClick } = useTapToReveal();
 
   return (
-    <Reveal delay={delay} className={`card ${styles.card} ${styles.small}`} data-open={open || undefined}>
+    <Reveal delay={delay} className={`card ${styles.card} ${styles.small}`}>
       <a
         href={site.github}
         target="_blank"
@@ -140,7 +107,6 @@ function MoreCard({ delay }: { delay: number }) {
         className={styles.cardLink}
         data-cursor="view"
         aria-label={more.title}
-        onClick={onClick}
       />
       <div className={styles.media}>
         <div className={styles.moreStage} aria-hidden>
@@ -162,27 +128,21 @@ function MoreCard({ delay }: { delay: number }) {
             </p>
           </div>
         </div>
-
-        <div className={styles.reveal}>
-          <p className={styles.desc}>{more.text}</p>
-          <div className={styles.revealFoot}>
-            <div className={styles.chips}>
-              <span className="chip">
-                <Github size={11} /> {more.cta}
-              </span>
-            </div>
-          </div>
-        </div>
       </div>
 
       <div className={styles.meta}>
-        <h3 className={styles.title}>
-          {more.title}
-          <span>@{site.githubHandle}</span>
-        </h3>
-        <span className={styles.arrow} aria-hidden>
-          <ArrowUpRight />
-        </span>
+        <div className={styles.metaText}>
+          <h3 className={styles.title}>
+            {more.title}
+            <span>@{site.githubHandle}</span>
+          </h3>
+          <p className={styles.desc}>{more.text}</p>
+        </div>
+        <div className={styles.chips}>
+          <span className="chip">
+            <Github size={11} /> {more.cta}
+          </span>
+        </div>
       </div>
     </Reveal>
   );

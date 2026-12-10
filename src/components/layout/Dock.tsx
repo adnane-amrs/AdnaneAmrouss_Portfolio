@@ -10,7 +10,6 @@ import { usePageTransition } from "@/providers/PageTransition";
 import { navIdFor, ROUTES } from "./routes";
 import { useIntroDone } from "./Intro";
 import { Briefcase, Grid, Home, Layers, Mail, User } from "@/components/ui/Icons";
-import { useHoverGroup } from "@/components/ui/useHoverGroup";
 import { ArrowUpRight } from "@/components/ui/Icons";
 import { TransitionLink } from "@/components/ui/TransitionLink";
 import { LanguageSwitch } from "./LanguageSwitch";
@@ -52,7 +51,6 @@ export function Dock() {
   const [pending, setPending] = useState<string | null>(null);
   useEffect(() => setPending(null), [pathname]);
   const active = pending ?? navIdFor(pathname);
-  const linkHover = useHoverGroup();
   const [open, setOpen] = useState(false);
   const [origin, setOrigin] = useState({ x: 0, y: 0 });
   const [scrolling, setScrolling] = useState(false);
@@ -230,14 +228,12 @@ export function Dock() {
           </span>
         </button>
 
-        {/* Computers: Home and every page as a link, a lime underline on the current one (glides when switching) */}
-        <ul className={styles.barLinks} {...linkHover.group}>
+        {/* Computers: Home and every page as a plain text link; it brightens on hover and on the current page */}
+        <ul className={styles.barLinks}>
           {[{ id: "top", label: t.nav.home }, ...t.nav.links].map((link) => {
             const isActive = link.id === activeId;
             return (
-              <li key={link.id} className="hover-item" {...linkHover.item(link.id)}>
-                {linkHover.highlight(link.id, styles.barLinkHover)}
-                {isActive && <motion.span layoutId="bar-active-page" className={styles.barLinkActive} transition={spring} />}
+              <li key={link.id}>
                 <a
                   href={ROUTES[link.id]}
                   className={styles.barLink}

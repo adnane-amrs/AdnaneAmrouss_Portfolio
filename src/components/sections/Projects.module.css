@@ -14,13 +14,6 @@
   display: flex;
   flex-direction: column;
   padding: 8px;
-  transition: background 0.3s var(--ease);
-}
-
-.card:hover,
-.card:focus-within,
-.card[data-open] {
-  background: var(--card-hover);
 }
 
 .cardLink {
@@ -46,16 +39,19 @@
   aspect-ratio: 1.42 / 1;
 }
 
-.visual > div:first-child {
-  will-change: transform;
+/* Hover (as in the reference): only the picture zooms in a little; the text stays put */
+.media > :first-child {
+  transition: transform 0.7s var(--ease);
 }
 
-.card:hover .visual > div:first-child {
-  transform: translateY(-1.2cqw);
+@media (hover: hover) {
+  .card:hover .media > :first-child {
+    transform: scale(1.03);
+  }
 }
 
-.card:hover .visual > div:last-child {
-  transform: translateY(-2cqw) rotate(-1deg);
+.card:has(.cardLink:focus-visible) .media > :first-child {
+  transform: scale(1.03);
 }
 
 .flag {
@@ -75,65 +71,25 @@
   font-weight: 500;
 }
 
-/* ---------- Hidden details (revealed on hover / focus / first tap) ---------- */
-.reveal {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  /* Above the card link so "View code" stays clickable; the rest lets clicks through */
-  z-index: 2;
-  /* A dark overlay in both themes: its text, chips and button keep the dark-theme colours */
-  --text: #f3f2ee;
-  --text-2: #c9c8c2;
-  --tint-2: rgba(255, 255, 255, 0.08);
-  --accent-bg: rgba(198, 243, 106, 0.12);
-  --accent-text: #d5f594;
+/* ---------- Under the picture: title, description and tags ---------- */
+.meta {
   display: flex;
-  flex-direction: column;
-  gap: 12px;
-  padding: 64px 18px 16px;
-  background: linear-gradient(to top, rgba(12, 12, 12, 0.95) 0%, rgba(12, 12, 12, 0.88) 55%, rgba(12, 12, 12, 0) 100%);
-  opacity: 0;
-  transform: translateY(18px);
-  pointer-events: none;
-  transition:
-    opacity 0.4s ease,
-    transform 0.55s var(--ease);
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px 24px;
+  padding: 16px 12px 10px;
 }
 
-.card:hover .reveal,
-.card:focus-within .reveal,
-.card[data-open] .reveal {
-  opacity: 1;
-  transform: none;
+.metaText {
+  min-width: 0;
 }
 
 .desc {
-  max-width: 520px;
+  max-width: 560px;
+  margin-top: 6px;
   font-size: var(--fs-small);
   line-height: 1.55;
-  color: var(--text-2);
-}
-
-.revealFoot {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  flex-wrap: wrap;
-}
-
-.featured .reveal {
-  flex-direction: row;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 24px;
-  padding: 72px 22px 18px;
-}
-
-.featured .revealFoot {
-  flex: none;
+  color: var(--muted);
 }
 
 .chips {
@@ -142,28 +98,17 @@
   gap: 5px;
 }
 
-/* Tech chips light up in the soft lime accent while the card is active */
-.card:hover .chips :global(.chip),
-.card:focus-within .chips :global(.chip),
-.card[data-open] .chips :global(.chip) {
-  background: var(--accent-bg);
-  color: var(--accent-text);
+.featured .chips {
+  flex: none;
+  justify-content: flex-end;
 }
 
-.code {
-  height: 30px;
-  padding: 0 12px;
-  font-size: 13px;
-  pointer-events: auto;
-}
-
-/* ---------- Always-visible title row ---------- */
-.meta {
-  display: flex;
-  align-items: center;
+/* Grid cards: the tags go under the text */
+.small .meta {
+  flex: 1;
+  flex-direction: column;
+  align-items: stretch;
   justify-content: space-between;
-  gap: 16px;
-  padding: 14px 10px 8px 12px;
 }
 
 .title {
@@ -186,29 +131,6 @@
   letter-spacing: 0;
   color: var(--faint);
   white-space: nowrap;
-}
-
-.arrow {
-  display: grid;
-  place-items: center;
-  flex: none;
-  width: 30px;
-  height: 30px;
-  border-radius: 50%;
-  background: var(--tint-2);
-  color: var(--text-2);
-  transition:
-    background 0.3s var(--ease),
-    color 0.3s var(--ease),
-    transform 0.4s var(--ease);
-}
-
-.card:hover .arrow,
-.card:focus-within .arrow,
-.card[data-open] .arrow {
-  background: var(--cream);
-  color: var(--cream-ink);
-  transform: rotate(45deg);
 }
 
 /* ---------- "More on GitHub" visual ---------- */
@@ -245,10 +167,6 @@
   transition: transform 1s var(--ease);
 }
 
-.card:hover .moreMark {
-  transform: rotate(-8deg) scale(1.05);
-}
-
 .term {
   position: relative;
   width: 70cqw;
@@ -263,10 +181,6 @@
   line-height: 1.75;
   color: var(--text-2);
   transition: transform 0.9s var(--ease);
-}
-
-.card:hover .term {
-  transform: translateY(-1.6cqw);
 }
 
 .termBar {
@@ -334,8 +248,7 @@
     aspect-ratio: 1.7 / 1;
   }
 
-  /* The taller mobile card leaves room to enlarge the mockup's main scene and card.
-     `scale` composes with the hover `transform`, so the two don't override each other. */
+  /* The taller mobile card leaves room to enlarge the mockup's main scene and card. */
   .featured .visual > div:first-child {
     scale: 1.32;
   }
@@ -344,18 +257,12 @@
     scale: 1.2;
   }
 
-  .featured .reveal {
+  .featured .meta {
     flex-direction: column;
     align-items: stretch;
-    gap: 12px;
-    padding: 56px 16px 14px;
   }
 
-  .reveal {
-    padding: 56px 14px 14px;
-  }
-
-  .desc {
-    font-size: var(--fs-small);
+  .featured .chips {
+    justify-content: flex-start;
   }
 }
