@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Analytics } from "@vercel/analytics/next";
-import { Bricolage_Grotesque, Geist_Mono, Instrument_Serif, Inter } from "next/font/google";
+import localFont from "next/font/local";
 import { LanguageProvider } from "@/providers/LanguageProvider";
 import { SmoothScroll } from "@/providers/SmoothScroll";
 import { PageTransitionProvider } from "@/providers/PageTransition";
@@ -12,32 +12,35 @@ import { site } from "@/content/site";
 import "./globals.css";
 
 // Same pairing as the Sunroom reference: Bricolage Grotesque for headings, Inter for text.
-const bricolage = Bricolage_Grotesque({
-  subsets: ["latin", "latin-ext"],
-  weight: "variable",
-  axes: ["opsz"],
+// The font files live in ./fonts (the Google Fonts "latin" files, which cover English, French and the
+// site's punctuation), so builds never depend on downloading them from Google: a bad response from
+// Google during a build used to fail the whole deploy.
+const bricolage = localFont({
+  src: "./fonts/bricolage-grotesque-latin-variable.woff2", // variable: weight 200–800 and optical size
+  weight: "200 800",
   variable: "--font-bricolage",
   display: "swap",
 });
 
-const inter = Inter({
-  subsets: ["latin", "latin-ext"],
-  weight: ["400", "500", "600"],
+const inter = localFont({
+  src: "./fonts/inter-latin-variable.woff2", // variable: weights 400–600
+  weight: "400 600",
   variable: "--font-inter",
   display: "swap",
 });
 
-const geistMono = Geist_Mono({
-  subsets: ["latin"],
-  weight: ["400", "500"],
+const geistMono = localFont({
+  src: "./fonts/geist-mono-latin-variable.woff2", // variable: weights 400–500
+  weight: "400 500",
   variable: "--font-geist-mono",
   display: "swap",
 });
 
-const instrument = Instrument_Serif({
-  subsets: ["latin"],
-  weight: "400",
-  style: ["normal", "italic"],
+const instrument = localFont({
+  src: [
+    { path: "./fonts/instrument-serif-latin-400.woff2", weight: "400", style: "normal" },
+    { path: "./fonts/instrument-serif-latin-400-italic.woff2", weight: "400", style: "italic" },
+  ],
   variable: "--font-instrument",
   display: "swap",
 });
