@@ -33,8 +33,8 @@ export function Contact() {
             {/* One short muted line next to the photo, as in the Sunroom reference */}
             <span className={styles.noteText}>{contact.note}</span>
           </div>
-          {/* Phones and tablets: the top bar already says "Available now" */}
-          <span className="badge hide-below-bar">
+          {/* Computers: next to the photo line. Phones and tablets: shown instead of it */}
+          <span className="badge">
             <span className="badge-dot" aria-hidden />
             {contact.available}
           </span>

@@ -141,3 +141,10 @@
   background: color-mix(in srgb, var(--cream-ink) 9%, transparent);
   box-shadow: none;
 }
+
+/* Phones and tablets: "Available now" takes the place of the photo and the reply line */
+@media (max-width: 899px) {
+  .note {
+    display: none;
+  }
+}
