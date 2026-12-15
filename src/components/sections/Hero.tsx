@@ -4,12 +4,13 @@ import Image from "next/image";
 import { motion } from "framer-motion";
 import { useEffect, useState } from "react";
 import { site } from "@/content";
+import { en } from "@/content/en";
 import { useLanguage } from "@/providers/LanguageProvider";
 import { ArrowUpRight, MapPin } from "@/components/ui/Icons";
 import { TransitionLink } from "@/components/ui/TransitionLink";
 import { FlipText } from "@/components/ui/FlipText";
 import { RotatingWords } from "@/components/ui/RotatingWords";
-import { useHoverGroup } from "@/components/ui/useHoverGroup";
+import { ToolLogo } from "@/components/ui/ToolLogo";
 import { useIntroDone } from "@/components/layout/Intro";
 import styles from "./Hero.module.css";
 
@@ -18,22 +19,8 @@ const ease = [0.22, 1, 0.36, 1] as const;
 const INTRO_OFFSET = 0.35;
 
 
-const TOOLS = [
-  "Python",
-  "PyTorch",
-  "Apache Spark",
-  "Kafka",
-  "dbt",
-  "TensorFlow",
-  "Azure",
-  "Docker",
-  "MLflow",
-  "Power BI",
-  "OpenCV",
-  "Terraform",
-];
-
-const pad = (n: number) => String(n).padStart(2, "0");
+// Every tool of the Skills page, once each ("Advanced SQL" is left out: "SQL" is already there)
+const TOOLS = [...new Set(en.skills.items.flatMap((item) => item.stack))].filter((tool) => tool !== "Advanced SQL");
 
 /** Entrance that waits for the intro loader to start revealing the page */
 function useEnter() {
@@ -50,7 +37,7 @@ function useEnter() {
 
 /**
  * The home page hero: the intro card (who, availability, a headline, actions) and the portrait, then the
- * quick numbers (local time, internships, what I'm looking for, graduation) and the tools strip.
+ * quick numbers (local time, internships, the roles I'm available for, graduation) and the tools strip.
  */
 export function Hero() {
   const { t, locale } = useLanguage();
@@ -94,10 +81,10 @@ export function Hero() {
               {hero.bio}
             </motion.p>
             <motion.p className={styles.where} {...enter(0.46)}>
-              <MapPin /> {hero.remote}
+              <MapPin size={20} /> {hero.remote}
             </motion.p>
             <motion.div className={styles.actions} {...enter(0.52)}>
-              <TransitionLink href="/contact" className="btn btn-light">
+              <TransitionLink href="/about" className="btn btn-light">
                 {hero.cta} <ArrowUpRight />
               </TransitionLink>
               <TransitionLink href="/work" className="btn btn-ghost">
@@ -171,6 +158,7 @@ export function Hero() {
               <ul key={copy} className={styles.toolsList} aria-hidden={copy === 1}>
                 {TOOLS.map((tool, i) => (
                   <li key={tool} className={styles[`tool${i % 5}`]}>
+                    <ToolLogo name={tool} className={styles.toolLogo} />
                     {tool}
                   </li>
                 ))}

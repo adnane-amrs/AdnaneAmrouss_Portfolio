@@ -111,7 +111,6 @@ src/
 │   ├── contact/            # Contact form
 │   ├── widgets/            # Animated project mockups
 │   └── ui/                 # FlipText, Reveal, TransitionLink, Icons
-├── hooks/                  # Lenis-aware section scrolling
 └── providers/              # Language, smooth scroll, page transitions
 ```
 

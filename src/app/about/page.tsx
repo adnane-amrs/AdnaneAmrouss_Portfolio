@@ -4,6 +4,7 @@ import { site } from "@/content/site";
 import { Footer } from "@/components/layout/Footer";
 import { PageIntro } from "@/components/layout/PageIntro";
 import { About } from "@/components/sections/About";
+import { WorldMap } from "@/components/sections/WorldMap";
 import { Experience } from "@/components/sections/Experience";
 import { Contact } from "@/components/sections/Contact";
 
@@ -23,6 +24,7 @@ export default function AboutPage() {
       <main className="page">
         <PageIntro id="about" />
         <About />
+        <WorldMap />
         <Experience />
         <Contact />
       </main>

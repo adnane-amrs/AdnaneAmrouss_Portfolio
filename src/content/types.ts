@@ -5,21 +5,11 @@ export interface NavLink {
   label: string;
 }
 
-export interface SkillGroup {
-  title: string;
-  tags: string[];
-}
-
-export type SkillIcon = "pipeline" | "chart" | "spark" | "code" | "cloud" | "dashboard";
-
-/** One row of the Skills accordion. */
+/** One field of the Skills page. */
 export interface SkillItem {
   name: string;
   summary: string;
-  /** Filter category; rows with the same text share a filter pill. */
-  category: string;
-  icon: SkillIcon;
-  /** Slug of a related project, shown as a card when the row is open. */
+  /** Slug of a related project, shown as a card with the field. */
   project: string;
   /** Opening sentence of the "What I do" panel. */
   intro: string;
@@ -60,8 +50,6 @@ export type ProjectVisualKind =
 export interface Project {
   /** URL segment of the detail page: /projects/<slug>. Must be identical in every language. */
   slug: string;
-  /** Short name for tight spots (the project row on the home page) */
-  short?: string;
   visual: ProjectVisualKind;
   /**
    * Images in /public/projects/<slug>/, cover first. One image: a background behind the mockup
@@ -107,6 +95,9 @@ export interface ProjectPageLabels {
   contact: string;
 }
 
+/** Cities the routes of the world map go to (positions in sections/WorldMap.tsx). */
+export type WorldCity = "london" | "paris" | "newYork" | "sanFrancisco" | "saoPaulo" | "capeTown" | "dubai" | "singapore" | "tokyo" | "sydney";
+
 export interface Degree {
   title: string;
   logo?: Logo;
@@ -137,8 +128,6 @@ export interface Dictionary {
   /** Intro loader shown while the site opens */
   loader: { rights: string; hello: string; loading: string };
   hero: {
-    /** Small uppercase line above the name. */
-    eyebrow: string;
     role: string;
     available: string;
     /** Shown on the status line after "available". */
@@ -171,11 +160,9 @@ export interface Dictionary {
   sections: {
     work: string;
     workIntro: string;
-    about: string;
     experience: string;
     skills: string;
     skillsIntro: string;
-    contact: string;
   };
   about: {
     eyebrow: string;
@@ -184,9 +171,11 @@ export interface Dictionary {
     paragraphs: string[];
     facts: { label: string; value: string }[];
     principles: { title: string; text: string }[];
+    /** World map: headline (the second part in the italic serif), a short line, the label on Tangier,
+        how to use the map, its buttons, a description for screen readers and the name of each city. */
+    world: { title: [string, string]; text: string; home: string; hint: string; zoomIn: string; zoomOut: string; reset: string; alt: string; cities: Record<WorldCity, string> };
   };
   experience: {
-    label: string;
     columns: [string, string, string];
     latest: string;
     /** Headline of the experience index: the middle part is set in the italic serif. */
@@ -194,12 +183,8 @@ export interface Dictionary {
     items: Experience[];
   };
   skills: {
-    eyebrow: string;
-    /** Word after the count, e.g. "09 skills". */
-    countLabel: string;
-    all: string;
     related: string;
-    labels: { does: string; focus: string; stack: string; viewProject: string };
+    labels: { does: string; stack: string; viewProject: string };
     /** Scroll-driven index: headline in three parts (the middle one in italics), a short description, "of" in "01 of 06" */
     index: { title: [string, string, string]; description: string; of: string };
     items: SkillItem[];

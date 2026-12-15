@@ -31,14 +31,13 @@ export const en: Dictionary = {
     loading: "Loading",
   },
   hero: {
-    eyebrow: "Data Scientist & Engineer · Tangier, Morocco",
     role: "Data Scientist & Engineer, Morocco",
     available: "Available now",
     remote: "On site across Morocco or remote",
     headline: "From raw data to",
     headlineEndings: ["models that ship.", "pipelines that scale.", "dashboards people use.", "decisions you can trust."],
     bio: "I build data pipelines and the machine learning models that run on top of them, with a background in software engineering.",
-    cta: "Get in touch",
+    cta: "About me",
     secondary: "See the work",
     location: "Tangier, MA",
   },
@@ -51,7 +50,7 @@ export const en: Dictionary = {
     experienceValue: "3",
     experienceUnit: "completed",
     currently: "Currently",
-    currentlyValue: "Open to Data Scientist, Data Engineer and ML Engineer roles, on site anywhere in Morocco or remote worldwide",
+    currentlyValue: "Available for Data Scientist, Data Engineer and ML Engineer roles, on site anywhere in Morocco or remote worldwide",
     graduated: "Graduated",
     graduatedValue: "2026",
     graduatedUnit: "Master's",
@@ -60,11 +59,9 @@ export const en: Dictionary = {
   sections: {
     work: "Selected work",
     workIntro: "A mobile app, data platforms and machine learning projects, from a car-rental marketplace to daily-tested pipelines.",
-    about: "About",
     experience: "Experience",
     skills: "Skills",
     skillsIntro: "The fields I work in, what I actually do in each one and the tools I use. Open a row to see the details.",
-    contact: "Contact",
   },
   about: {
     eyebrow: "About",
@@ -72,7 +69,7 @@ export const en: Dictionary = {
     paragraphs: [
       "I studied computing at Sultan Moulay Slimane University in Beni Mellal, from a DUT in Computer Engineering to a Master of Excellence in Data Science, completed in 2026.",
       "I started in software engineering, building web and mobile apps, then moved to machine learning at D3 Soft in Tangier: computer vision models, OCR pipelines and faster inference.",
-      "Today I build the data pipeline first, then the model on top of it. I'm looking for a Data Scientist, Data Engineer or ML Engineer role, in Morocco or remote.",
+      "Today I build the data pipeline first, then the model on top of it. I'm available for Data Scientist, Data Engineer and ML Engineer roles, in Morocco or remote.",
     ],
     facts: [
       { label: "Degree", value: "Master of Excellence, Data Science & Information Systems Security" },
@@ -93,13 +90,32 @@ export const en: Dictionary = {
         text: "I optimise inference and package the work so it keeps running long after the demo.",
       },
     ],
+    world: {
+      title: ["Based in Morocco, available", "worldwide."],
+      text: "On site anywhere in Morocco, or remote with teams around the world.",
+      home: "Tangier, Morocco",
+      hint: "Drag the map, pick a city.",
+      zoomIn: "Zoom in",
+      zoomOut: "Zoom out",
+      reset: "Show the whole map",
+      alt: "World map: routes from Tangier, Morocco, to cities around the world, from San Francisco to Sydney.",
+      cities: {
+        london: "London",
+        paris: "Paris",
+        newYork: "New York",
+        sanFrancisco: "San Francisco",
+        saoPaulo: "São Paulo",
+        capeTown: "Cape Town",
+        dubai: "Dubai",
+        singapore: "Singapore",
+        tokyo: "Tokyo",
+        sydney: "Sydney",
+      },
+    },
   },
   skills: {
-    eyebrow: "What I do",
-    countLabel: "fields",
-    all: "All",
     related: "Related project",
-    labels: { does: "What I do", focus: "Focus areas", stack: "Tech I use", viewProject: "View project" },
+    labels: { does: "What I do", stack: "Tech I use", viewProject: "View project" },
     index: {
       title: ["Six fields,", "each", "with its own tools."],
       description: "From the pipeline that brings data in, to the model that learns from it, to the app or dashboard that puts it to use: six fields I work across, with the tools I rely on in each.",
@@ -109,8 +125,6 @@ export const en: Dictionary = {
       {
         name: "Data Engineering",
         summary: "Pipelines, ETL and data models",
-        category: "Data",
-        icon: "pipeline",
         project: "dbt-snowflake-airflow-pipeline",
         intro: "I build automated pipelines that turn raw data into clean, tested, analysis-ready tables.",
         does: [
@@ -125,8 +139,6 @@ export const en: Dictionary = {
       {
         name: "Data Science",
         summary: "Exploration, statistics and forecasting",
-        category: "Data",
-        icon: "chart",
         project: "document-classification-nlp",
         intro: "I explore data to answer concrete business questions, then turn the findings into models and forecasts.",
         does: [
@@ -141,8 +153,6 @@ export const en: Dictionary = {
       {
         name: "Machine Learning",
         summary: "Computer vision, NLP and deep learning",
-        category: "AI",
-        icon: "spark",
         project: "document-extraction-tms",
         intro: "I train, evaluate and optimise models, from classic machine learning to deep learning on images and text.",
         does: [
@@ -157,8 +167,6 @@ export const en: Dictionary = {
       {
         name: "Software Engineering",
         summary: "Web and mobile apps, APIs and security",
-        category: "Engineering",
-        icon: "code",
         project: "revzone-car-rental-app",
         intro: "I build full-stack web and mobile apps, with security and maintainability designed in from the start.",
         does: [
@@ -173,8 +181,6 @@ export const en: Dictionary = {
       {
         name: "Cloud & MLOps",
         summary: "Docker, CI/CD and orchestration",
-        category: "Engineering",
-        icon: "cloud",
         project: "dbt-snowflake-airflow-pipeline",
         intro: "I package and ship data and ML work so it keeps running reliably outside my laptop.",
         does: [
@@ -189,8 +195,6 @@ export const en: Dictionary = {
       {
         name: "BI & Analytics",
         summary: "Dashboards, reporting and data quality",
-        category: "Data",
-        icon: "dashboard",
         project: "dbt-duckdb-job-postings",
         intro: "I turn modelled data into dashboards and reports that people actually use to make decisions.",
         does: [
@@ -205,7 +209,6 @@ export const en: Dictionary = {
     ],
   },
   experience: {
-    label: "Where I have worked",
     columns: ["Period", "Role", "What I did"],
     latest: "Current",
     index: {
@@ -349,14 +352,14 @@ export const en: Dictionary = {
     note: "I usually reply within a day",
     available: "Available now",
     title: "Let's turn your raw data into decisions.",
-    text: "I'm open to Data Scientist, Data Engineer and Machine Learning Engineer roles, on site anywhere in Morocco or remote worldwide, and can start immediately.",
+    text: "I'm available for Data Scientist, Data Engineer and Machine Learning Engineer roles, on site anywhere in Morocco or remote worldwide, and can start immediately.",
     cta: "Send a message",
     channels: { email: "Email", phone: "Phone", github: "GitHub", cv: "Resume" },
   },
   contactPage: {
     metaTitle: "Contact | Adnane Amrouss",
     title: "Let's talk.",
-    intro: "Open to Data Scientist, Data Engineer and Machine Learning Engineer roles. Based in Tangier, on site anywhere in Morocco or remote worldwide. Available immediately.",
+    intro: "Available for Data Scientist, Data Engineer and Machine Learning Engineer roles. Based in Tangier, on site anywhere in Morocco or remote worldwide. I can start immediately.",
     direct: "Or reach me directly",
     fields: {
       name: { label: "Name", placeholder: "Your name" },

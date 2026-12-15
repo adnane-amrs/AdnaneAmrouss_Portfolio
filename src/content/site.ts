@@ -1,7 +1,6 @@
 // Personal details shared by every language.
 export const site = {
   name: "Adnane Amrouss",
-  shortName: "AMROUSS",
   email: "mradnane.amrouss@gmail.com",
   phone: "+212 766210264",
   phoneHref: "tel:+212766210264",
@@ -10,7 +9,6 @@ export const site = {
   githubHandle: "adnane-amrs",
   /** LinkedIn profile URL; while empty, the LinkedIn link is hidden. */
   linkedin: "" as string,
-  location: "Tangier, Morocco",
   photo: "/portfolio-picture.jpg",
   /** Same portrait with a lime glow behind; the hero fades to it on hover (tap on phones). */
   photoHover: "/portfolio-picture-hover.jpg",

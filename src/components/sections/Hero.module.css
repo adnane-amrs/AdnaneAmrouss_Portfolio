@@ -256,7 +256,7 @@
 .toolsInner {
   display: flex;
   width: max-content;
-  animation: marquee 42s linear infinite;
+  animation: marquee 227s linear infinite;
 }
 
 .tools:hover .toolsInner {
@@ -274,7 +274,17 @@
 
 /* The tool under the cursor glows in the lime accent (the strip pauses on hover) */
 .toolsList li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
   transition: color 0.3s ease;
+}
+
+/* One colour, the same as the name, so it takes the hover colour with it */
+.toolLogo {
+  flex: none;
+  width: 19px;
+  height: 19px;
 }
 
 .toolsList li:hover {

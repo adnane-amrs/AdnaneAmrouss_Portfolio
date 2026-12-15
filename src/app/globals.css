@@ -15,7 +15,6 @@
   --faint: #5f5e5a;
 
   --cream: #efede6;
-  --cream-2: #e4e1d8;
   --cream-ink: #121212;
   --cream-muted: #6d6b65;
   --cream-line: rgba(18, 18, 18, 0.1);
@@ -33,7 +32,6 @@
   --tint-1: rgba(255, 255, 255, 0.035);
   --tint-2: rgba(255, 255, 255, 0.06);
   --tint-3: rgba(255, 255, 255, 0.1);
-  --tint-4: rgba(255, 255, 255, 0.14);
   --shadow: rgba(0, 0, 0, 0.45);
   --shadow-soft: rgba(0, 0, 0, 0.3);
   --hover-surface: #ffffff; /* light button hover */
@@ -41,7 +39,6 @@
   /* Top menu (glass bar) */
   --dock-bg: rgba(26, 26, 28, 0.86);
   --dock-text: #8f8f95;
-  --dock-text-hover: #f3f2ee;
   --dock-text-active: #ffffff;
   --dock-pill: rgba(255, 255, 255, 0.13);
 
@@ -49,7 +46,6 @@
   --fs-display: clamp(40px, 6vw, 60px);
   --fs-title: clamp(32px, 4.4vw, 44px);
   --fs-stat: clamp(34px, 4.6vw, 46px);
-  --fs-lead: clamp(22px, 3vw, 30px);
   --fs-h3: clamp(21px, 2.6vw, 26px);
   --fs-h4: 20px;
   --fs-intro: 18px;
@@ -92,7 +88,6 @@
     --fs-display: 34px;
     --fs-title: 28px;
     --fs-stat: 28px;
-    --fs-lead: 20px;
     --fs-h3: 19px;
     --fs-h4: 18px;
     --fs-intro: 16px;
@@ -123,7 +118,6 @@
   --faint: #a19f99;
 
   --cream: #151515;
-  --cream-2: #1f1f1f;
   --cream-ink: #f3f2ee;
   --cream-muted: #a6a49e;
   --cream-line: rgba(255, 255, 255, 0.12);
@@ -139,14 +133,12 @@
   --tint-1: rgba(0, 0, 0, 0.03);
   --tint-2: rgba(0, 0, 0, 0.05);
   --tint-3: rgba(0, 0, 0, 0.08);
-  --tint-4: rgba(0, 0, 0, 0.12);
   --shadow: rgba(30, 28, 20, 0.12);
   --shadow-soft: rgba(30, 28, 20, 0.08);
   --hover-surface: #000000;
 
   --dock-bg: rgba(255, 255, 255, 0.82);
   --dock-text: #77767a;
-  --dock-text-hover: #121212;
   --dock-text-active: #121212;
   --dock-pill: rgba(0, 0, 0, 0.07);
 }

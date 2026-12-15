@@ -31,14 +31,13 @@ export const fr: Dictionary = {
     loading: "Chargement",
   },
   hero: {
-    eyebrow: "Data Scientist & Ingénieur · Tanger, Maroc",
     role: "Data Scientist & Ingénieur, Maroc",
     available: "Disponible",
     remote: "Sur site partout au Maroc ou à distance",
     headline: "Des données brutes aux",
     headlineEndings: ["modèles en production.", "pipelines robustes.", "tableaux de bord utiles.", "décisions fiables."],
     bio: "Je construis des pipelines de données et les modèles de machine learning qui tournent dessus, avec un parcours en génie logiciel.",
-    cta: "Me contacter",
+    cta: "À propos de moi",
     secondary: "Voir les projets",
     location: "Tanger, MA",
   },
@@ -51,7 +50,7 @@ export const fr: Dictionary = {
     experienceValue: "3",
     experienceUnit: "réalisés",
     currently: "Actuellement",
-    currentlyValue: "Ouvert aux postes de Data Scientist, Data Engineer et ML Engineer, sur site partout au Maroc ou à distance dans le monde entier",
+    currentlyValue: "Disponible pour des postes de Data Scientist, Data Engineer et ML Engineer, sur site partout au Maroc ou à distance dans le monde entier",
     graduated: "Diplômé",
     graduatedValue: "2026",
     graduatedUnit: "Master",
@@ -60,11 +59,9 @@ export const fr: Dictionary = {
   sections: {
     work: "Projets choisis",
     workIntro: "Une application mobile, des plateformes data et des projets de machine learning, d'une place de marché de location de voitures à des pipelines testés chaque jour.",
-    about: "Profil",
     experience: "Expérience",
     skills: "Compétences",
     skillsIntro: "Les domaines dans lesquels je travaille, ce que j'y fais concrètement et les outils que j'utilise. Ouvrez une ligne pour voir le détail.",
-    contact: "Contact",
   },
   about: {
     eyebrow: "À propos",
@@ -72,7 +69,7 @@ export const fr: Dictionary = {
     paragraphs: [
       "J'ai étudié l'informatique à l'Université Sultan Moulay Slimane de Beni Mellal, du DUT en Génie Informatique jusqu'au Master d'excellence en Data Science, obtenu en 2026.",
       "J'ai commencé par le génie logiciel, avec des applications web et mobiles, puis je suis passé au machine learning chez D3 Soft à Tanger : vision par ordinateur, pipelines OCR et inférence plus rapide.",
-      "Aujourd'hui, je construis d'abord le pipeline de données, puis le modèle qui tourne dessus. Je cherche un poste de Data Scientist, Data Engineer ou ML Engineer, au Maroc ou à distance.",
+      "Aujourd'hui, je construis d'abord le pipeline de données, puis le modèle qui tourne dessus. Je suis disponible pour des postes de Data Scientist, Data Engineer et ML Engineer, au Maroc ou à distance.",
     ],
     facts: [
       { label: "Diplôme", value: "Master d'excellence, Data Science et Sécurité des Systèmes d'Information" },
@@ -93,13 +90,32 @@ export const fr: Dictionary = {
         text: "J'optimise l'inférence et je package le travail pour qu'il continue de tourner bien après la démo.",
       },
     ],
+    world: {
+      title: ["Basé au Maroc, disponible", "partout."],
+      text: "Sur site partout au Maroc, ou à distance avec des équipes du monde entier.",
+      home: "Tanger, Maroc",
+      hint: "Déplacez la carte, choisissez une ville.",
+      zoomIn: "Zoomer",
+      zoomOut: "Dézoomer",
+      reset: "Voir toute la carte",
+      alt: "Carte du monde : des trajets de Tanger, au Maroc, vers des villes du monde entier, de San Francisco à Sydney.",
+      cities: {
+        london: "Londres",
+        paris: "Paris",
+        newYork: "New York",
+        sanFrancisco: "San Francisco",
+        saoPaulo: "São Paulo",
+        capeTown: "Le Cap",
+        dubai: "Dubaï",
+        singapore: "Singapour",
+        tokyo: "Tokyo",
+        sydney: "Sydney",
+      },
+    },
   },
   skills: {
-    eyebrow: "Ce que je fais",
-    countLabel: "domaines",
-    all: "Tout",
     related: "Projet associé",
-    labels: { does: "Ce que je fais", focus: "Axes", stack: "Outils utilisés", viewProject: "Voir le projet" },
+    labels: { does: "Ce que je fais", stack: "Outils utilisés", viewProject: "Voir le projet" },
     index: {
       title: ["Six domaines,", "chacun", "avec ses propres outils."],
       description: "Du pipeline qui fait entrer les données au modèle qui en apprend, jusqu'à l'application ou au tableau de bord qui les exploite : six domaines dans lesquels je travaille, avec les outils sur lesquels je m'appuie pour chacun.",
@@ -109,8 +125,6 @@ export const fr: Dictionary = {
       {
         name: "Ingénierie data",
         summary: "Pipelines, ETL et modèles de données",
-        category: "Data",
-        icon: "pipeline",
         project: "dbt-snowflake-airflow-pipeline",
         intro: "Je construis des pipelines automatisés qui transforment les données brutes en tables propres, testées et prêtes à l'analyse.",
         does: [
@@ -125,8 +139,6 @@ export const fr: Dictionary = {
       {
         name: "Data Science",
         summary: "Exploration, statistiques et prévision",
-        category: "Data",
-        icon: "chart",
         project: "document-classification-nlp",
         intro: "J'explore les données pour répondre à des questions métier concrètes, puis je transforme les résultats en modèles et en prévisions.",
         does: [
@@ -141,8 +153,6 @@ export const fr: Dictionary = {
       {
         name: "Machine Learning",
         summary: "Vision par ordinateur, NLP et deep learning",
-        category: "IA",
-        icon: "spark",
         project: "document-extraction-tms",
         intro: "J'entraîne, j'évalue et j'optimise des modèles, du machine learning classique au deep learning sur images et sur texte.",
         does: [
@@ -157,8 +167,6 @@ export const fr: Dictionary = {
       {
         name: "Génie logiciel",
         summary: "Applications web et mobiles, API et sécurité",
-        category: "Ingénierie",
-        icon: "code",
         project: "revzone-car-rental-app",
         intro: "Je développe des applications web et mobiles full-stack, avec la sécurité et la maintenabilité intégrées dès le départ.",
         does: [
@@ -173,8 +181,6 @@ export const fr: Dictionary = {
       {
         name: "Cloud & MLOps",
         summary: "Docker, CI/CD et orchestration",
-        category: "Ingénierie",
-        icon: "cloud",
         project: "dbt-snowflake-airflow-pipeline",
         intro: "Je package et je déploie le travail data et ML pour qu'il tourne de façon fiable en dehors de mon ordinateur.",
         does: [
@@ -189,8 +195,6 @@ export const fr: Dictionary = {
       {
         name: "BI & Analytics",
         summary: "Tableaux de bord, reporting et qualité des données",
-        category: "Data",
-        icon: "dashboard",
         project: "dbt-duckdb-job-postings",
         intro: "Je transforme les données modélisées en tableaux de bord et en rapports réellement utilisés pour décider.",
         does: [
@@ -205,7 +209,6 @@ export const fr: Dictionary = {
     ],
   },
   experience: {
-    label: "Mon parcours professionnel",
     columns: ["Période", "Poste", "Réalisations"],
     latest: "En cours",
     index: {
@@ -349,14 +352,14 @@ export const fr: Dictionary = {
     note: "Je réponds généralement sous 24\u00a0h", // non-breaking space keeps "24 h" together
     available: "Disponible",
     title: "Transformons vos données brutes en décisions.",
-    text: "Je suis ouvert aux postes de Data Scientist, Data Engineer et Machine Learning Engineer, sur site partout au Maroc ou à distance dans le monde entier, et immédiatement disponible.",
+    text: "Je suis disponible pour des postes de Data Scientist, Data Engineer et Machine Learning Engineer, sur site partout au Maroc ou à distance dans le monde entier, dès maintenant.",
     cta: "Envoyer un message",
     channels: { email: "Email", phone: "Téléphone", github: "GitHub", cv: "CV" },
   },
   contactPage: {
     metaTitle: "Contact | Adnane Amrouss",
     title: "Parlons-en.",
-    intro: "Ouvert aux postes de Data Scientist, Data Engineer et Machine Learning Engineer. Basé à Tanger, sur site partout au Maroc ou à distance dans le monde entier. Immédiatement disponible.",
+    intro: "Disponible pour des postes de Data Scientist, Data Engineer et Machine Learning Engineer. Basé à Tanger, sur site partout au Maroc ou à distance dans le monde entier. Je peux commencer immédiatement.",
     direct: "Ou contactez-moi directement",
     fields: {
       name: { label: "Nom", placeholder: "Votre nom" },
