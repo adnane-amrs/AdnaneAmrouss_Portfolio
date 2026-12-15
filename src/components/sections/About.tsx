@@ -19,7 +19,6 @@ export function About() {
     <section id="about" className="container section">
       <div className={styles.layout}>
         <Reveal className={styles.side}>
-          <p className={styles.eyebrow}>{about.eyebrow}</p>
           <h2 className={styles.heading}>
             <FlipText segments={[{ text: about.heading }]} />
           </h2>

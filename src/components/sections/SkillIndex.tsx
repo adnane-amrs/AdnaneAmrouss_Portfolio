@@ -65,7 +65,6 @@ export function SkillIndex() {
 
   const item = items[active];
   const project = projects.items.find((p) => p.slug === item.project);
-  const [before, accent, after] = skills.index.title;
 
   return (
     <section id="skills-index" className={styles.section} aria-label={t.sections.skills}>
@@ -73,9 +72,7 @@ export function SkillIndex() {
       <div className={styles.mobileTop}>
         <PageIntro id="skills" />
         <div className={`container ${styles.mobileHead}`}>
-          <h2 className={styles.title}>
-            {before} <em>{accent}</em> {after}
-          </h2>
+          <h2 className={styles.title}>{skills.index.title}</h2>
           <p className={styles.description}>{skills.index.description}</p>
         </div>
       </div>
@@ -92,9 +89,7 @@ export function SkillIndex() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: reduce ? 0 : 0.8, delay: reduce ? 0 : 0.1, ease }}
             >
-              <h2 className={styles.title}>
-                {before} <em>{accent}</em> {after}
-              </h2>
+              <h2 className={styles.title}>{skills.index.title}</h2>
               <p className={styles.description}>{skills.index.description}</p>
             </motion.div>
           </div>
@@ -147,9 +142,6 @@ export function SkillIndex() {
             <div className={styles.details}>
             <div className={styles.notesHead}>
               <span>{skills.labels.does}</span>
-              <span className={styles.counter}>
-                {pad(active + 1)} / {pad(count)}
-              </span>
             </div>
 
             <div className={styles.notes} aria-live="polite">
@@ -208,11 +200,8 @@ export function SkillIndex() {
 
             </div>
 
-            {/* Bottom: where you are */}
+            {/* Bottom: how far through the list you are */}
             <div className={styles.status}>
-              <span>
-                {pad(active + 1)} {skills.index.of} {pad(count)} · {item.name}
-              </span>
               <span className={styles.progress} aria-hidden>
                 <motion.span
                   className={styles.progressFill}

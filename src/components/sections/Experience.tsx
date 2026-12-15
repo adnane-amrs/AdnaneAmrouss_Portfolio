@@ -61,16 +61,13 @@ export function Experience() {
   };
 
   const job = items[active];
-  const [before, accent, after] = experience.index.title;
 
   return (
     <>
       <section id="experience" className={index.section} aria-label={t.sections.experience}>
         {/* Phones: the headline above the index (it scrolls away first) */}
         <div className={`container ${styles.mobileHead}`}>
-          <h2 className={index.title}>
-            {before} <em>{accent}</em> {after}
-          </h2>
+          <h2 className={index.title}>{experience.index.title}</h2>
           <p className={index.description}>{experience.index.description}</p>
         </div>
 
@@ -92,9 +89,7 @@ export function Experience() {
               viewport={{ once: true }}
               transition={{ duration: reduce ? 0 : 0.8, ease }}
             >
-              <h2 className={index.title}>
-                {before} <em>{accent}</em> {after}
-              </h2>
+              <h2 className={index.title}>{experience.index.title}</h2>
               <p className={index.description}>{experience.index.description}</p>
             </motion.div>
 
@@ -143,9 +138,6 @@ export function Experience() {
               <div className={index.details}>
                 <div className={index.notesHead}>
                   <span>{experience.columns[2]}</span>
-                  <span className={index.counter}>
-                    {pad(active + 1)} / {pad(count)}
-                  </span>
                 </div>
 
                 <div className={index.notes} aria-live="polite">
@@ -200,12 +192,8 @@ export function Experience() {
                 </div>
               </div>
 
-              {/* Bottom: where you are */}
+              {/* Bottom: how far through the list you are */}
               <div className={index.status}>
-                <span>
-                  {pad(active + 1)} {skills.index.of} {pad(count)}
-                  <span className={styles.statusRole}> · {job.role}</span>
-                </span>
                 <span className={index.progress} aria-hidden>
                   <motion.span
                     className={index.progressFill}

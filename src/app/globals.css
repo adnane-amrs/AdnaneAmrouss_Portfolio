@@ -419,11 +419,11 @@ ol {
 .btn-outline {
   background: transparent;
   color: var(--cream-ink);
-  box-shadow: inset 0 0 0 1px rgba(18, 18, 18, 0.16);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--cream-ink) 16%, transparent);
 }
 
 .btn-outline:hover {
-  background: rgba(18, 18, 18, 0.05);
+  background: color-mix(in srgb, var(--cream-ink) 5%, transparent);
 }
 
 .btn-lg {
@@ -451,7 +451,7 @@ ol {
 }
 
 .card-cream .chip {
-  background: rgba(18, 18, 18, 0.06);
+  background: color-mix(in srgb, var(--cream-ink) 6%, transparent);
   color: var(--cream-ink);
 }
 
@@ -523,7 +523,7 @@ ol {
 }
 
 .card-cream .icon-dot {
-  background: rgba(18, 18, 18, 0.07);
+  background: color-mix(in srgb, var(--cream-ink) 7%, transparent);
   color: var(--cream-ink);
 }
 

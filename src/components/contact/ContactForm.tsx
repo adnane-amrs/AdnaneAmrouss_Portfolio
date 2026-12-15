@@ -7,6 +7,7 @@ import { site } from "@/content";
 import { useLanguage } from "@/providers/LanguageProvider";
 import { ArrowUpRight, Github, Mail, Phone, Warning } from "@/components/ui/Icons";
 import { useHoverGroup } from "@/components/ui/useHoverGroup";
+import { WorldMap } from "@/components/sections/WorldMap";
 import { SentDialog } from "./SentDialog";
 import styles from "./ContactForm.module.css";
 
@@ -61,7 +62,7 @@ export function ContactForm() {
     });
   }, [t, c.aboutProject]);
 
-  // Grow the message box with its content.
+  // Phones and tablets: grow the message box with its content (on computers it keeps its size and scrolls)
   useEffect(() => {
     const el = messageRef.current;
     if (!el) return;
@@ -151,25 +152,6 @@ export function ContactForm() {
           <h1 className={styles.title}>{c.title}</h1>
           <p>{c.intro}</p>
         </div>
-
-        <div>
-          <span className="label">{c.direct}</span>
-          <ul className={styles.channels} {...channelHover.group}>
-            {channels.map((ch) => (
-              <li key={ch.label} className="hover-item" {...channelHover.item(ch.label)}>
-                {channelHover.highlight(ch.label, styles.channelHighlight)}
-                <a href={ch.href} target={ch.external ? "_blank" : undefined} rel={ch.external ? "noreferrer" : undefined}>
-                  <span className="icon-dot">{ch.icon}</span>
-                  <span className={styles.channelText}>
-                    <span className="label">{ch.label}</span>
-                    <span>{ch.value}</span>
-                  </span>
-                  <ArrowUpRight className={styles.channelArrow} />
-                </a>
-              </li>
-            ))}
-          </ul>
-        </div>
       </motion.div>
 
       {/* noValidate: our own messages inside the fields replace the browser's bubbles */}
@@ -216,7 +198,7 @@ export function ContactForm() {
             name="message"
             required
             maxLength={5000}
-            rows={5}
+            rows={3}
             value={message}
             onChange={(e) => setMessage(e.target.value)}
             placeholder={c.fields.message.placeholder}
@@ -252,6 +234,27 @@ export function ContactForm() {
           </button>
         </div>
       </motion.form>
+
+      <motion.div className={`card ${styles.direct}`} {...fadeUp(0.2)}>
+        <span className="label">{c.direct}</span>
+        <ul className={styles.channels} {...channelHover.group}>
+          {channels.map((ch) => (
+            <li key={ch.label} className="hover-item" {...channelHover.item(ch.label)}>
+              {channelHover.highlight(ch.label, styles.channelHighlight)}
+              <a href={ch.href} target={ch.external ? "_blank" : undefined} rel={ch.external ? "noreferrer" : undefined}>
+                <span className="icon-dot">{ch.icon}</span>
+                <span className={styles.channelText}>
+                  <span className="label">{ch.label}</span>
+                  <span>{ch.value}</span>
+                </span>
+                <ArrowUpRight className={styles.channelArrow} />
+              </a>
+            </li>
+          ))}
+        </ul>
+      </motion.div>
+
+      <WorldMap />
 
       <SentDialog open={status === "sent"} email={sentTo} onClose={closeSent} />
     </section>

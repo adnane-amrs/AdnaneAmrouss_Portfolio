@@ -7,7 +7,6 @@ import {
   ArrowLeft as PhArrowLeft,
   ArrowRight as PhArrowRight,
   ArrowUpRight as PhArrowUpRight,
-  ArrowsIn,
   Briefcase as PhBriefcase,
   Check as PhCheck,
   DownloadSimple,
@@ -56,7 +55,6 @@ export const Download = icon(DownloadSimple, 16);
 /* ---------- World map ---------- */
 export const Plus = icon(PhPlus, 16);
 export const Minus = icon(PhMinus, 16);
-export const Reset = icon(ArrowsIn, 16);
 
 /* ---------- Contact & misc ---------- */
 export const MapPin = icon(PhMapPin, 12);

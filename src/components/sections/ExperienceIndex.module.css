@@ -35,7 +35,12 @@
   /* White in both themes, like the logo circle inside it (logos are drawn on white); a faint
      edge so the tile still reads on the light theme's pale page */
   background: #ffffff;
-  box-shadow: inset 0 0 0 1px var(--line);
+  box-shadow: 0 0 0 1px var(--line);
+}
+
+/* The tile has its own edge: no circle around the logo inside it */
+.logo > span {
+  box-shadow: none;
 }
 
 .companyText {
@@ -142,10 +147,6 @@
   }
 
   .points li > span:last-child {
-    display: none;
-  }
-
-  .statusRole {
     display: none;
   }
 }

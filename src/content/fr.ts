@@ -6,7 +6,7 @@ export const fr: Dictionary = {
   meta: {
     title: "Adnane Amrouss | Data Scientist & Ingénieur",
     description:
-      "Portfolio d'Adnane Amrouss, Data Scientist & Ingénieur. Pipelines de données automatisés, vision par ordinateur, NLP et modèles analytiques pour transformer les données brutes en leviers stratégiques.",
+      "Pipelines de données, vision par ordinateur et NLP : les projets d'Adnane Amrouss, Data Scientist & Ingénieur basé à Tanger, au Maroc.",
   },
   nav: {
     home: "Accueil",
@@ -34,8 +34,8 @@ export const fr: Dictionary = {
     role: "Data Scientist & Ingénieur, Maroc",
     available: "Disponible",
     remote: "Sur site partout au Maroc ou à distance",
-    headline: "Des données brutes aux",
-    headlineEndings: ["modèles en production.", "pipelines robustes.", "tableaux de bord utiles.", "décisions fiables."],
+    headline: "Je crée",
+    headlineEndings: ["des pipelines data.", "des modèles de ML.", "des tableaux de bord.", "des applis mobiles."],
     bio: "Je construis des pipelines de données et les modèles de machine learning qui tournent dessus, avec un parcours en génie logiciel.",
     cta: "À propos de moi",
     secondary: "Voir les projets",
@@ -58,75 +58,51 @@ export const fr: Dictionary = {
   },
   sections: {
     work: "Projets choisis",
-    workIntro: "Une application mobile, des plateformes data et des projets de machine learning, d'une place de marché de location de voitures à des pipelines testés chaque jour.",
+    workIntro: "Une application de location de voitures, deux projets de traitement de documents et trois pipelines dbt.",
     experience: "Expérience",
     skills: "Compétences",
-    skillsIntro: "Les domaines dans lesquels je travaille, ce que j'y fais concrètement et les outils que j'utilise. Ouvrez une ligne pour voir le détail.",
+    skillsIntro: "Ce que je fais en ingénierie data, data science, machine learning, génie logiciel, cloud et BI, et les outils que j'utilise.",
   },
   about: {
-    eyebrow: "À propos",
     heading: "Du génie logiciel au machine learning.",
     paragraphs: [
       "J'ai étudié l'informatique à l'Université Sultan Moulay Slimane de Beni Mellal, du DUT en Génie Informatique jusqu'au Master d'excellence en Data Science, obtenu en 2026.",
       "J'ai commencé par le génie logiciel, avec des applications web et mobiles, puis je suis passé au machine learning chez D3 Soft à Tanger : vision par ordinateur, pipelines OCR et inférence plus rapide.",
-      "Aujourd'hui, je construis d'abord le pipeline de données, puis le modèle qui tourne dessus. Je suis disponible pour des postes de Data Scientist, Data Engineer et ML Engineer, au Maroc ou à distance.",
+      "Aujourd'hui, je suis data engineer freelance. Je construis des pipelines ELT avec dbt et je les orchestre avec Airflow ou Kestra.",
     ],
     facts: [
       { label: "Diplôme", value: "Master d'excellence, Data Science et Sécurité des Systèmes d'Information" },
       { label: "Langues", value: "Anglais, français, arabe" },
-      { label: "Travail", value: "Tanger, sur site au Maroc ou à distance" },
+      { label: "Ville", value: "Tanger, Maroc" },
     ],
     principles: [
       {
-        title: "Le pipeline avant le modèle",
-        text: "Des flux de données propres et automatisés d'abord. Un modèle ne vaut que par les données qui l'alimentent.",
+        title: "Les données d'abord",
+        text: "Je nettoie et je teste les données avant d'entraîner un modèle.",
       },
       {
-        title: "Mesurer plutôt que deviner",
-        text: "Précision, mAP, latence : chaque modèle est livré avec des chiffres qui disent ce qu'il vaut vraiment.",
+        title: "Des résultats chiffrés",
+        text: "Je donne la précision, le mAP et la latence de mes modèles.",
       },
       {
-        title: "Pensé pour la production",
-        text: "J'optimise l'inférence et je package le travail pour qu'il continue de tourner bien après la démo.",
+        title: "Prêt à déployer",
+        text: "J'accélère l'inférence et je livre le travail sous Docker.",
       },
     ],
-    world: {
-      title: ["Basé au Maroc, disponible", "partout."],
-      text: "Sur site partout au Maroc, ou à distance avec des équipes du monde entier.",
-      home: "Tanger, Maroc",
-      hint: "Déplacez la carte, choisissez une ville.",
-      zoomIn: "Zoomer",
-      zoomOut: "Dézoomer",
-      reset: "Voir toute la carte",
-      alt: "Carte du monde : des trajets de Tanger, au Maroc, vers des villes du monde entier, de San Francisco à Sydney.",
-      cities: {
-        london: "Londres",
-        paris: "Paris",
-        newYork: "New York",
-        sanFrancisco: "San Francisco",
-        saoPaulo: "São Paulo",
-        capeTown: "Le Cap",
-        dubai: "Dubaï",
-        singapore: "Singapour",
-        tokyo: "Tokyo",
-        sydney: "Sydney",
-      },
-    },
   },
   skills: {
     related: "Projet associé",
     labels: { does: "Ce que je fais", stack: "Outils utilisés", viewProject: "Voir le projet" },
     index: {
-      title: ["Six domaines,", "chacun", "avec ses propres outils."],
-      description: "Du pipeline qui fait entrer les données au modèle qui en apprend, jusqu'à l'application ou au tableau de bord qui les exploite : six domaines dans lesquels je travaille, avec les outils sur lesquels je m'appuie pour chacun.",
-      of: "sur",
+      title: "Mes six domaines",
+      description: "Ce que je fais dans chacun, et les outils que j'utilise.",
     },
     items: [
       {
         name: "Ingénierie data",
         summary: "Pipelines, ETL et modèles de données",
         project: "dbt-snowflake-airflow-pipeline",
-        intro: "Je construis des pipelines automatisés qui transforment les données brutes en tables propres, testées et prêtes à l'analyse.",
+        intro: "Je construis des pipelines qui transforment les données brutes en tables propres et testées pour l'analyse.",
         does: [
           "Ingestion batch et streaming avec Python et Kafka",
           "Modélisation ELT avec dbt : couches de staging, marts et tests de données",
@@ -140,12 +116,12 @@ export const fr: Dictionary = {
         name: "Data Science",
         summary: "Exploration, statistiques et prévision",
         project: "document-classification-nlp",
-        intro: "J'explore les données pour répondre à des questions métier concrètes, puis je transforme les résultats en modèles et en prévisions.",
+        intro: "J'explore les données pour répondre à des questions métier, puis j'en tire des modèles et des prévisions.",
         does: [
           "Nettoyage et fusion de jeux de données relationnels désordonnés",
           "Analyse exploratoire et tests d'hypothèses",
           "Prévision de séries temporelles avec ARIMA et Prophet",
-          "Des graphiques clairs pour expliquer les résultats",
+          "Des graphiques pour expliquer les résultats",
         ],
         focus: ["Analyse exploratoire", "Statistiques", "Séries temporelles", "Feature engineering"],
         stack: ["Python", "pandas", "NumPy", "Matplotlib", "Seaborn", "Scikit-learn", "ARIMA", "Prophet", "Jupyter"],
@@ -168,7 +144,7 @@ export const fr: Dictionary = {
         name: "Génie logiciel",
         summary: "Applications web et mobiles, API et sécurité",
         project: "revzone-car-rental-app",
-        intro: "Je développe des applications web et mobiles full-stack, avec la sécurité et la maintenabilité intégrées dès le départ.",
+        intro: "Je développe des applications web et mobiles full-stack, et je les sécurise avec JWT, des accès par rôle et un modèle de menaces.",
         does: [
           "Applications mobiles avec React Native et Expo",
           "API REST avec Node.js, Express et MongoDB",
@@ -182,7 +158,7 @@ export const fr: Dictionary = {
         name: "Cloud & MLOps",
         summary: "Docker, CI/CD et orchestration",
         project: "dbt-snowflake-airflow-pipeline",
-        intro: "Je package et je déploie le travail data et ML pour qu'il tourne de façon fiable en dehors de mon ordinateur.",
+        intro: "Je livre le travail data et ML sous Docker et je crée les ressources cloud avec Terraform.",
         does: [
           "Conteneurisation des services et des pipelines avec Docker",
           "Infrastructure as code avec Terraform sur Azure et GCP",
@@ -196,7 +172,7 @@ export const fr: Dictionary = {
         name: "BI & Analytics",
         summary: "Tableaux de bord, reporting et qualité des données",
         project: "dbt-duckdb-job-postings",
-        intro: "Je transforme les données modélisées en tableaux de bord et en rapports réellement utilisés pour décider.",
+        intro: "Je construis des tableaux de bord et des rapports sur des modèles de données testés.",
         does: [
           "Tableaux de bord sur Power BI, Tableau et Metabase",
           "KPI définis sur des modèles de données testés",
@@ -208,12 +184,30 @@ export const fr: Dictionary = {
       },
     ],
   },
+  world: {
+    home: "Tanger",
+    zoomIn: "Zoomer",
+    zoomOut: "Dézoomer",
+    alt: "Carte du monde avec des trajets de Tanger, au Maroc, vers dix villes, de San Francisco à Sydney.",
+    cities: {
+      london: "Londres",
+      paris: "Paris",
+      newYork: "New York",
+      sanFrancisco: "San Francisco",
+      saoPaulo: "São Paulo",
+      capeTown: "Le Cap",
+      dubai: "Dubaï",
+      singapore: "Singapour",
+      tokyo: "Tokyo",
+      sydney: "Sydney",
+    },
+  },
   experience: {
     columns: ["Période", "Poste", "Réalisations"],
     latest: "En cours",
     index: {
-      title: ["Mon", "expérience,", "du code à la donnée."],
-      description: "Freelance aujourd'hui, trois stages avant : web, mobile, puis machine learning. Chacun s'appuie sur le précédent.",
+      title: "Expérience professionnelle",
+      description: "Je suis data engineer freelance. Avant cela, j'ai fait trois stages : web, mobile, puis machine learning.",
     },
     items: [
       {
@@ -225,8 +219,8 @@ export const fr: Dictionary = {
         tags: ["Python", "SQL", "dbt", "Airflow", "Kestra", "GCP", "Terraform", "Snowflake", "Databricks", "Docker", "Qualité des données"],
         points: [
           "Pipelines ELT pour des clients avec dbt, orchestrés avec Airflow ou Kestra, sur GCP, Snowflake ou Databricks.",
-          "Contrôles de qualité à chaque étape et modélisation en tables testées et documentées, fiables pour les clients.",
-          "Infrastructure cloud provisionnée avec Terraform et livraison sous Docker, à distance, avec un suivi clair.",
+          "Contrôles de qualité des données et modélisation en tables testées et documentées.",
+          "Infrastructure cloud provisionnée avec Terraform et livraison sous Docker.",
         ],
       },
       {
@@ -273,7 +267,7 @@ export const fr: Dictionary = {
     featured: "À la une",
     more: {
       title: "Plus sur GitHub",
-      text: "Notebooks, expérimentations et petits outils data que je développe en chemin.",
+      text: "Notebooks, expérimentations et petits outils data.",
       cta: "Voir les dépôts",
     },
     page: {
@@ -351,7 +345,7 @@ export const fr: Dictionary = {
   contact: {
     note: "Je réponds généralement sous 24\u00a0h", // non-breaking space keeps "24 h" together
     available: "Disponible",
-    title: "Transformons vos données brutes en décisions.",
+    title: "Écrivez-moi pour un poste ou un projet.",
     text: "Je suis disponible pour des postes de Data Scientist, Data Engineer et Machine Learning Engineer, sur site partout au Maroc ou à distance dans le monde entier, dès maintenant.",
     cta: "Envoyer un message",
     channels: { email: "Email", phone: "Téléphone", github: "GitHub", cv: "CV" },

@@ -24,7 +24,7 @@ export const projectsEn: Project[] = [
     title: "RevZone: Peer-to-Peer Car Rental App",
     category: "Mobile App · Security",
     description:
-      "A React Native app where people in Morocco rent cars from local owners, backed by a Node.js API with security designed in from the start.",
+      "A React Native app where people in Morocco rent cars from local owners, with a Node.js API built on a STRIDE threat model.",
     stack: ["React Native", "Expo", "Node.js", "Express", "MongoDB", "JWT"],
     link: "https://github.com/adnane-amrs/REVZONE_MOBILE",
     details: {
@@ -34,7 +34,7 @@ export const projectsEn: Project[] = [
       objectives: [
         "Let anyone switch between renter mode and owner mode in the same app.",
         "Cover the whole rental flow: search, booking requests, chat, trips and reviews.",
-        "Design security in from the start, with a STRIDE threat model and server-side business rules.",
+        "Write a STRIDE threat model and keep the business rules on the server.",
       ],
       steps: [
         {
@@ -81,16 +81,16 @@ export const projectsEn: Project[] = [
     title: "Automated Data Extraction & Structuring (TMS)",
     category: "Computer Vision",
     description:
-      "An intelligent extraction system for Moroccan administrative documents inside a Transport Management System.",
+      "Reads scanned Moroccan administrative documents and returns their data as fields for a Transport Management System.",
     stack: ["Python", "OpenCV", "YOLOv11", "Tesseract OCR"],
     details: {
       type: "Academic project",
       context:
-        "Transport companies handle a constant flow of Moroccan administrative documents whose information has to be typed into their Transport Management System (TMS) by hand. This project replaces that manual entry with a computer vision pipeline that reads each document and returns its data as structured fields, ready to be stored in the TMS.",
+        "Transport companies type information from Moroccan administrative documents into their Transport Management System (TMS) by hand. This project replaces that work with a computer vision pipeline that reads each document and returns its data as structured fields for the TMS.",
       objectives: [
-        "Locate the key information zones on scanned administrative documents automatically.",
-        "Read the text in each zone reliably, despite scan quality and varied layouts.",
-        "Turn the result into structured records the TMS can use directly.",
+        "Find the zones that hold information on scanned administrative documents.",
+        "Read the text in each zone, whatever the scan quality and layout.",
+        "Turn the result into structured records for the TMS.",
       ],
       steps: [
         {
@@ -103,7 +103,7 @@ export const projectsEn: Project[] = [
         },
         {
           title: "Text recognition",
-          text: "Tesseract OCR reads the text inside every detected zone instead of the whole page, which keeps the output focused and clean.",
+          text: "Tesseract OCR reads the text inside each detected zone and skips the rest of the page.",
         },
         {
           title: "Structuring",
@@ -111,9 +111,9 @@ export const projectsEn: Project[] = [
         },
       ],
       highlights: [
-        "End-to-end flow from a scanned image to a structured record.",
-        "Combines deep-learning detection (YOLO) with classic OCR (Tesseract).",
-        "Built around real Moroccan administrative documents.",
+        "Goes from a scanned image to a structured record.",
+        "Uses YOLO to find the fields and Tesseract to read them.",
+        "Built for real Moroccan administrative documents.",
       ],
     },
   },
@@ -134,19 +134,19 @@ export const projectsEn: Project[] = [
     ],
     poster: true,
     period: "2025 – 2026",
-    title: "Intelligent Document Classification",
+    title: "Document Classification with a 1D CNN",
     category: "NLP",
-    description: "An end-to-end pipeline that automatically classifies and organises incoming PDF/TXT documents.",
+    description: "Reads incoming PDF and TXT documents, predicts their category and files them.",
     stack: ["Python", "1D CNN", "Scikit-learn", "Gradio", "PyPDF"],
     link: "https://github.com/adnane-amrs/Document-Classification-NLP",
     details: {
       type: "Academic project · Open source",
       context:
-        "Incoming documents usually land in one place and have to be opened, read and filed by hand. This project automates that sorting: it reads PDF and TXT files, predicts their category with a neural network and organises them accordingly, all behind a simple web interface.",
+        "Incoming documents land in one place, and someone has to open, read and file them by hand. This project does that sorting: it reads PDF and TXT files, predicts their category with a neural network and files them, from a web interface.",
       objectives: [
         "Extract usable text from both PDF and plain-text files.",
         "Classify each document into the right category with a deep learning model.",
-        "Make the whole pipeline usable by non-technical people through a web interface.",
+        "Let non-technical people use it through a web interface.",
       ],
       steps: [
         {
@@ -163,12 +163,12 @@ export const projectsEn: Project[] = [
         },
         {
           title: "Interface & filing",
-          text: "A Gradio app lets users drop in documents, see the predicted class and get them organised automatically.",
+          text: "A Gradio app lets users drop in documents, see the predicted class and get them filed.",
         },
       ],
       highlights: [
-        "Complete pipeline: from raw files to organised folders.",
-        "Interactive Gradio demo for non-technical users.",
+        "Goes from raw files to sorted folders.",
+        "Gradio demo for non-technical users.",
         "Source code available on GitHub.",
       ],
     },
@@ -198,7 +198,7 @@ export const projectsEn: Project[] = [
     details: {
       type: "Personal project",
       context:
-        "Raw order data lives in Snowflake and has to become reliable, documented tables for analysis. This project builds a layered dbt pipeline, from declared sources to staging models and a daily revenue mart, then hands it to Apache Airflow so it runs and is tested automatically every day.",
+        "Raw order data sits in Snowflake. This project turns it into documented tables for analysis with a layered dbt pipeline: declared sources, staging models, then a daily revenue mart. Apache Airflow runs and tests it every day.",
       objectives: [
         "Declare the raw Snowflake tables as dbt sources.",
         "Build staging models and a first business mart, covered by tests.",
@@ -249,7 +249,7 @@ export const projectsEn: Project[] = [
     title: "Job Postings Analytics with dbt & DuckDB",
     category: "Analytics Engineering",
     description:
-      "Analytics engineering on about 843k raw job postings, modelled with dbt straight from Parquet files through DuckDB.",
+      "About 843k raw job postings, modelled with dbt from Parquet files through DuckDB.",
     stack: ["dbt", "DuckDB", "Parquet", "Python", "uv"],
     link: "https://github.com/adnane-amrs/dbt-duckdb-pipeline",
     details: {
@@ -259,7 +259,7 @@ export const projectsEn: Project[] = [
       objectives: [
         "Query raw Parquet files directly, without a database server.",
         "Clean the postings and drop the rows with scrape errors.",
-        "Lay the groundwork for marts on top skills, remote share and posting trends.",
+        "Prepare marts on top skills, remote share and posting trends.",
       ],
       steps: [
         {
@@ -280,9 +280,9 @@ export const projectsEn: Project[] = [
         },
       ],
       highlights: [
-        "Zero-infrastructure stack: dbt reads Parquet through DuckDB.",
+        "No database server: dbt reads Parquet through DuckDB.",
         "Built on dbt's Fusion engine (v2).",
-        "Clear roadmap toward staging models, tests and marts.",
+        "Next steps: staging models, tests and marts.",
       ],
     },
   },

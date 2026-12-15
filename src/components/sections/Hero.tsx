@@ -70,7 +70,7 @@ export function Hero() {
 
           <div>
             {/* The statement, large: the start flips in once on load, then its ending changes every
-                few seconds (models, pipelines, dashboards, decisions). Screen readers get one sentence. */}
+                few seconds (pipelines, models, dashboards, apps). Screen readers get one sentence. */}
             <h1 className={styles.headline} aria-label={`${hero.headline} ${hero.headlineEndings[0]}`}>
               <span aria-hidden>
                 <FlipText segments={[{ text: hero.headline }]} trigger="load" play={ready} delay={0.2 + INTRO_OFFSET} duration={1.1} />

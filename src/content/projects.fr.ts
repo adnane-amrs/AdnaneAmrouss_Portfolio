@@ -24,7 +24,7 @@ export const projectsFr: Project[] = [
     title: "RevZone : location de voitures entre particuliers",
     category: "Application mobile · Sécurité",
     description:
-      "Une application React Native pour louer la voiture d'un particulier au Maroc, avec une API Node.js sécurisée dès la conception.",
+      "Une application React Native pour louer la voiture d'un particulier au Maroc, avec une API Node.js bâtie sur un modèle de menaces STRIDE.",
     stack: ["React Native", "Expo", "Node.js", "Express", "MongoDB", "JWT"],
     link: "https://github.com/adnane-amrs/REVZONE_MOBILE",
     details: {
@@ -34,7 +34,7 @@ export const projectsFr: Project[] = [
       objectives: [
         "Permettre à chacun de passer du mode locataire au mode propriétaire dans la même application.",
         "Couvrir tout le parcours de location : recherche, demandes, messagerie, trajets et avis.",
-        "Intégrer la sécurité dès le départ, avec un modèle de menaces STRIDE et des règles métier côté serveur.",
+        "Écrire un modèle de menaces STRIDE et garder les règles métier côté serveur.",
       ],
       steps: [
         {
@@ -81,16 +81,16 @@ export const projectsFr: Project[] = [
     title: "Extraction & structuration de données administratives (TMS)",
     category: "Vision par ordinateur",
     description:
-      "Un système intelligent d'extraction de données à partir de documents administratifs marocains pour un TMS.",
+      "Lit des documents administratifs marocains scannés et renvoie leurs données sous forme de champs pour un système de gestion du transport.",
     stack: ["Python", "OpenCV", "YOLOv11", "Tesseract OCR"],
     details: {
       type: "Projet académique",
       context:
-        "Les entreprises de transport traitent un flux constant de documents administratifs marocains dont les informations doivent être saisies à la main dans leur système de gestion du transport (TMS). Ce projet remplace cette saisie manuelle par un pipeline de vision par ordinateur qui lit chaque document et renvoie ses données sous forme de champs structurés, prêts à être enregistrés dans le TMS.",
+        "Les entreprises de transport saisissent à la main les informations des documents administratifs marocains dans leur système de gestion du transport (TMS). Ce projet remplace cette saisie par un pipeline de vision par ordinateur qui lit chaque document et renvoie ses données sous forme de champs structurés pour le TMS.",
       objectives: [
-        "Localiser automatiquement les zones d'information clés sur les documents administratifs scannés.",
-        "Lire le texte de chaque zone de manière fiable, malgré la qualité des scans et la variété des mises en page.",
-        "Transformer le résultat en enregistrements structurés directement exploitables par le TMS.",
+        "Trouver les zones d'information sur les documents administratifs scannés.",
+        "Lire le texte de chaque zone, quelles que soient la qualité du scan et la mise en page.",
+        "Transformer le résultat en enregistrements structurés pour le TMS.",
       ],
       steps: [
         {
@@ -103,7 +103,7 @@ export const projectsFr: Project[] = [
         },
         {
           title: "Reconnaissance du texte",
-          text: "Tesseract OCR lit le texte de chaque zone détectée plutôt que la page entière, ce qui garde un résultat ciblé et propre.",
+          text: "Tesseract OCR lit le texte de chaque zone détectée et ignore le reste de la page.",
         },
         {
           title: "Structuration",
@@ -111,9 +111,9 @@ export const projectsFr: Project[] = [
         },
       ],
       highlights: [
-        "Flux de bout en bout, de l'image scannée à l'enregistrement structuré.",
-        "Associe détection par deep learning (YOLO) et OCR classique (Tesseract).",
-        "Conçu autour de vrais documents administratifs marocains.",
+        "De l'image scannée à l'enregistrement structuré.",
+        "YOLO trouve les champs, Tesseract les lit.",
+        "Conçu pour de vrais documents administratifs marocains.",
       ],
     },
   },
@@ -134,15 +134,15 @@ export const projectsFr: Project[] = [
     ],
     poster: true,
     period: "2025 – 2026",
-    title: "Classification intelligente de documents",
+    title: "Classification de documents avec un CNN 1D",
     category: "NLP",
-    description: "Une solution de bout en bout pour classifier et organiser automatiquement des documents PDF/TXT.",
+    description: "Lit les documents PDF et TXT entrants, prédit leur catégorie et les classe.",
     stack: ["Python", "CNN 1D", "Scikit-learn", "Gradio", "PyPDF"],
     link: "https://github.com/adnane-amrs/Document-Classification-NLP",
     details: {
       type: "Projet académique · Open source",
       context:
-        "Les documents entrants arrivent généralement au même endroit et doivent être ouverts, lus et classés à la main. Ce projet automatise ce tri : il lit les fichiers PDF et TXT, prédit leur catégorie grâce à un réseau de neurones et les organise en conséquence, le tout via une interface web simple.",
+        "Les documents entrants arrivent au même endroit, et quelqu'un doit les ouvrir, les lire et les classer à la main. Ce projet fait ce tri : il lit les fichiers PDF et TXT, prédit leur catégorie avec un réseau de neurones et les classe, depuis une interface web.",
       objectives: [
         "Extraire un texte exploitable des fichiers PDF comme des fichiers texte.",
         "Classer chaque document dans la bonne catégorie grâce à un modèle de deep learning.",
@@ -163,12 +163,12 @@ export const projectsFr: Project[] = [
         },
         {
           title: "Interface & classement",
-          text: "Une application Gradio permet de déposer des documents, de voir la classe prédite et de les organiser automatiquement.",
+          text: "Une application Gradio permet de déposer des documents, de voir la classe prédite et de les classer.",
         },
       ],
       highlights: [
-        "Pipeline complet : des fichiers bruts aux dossiers organisés.",
-        "Démo Gradio interactive pour les utilisateurs non techniques.",
+        "Des fichiers bruts aux dossiers triés.",
+        "Démo Gradio pour les utilisateurs non techniques.",
         "Code source disponible sur GitHub.",
       ],
     },
@@ -198,7 +198,7 @@ export const projectsFr: Project[] = [
     details: {
       type: "Projet personnel",
       context:
-        "Les données brutes de commandes sont stockées dans Snowflake et doivent devenir des tables fiables et documentées pour l'analyse. Ce projet construit un pipeline dbt en couches, des sources déclarées aux modèles de staging jusqu'à un mart de chiffre d'affaires quotidien, puis le confie à Apache Airflow pour qu'il s'exécute et soit testé automatiquement chaque jour.",
+        "Les données brutes de commandes sont stockées dans Snowflake. Ce projet les transforme en tables documentées pour l'analyse avec un pipeline dbt en couches : sources déclarées, modèles de staging, puis un mart de chiffre d'affaires quotidien. Apache Airflow l'exécute et le teste chaque jour.",
       objectives: [
         "Déclarer les tables brutes de Snowflake comme sources dbt.",
         "Construire des modèles de staging et un premier mart métier, couverts par des tests.",
@@ -249,7 +249,7 @@ export const projectsFr: Project[] = [
     title: "Analyse d'offres d'emploi avec dbt & DuckDB",
     category: "Analytics engineering",
     description:
-      "De l'analytics engineering sur environ 843 000 offres d'emploi brutes, modélisées avec dbt directement depuis des fichiers Parquet via DuckDB.",
+      "Environ 843 000 offres d'emploi brutes, modélisées avec dbt depuis des fichiers Parquet via DuckDB.",
     stack: ["dbt", "DuckDB", "Parquet", "Python", "uv"],
     link: "https://github.com/adnane-amrs/dbt-duckdb-pipeline",
     details: {
@@ -280,9 +280,9 @@ export const projectsFr: Project[] = [
         },
       ],
       highlights: [
-        "Stack sans infrastructure : dbt lit le Parquet via DuckDB.",
+        "Sans serveur de base de données : dbt lit le Parquet via DuckDB.",
         "Construit sur le moteur Fusion de dbt (v2).",
-        "Feuille de route claire vers le staging, les tests et les marts.",
+        "Prochaines étapes : le staging, les tests et les marts.",
       ],
     },
   },

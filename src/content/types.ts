@@ -132,7 +132,7 @@ export interface Dictionary {
     available: string;
     /** Shown on the status line after "available". */
     remote: string;
-    /** The big statement in the hero card: a fixed start ("From raw data to")... */
+    /** The big statement in the hero card: a fixed start ("I build")... */
     headline: string;
     /** ...and the endings that take turns after it (the first one is the default). */
     headlineEndings: string[];
@@ -165,28 +165,33 @@ export interface Dictionary {
     skillsIntro: string;
   };
   about: {
-    eyebrow: string;
     heading: string;
     /** The detailed story: studies, internships, how I work. */
     paragraphs: string[];
     facts: { label: string; value: string }[];
     principles: { title: string; text: string }[];
-    /** World map: headline (the second part in the italic serif), a short line, the label on Tangier,
-        how to use the map, its buttons, a description for screen readers and the name of each city. */
-    world: { title: [string, string]; text: string; home: string; hint: string; zoomIn: string; zoomOut: string; reset: string; alt: string; cities: Record<WorldCity, string> };
+  };
+  /** World map: the chip on Tangier, the zoom buttons, a description for screen readers and the name
+      of each city. */
+  world: {
+    home: string;
+    zoomIn: string;
+    zoomOut: string;
+    alt: string;
+    cities: Record<WorldCity, string>;
   };
   experience: {
     columns: [string, string, string];
     latest: string;
-    /** Headline of the experience index: the middle part is set in the italic serif. */
-    index: { title: [string, string, string]; description: string };
+    /** Scroll-driven index: headline and a short description */
+    index: { title: string; description: string };
     items: Experience[];
   };
   skills: {
     related: string;
     labels: { does: string; stack: string; viewProject: string };
-    /** Scroll-driven index: headline in three parts (the middle one in italics), a short description, "of" in "01 of 06" */
-    index: { title: [string, string, string]; description: string; of: string };
+    /** Scroll-driven index: headline and a short description */
+    index: { title: string; description: string };
     items: SkillItem[];
   };
   projects: {

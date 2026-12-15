@@ -39,14 +39,6 @@
   text-wrap: balance;
 }
 
-/* The one word in the site's italic serif */
-.title em {
-  font-family: var(--font-serif);
-  font-style: italic;
-  font-weight: 400;
-  letter-spacing: -0.02em;
-}
-
 .description {
   max-width: 40ch;
   padding-bottom: 6px;
@@ -153,11 +145,6 @@
   color: var(--muted);
   font-weight: 500;
 
-}
-
-.counter {
-  color: var(--text);
-  font-variant-numeric: tabular-nums;
 }
 
 .notes {
@@ -282,21 +269,14 @@
   color: var(--muted);
 }
 
-/* ---------- Bottom: where you are ---------- */
+/* ---------- Bottom: progress through the list ---------- */
 .status {
   position: absolute;
   left: var(--gutter);
   right: var(--gutter);
   bottom: 18px;
   display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  font-family: var(--font-mono);
-  font-size: var(--fs-micro);
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--faint);
+  justify-content: flex-end;
 }
 
 .progress {

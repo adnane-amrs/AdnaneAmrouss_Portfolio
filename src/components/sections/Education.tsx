@@ -64,10 +64,7 @@ export function Education() {
   return (
     <section id="education" className="container section">
       <Reveal className="section-head">
-        <div>
-          <h2>{education.title}</h2>
-          <p>{education.label}</p>
-        </div>
+        <h2>{education.title}</h2>
       </Reveal>
 
       <Reveal

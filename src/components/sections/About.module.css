@@ -1,4 +1,4 @@
-/* ---------- Story: eyebrow + heading on the left, the detailed paragraphs on the right ---------- */
+/* ---------- Story: heading on the left, the detailed paragraphs on the right ---------- */
 .layout {
   display: grid;
   grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.4fr);
@@ -12,16 +12,7 @@
   top: 96px;
 }
 
-.eyebrow {
-  font-size: var(--fs-small);
-  letter-spacing: -0.006em;
-  color: var(--muted);
-  font-weight: 500;
-
-}
-
 .heading {
-  margin-top: 14px;
   font-family: var(--font-display);
   font-size: var(--fs-title);
   font-weight: 500;
